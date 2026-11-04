@@ -1,0 +1,6 @@
+<!--
+  lh-config-provider 模板：视图层主题包装（.dark 类切换暗色令牌）
+-->
+<view class="{{classes.join(' ')}}">
+  <slot></slot>
+</view>

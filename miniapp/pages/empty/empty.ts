@@ -1,0 +1,4 @@
+/**
+ * empty demo
+ */
+Page({})

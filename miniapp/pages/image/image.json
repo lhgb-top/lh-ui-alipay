@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Image 图片",
+  "usingComponents": {
+    "lh-image": "@lh-ui/alipay/dist/components/lh-image/lh-image",
+    "lh-space": "@lh-ui/alipay/dist/components/lh-space/lh-space"
+  }
+}

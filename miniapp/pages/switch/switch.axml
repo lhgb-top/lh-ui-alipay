@@ -1,0 +1,18 @@
+<view class="demo-section">
+  <view class="demo-section__title">受控开关</view>
+  <lh-switch
+    checked="{{checked}}"
+    onChange="onChange"
+  ></lh-switch>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">带文案</view>
+  <lh-switch active-text="开" inactive-text="关"></lh-switch>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">状态</view>
+  <view class="demo-row">
+    <lh-switch loading></lh-switch>
+    <lh-switch disabled></lh-switch>
+  </view>
+</view>

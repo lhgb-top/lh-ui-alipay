@@ -1,0 +1,11 @@
+<!--
+  lh-tag 模板：关闭按钮用 lh-icon（name=close）
+-->
+<view class="lh-tag {{classes.join(' ')}}">
+  <slot></slot>
+  <text
+    a:if="{{closable && !disabled}}"
+    class="lh-tag__close lh-iconfont lh-iconfont--close"
+    catchTap="onClose"
+  ></text>
+</view>

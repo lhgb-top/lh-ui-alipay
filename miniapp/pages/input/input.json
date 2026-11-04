@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Input",
+  "usingComponents": {
+    "lh-input": "@lh-ui/alipay/dist/components/lh-input/lh-input"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "Layout 布局",
+  "usingComponents": {
+    "lh-layout": "@lh-ui/alipay/dist/components/lh-layout/lh-layout",
+    "lh-header": "@lh-ui/alipay/dist/components/lh-header/lh-header",
+    "lh-aside": "@lh-ui/alipay/dist/components/lh-aside/lh-aside",
+    "lh-main": "@lh-ui/alipay/dist/components/lh-main/lh-main",
+    "lh-footer": "@lh-ui/alipay/dist/components/lh-footer/lh-footer"
+  }
+}

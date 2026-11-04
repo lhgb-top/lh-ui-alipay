@@ -1,0 +1,9 @@
+<!--
+  lh-badge 模板：包装器（修饰类）+ 被标记内容（默认插槽）+ 角标（__content）
+-->
+<view class="{{classes.join(' ')}}">
+  <slot></slot>
+  <view a:if="{{!hidden}}" class="lh-badge__content">
+    <text a:if="{{!isDot}}">{{displayValue}}</text>
+  </view>
+</view>

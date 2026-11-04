@@ -1,0 +1,35 @@
+<view class="demo-section">
+  <view class="demo-section__title">类型</view>
+  <view class="demo-row">
+    <lh-button type="default">默认</lh-button>
+    <lh-button type="primary">主要</lh-button>
+    <lh-button type="success">成功</lh-button>
+    <lh-button type="warning">警告</lh-button>
+    <lh-button type="danger">危险</lh-button>
+  </view>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">尺寸</view>
+  <view class="demo-row">
+    <lh-button size="small">small</lh-button>
+    <lh-button size="medium">medium</lh-button>
+    <lh-button size="large">large</lh-button>
+  </view>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">形态</view>
+  <view class="demo-row">
+    <lh-button plain>朴素</lh-button>
+    <lh-button round>圆角</lh-button>
+    <lh-button circle>圆</lh-button>
+    <lh-button block>块级</lh-button>
+  </view>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">状态</view>
+  <view class="demo-row">
+    <lh-button loading>加载中</lh-button>
+    <lh-button disabled>禁用</lh-button>
+    <lh-button onClick="onClick">点击事件</lh-button>
+  </view>
+</view>

@@ -1,0 +1,14 @@
+<!--
+  lh-loading-host 模板：全屏遮罩 + loading 图标旋转 + 可选文案
+-->
+<view
+  a:if="{{visible}}"
+  class="lh-loading {{classes.join(' ')}}"
+  style="{{maskStyle}}"
+  catchTouchMove="noop"
+>
+  <view class="lh-loading__spinner">
+    <text a:if="{{spinner}}" class="lh-loading__icon lh-iconfont lh-iconfont--loading"></text>
+    <text a:if="{{text}}" class="lh-loading__text">{{text}}</text>
+  </view>
+</view>

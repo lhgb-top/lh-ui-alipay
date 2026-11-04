@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Empty 空状态",
+  "usingComponents": {
+    "lh-empty": "@lh-ui/alipay/dist/components/lh-empty/lh-empty",
+    "lh-button": "@lh-ui/alipay/dist/components/lh-button/lh-button"
+  }
+}

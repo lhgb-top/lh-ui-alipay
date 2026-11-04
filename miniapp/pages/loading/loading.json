@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Loading 加载",
+  "usingComponents": {
+    "lh-button": "@lh-ui/alipay/dist/components/lh-button/lh-button",
+    "lh-loading-host": "@lh-ui/alipay/dist/loading/lh-loading-host"
+  }
+}

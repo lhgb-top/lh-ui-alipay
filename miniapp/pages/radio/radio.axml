@@ -1,0 +1,10 @@
+<view class="demo-section">
+  <view class="demo-section__title">单项选择（model-value 受控）</view>
+  <lh-radio label="选项 A" value="a" model-value="{{modelValue}}" onChange="onChange"></lh-radio>
+  <lh-radio label="选项 B" value="b" model-value="{{modelValue}}" onChange="onChange"></lh-radio>
+  <lh-radio label="选项 C" value="c" model-value="{{modelValue}}" onChange="onChange"></lh-radio>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">禁用</view>
+  <lh-radio label="不可选" value="d" disabled></lh-radio>
+</view>

@@ -1,0 +1,13 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础</view>
+  <lh-empty description="这里空空如也"></lh-empty>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">自定义图片 + 操作区</view>
+  <lh-empty
+    image="https://cdn.weicons.cn/demo/empty-custom.png"
+    description="没有找到相关结果"
+  >
+    <lh-button slot="actions" size="small" type="primary">返回首页</lh-button>
+  </lh-empty>
+</view>

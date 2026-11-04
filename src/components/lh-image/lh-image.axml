@@ -1,0 +1,18 @@
+<!--
+  lh-image 模板：内置 <image mode> + lazy-load；失败显示 alt 占位
+  类名由 logic 的 getImageClasses 计算（share BEM 规范 lh-image / lh-image--<mod>）
+-->
+<view class="{{classes.join(' ')}}" onTap="onImgClick">
+  <image
+    a:if="{{!loadError}}"
+    class="lh-image__inner lh-img"
+    src="{{src}}"
+    mode="{{mode}}"
+    lazy-load="{{lazy}}"
+    onError="onImgError"
+  >
+  </image>
+  <view a:else class="lh-image__error">
+    <text>{{alt}}</text>
+  </view>
+</view>

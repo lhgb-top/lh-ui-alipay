@@ -1,0 +1,21 @@
+<!--
+  lh-empty 模板：视觉区（image prop 自定义图片 > iconfont 兜底）+ 描述 + actions 插槽
+  （默认插槽插画分支因小程序无法探测插槽内容而不支持，见 logic.ts 端内差异）
+-->
+<view class="{{classes.join(' ')}}" aria-role="status">
+  <view a:if="{{image}}" class="lh-empty__image lh-empty__image--custom">
+    <image class="lh-img" src="{{image}}" mode="aspectFit"></image>
+  </view>
+  <view a:else class="lh-empty__image">
+    <text
+      class="lh-empty__illustration lh-iconfont lh-iconfont--image"
+      style="font-size: 48px; color: var(--lh-text-disabled, #C8C8C8);"
+    ></text>
+  </view>
+  <view a:if="{{description}}" class="lh-empty__description">
+    <text>{{description}}</text>
+  </view>
+  <view class="lh-empty__actions">
+    <slot name="actions"></slot>
+  </view>
+</view>

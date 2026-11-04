@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Card 卡片",
+  "usingComponents": {
+    "lh-card": "@lh-ui/alipay/dist/components/lh-card/lh-card",
+    "lh-tag": "@lh-ui/alipay/dist/components/lh-tag/lh-tag"
+  }
+}

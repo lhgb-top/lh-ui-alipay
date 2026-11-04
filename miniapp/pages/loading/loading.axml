@@ -1,0 +1,15 @@
+<view class="demo-section">
+  <view class="demo-section__title">全屏加载（2s 自动关闭）</view>
+  <lh-button type="primary" onClick="onLoading">默认文案</lh-button>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">自定义文案</view>
+  <lh-button type="success" onClick="onLoadingText">正在提交订单…</lh-button>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">自定义遮罩背景</view>
+  <lh-button type="warning" onClick="onLoadingBackground">深色遮罩</lh-button>
+</view>
+
+<!-- 挂载点组件（页面放一个即可，缺这个时服务调用只给开发期告警） -->
+<lh-loading-host />

@@ -1,0 +1,46 @@
+.demo-section {
+  margin-bottom: 24px;
+}
+.demo-section__title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.demo-layout-frame {
+  height: 320rpx;
+  margin-bottom: 12px;
+  border: 1px solid #d8d3cc;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.demo-layout-nested {
+  height: 100%;
+}
+.demo-layout-header {
+  padding: 10px;
+  background-color: #dfe8f5;
+  color: #3a5a8c;
+  font-size: 12px;
+  text-align: center;
+}
+.demo-layout-aside {
+  padding: 10px 6px;
+  background-color: #eef2f8;
+  color: #6a7a94;
+  font-size: 12px;
+  text-align: center;
+}
+.demo-layout-main {
+  padding: 10px;
+  background-color: #fff;
+  color: #5a5a5a;
+  font-size: 12px;
+  text-align: center;
+}
+.demo-layout-footer {
+  padding: 10px;
+  background-color: #f5f2ec;
+  color: #8a8a8a;
+  font-size: 12px;
+  text-align: center;
+}

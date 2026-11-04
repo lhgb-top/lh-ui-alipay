@@ -1,0 +1,7 @@
+<!--
+  lh-row 模板：24 列 CSS Grid 容器
+  类名由 logic 的 getRowClasses 计算（share BEM 规范 lh-row / lh-row--<mod>）
+-->
+<view class="{{classes.join(' ')}}">
+  <slot></slot>
+</view>

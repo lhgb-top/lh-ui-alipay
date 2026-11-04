@@ -1,0 +1,29 @@
+<!--
+  lh-input 模板：内置 <input> 标签受控渲染
+  float label 浮起态由 labelClasses 控制（share getInputLabelClassNames 真源）
+-->
+<view class="{{wrapperClasses.join(' ')}}">
+  <label
+    a:if="{{label}}"
+    class="{{labelClasses.join(' ')}}"
+  >{{label}}</label>
+  <input
+    class="lh-input__control"
+    style="{{controlStyle}}"
+    value="{{value}}"
+    type="{{type}}"
+    password="{{password}}"
+    placeholder="{{placeholder}}"
+    maxlength="{{maxlength === null || maxlength === undefined ? -1 : maxlength}}"
+    disabled="{{disabled}}"
+    onInput="onInput"
+    onFocus="onFocus"
+    onBlur="onBlur"
+  />
+  <text
+    a:if="{{clearable && value && !disabled}}"
+    class="lh-input__clear lh-iconfont lh-iconfont--close"
+    catchTap="onClear"
+  ></text>
+  <text a:if="{{showLimit}}" class="lh-input__count">{{wordCount}}</text>
+</view>

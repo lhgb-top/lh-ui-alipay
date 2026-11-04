@@ -1,0 +1,22 @@
+<!--
+  lh-avatar 模板：图片 → 图标 → 文字首字 三级回退
+  类名由 logic 的 getAvatarClasses 计算（share BEM 规范 lh-avatar / lh-avatar--<mod>）
+-->
+<view
+  class="{{classes.join(' ')}}"
+  aria-role="img"
+  aria-label="{{alt || text || icon}}"
+>
+  <image
+    a:if="{{showImage && !loadError}}"
+    class="lh-avatar__img lh-img"
+    src="{{src}}"
+    mode="{{mode}}"
+    onError="onImgError"
+  />
+  <text
+    a:elif="{{icon}}"
+    class="lh-avatar__icon lh-iconfont lh-iconfont--{{icon}}"
+  ></text>
+  <text a:else class="lh-avatar__text">{{displayText}}</text>
+</view>

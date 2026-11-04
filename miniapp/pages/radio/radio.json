@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Radio",
+  "usingComponents": {
+    "lh-radio": "@lh-ui/alipay/dist/components/lh-radio/lh-radio"
+  }
+}

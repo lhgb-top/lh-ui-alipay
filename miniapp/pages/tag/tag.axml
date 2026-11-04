@@ -1,0 +1,25 @@
+<view class="demo-section">
+  <view class="demo-section__title">类型</view>
+  <view class="demo-row">
+    <lh-tag type="default">默认</lh-tag>
+    <lh-tag type="primary">主要</lh-tag>
+    <lh-tag type="success">成功</lh-tag>
+    <lh-tag type="warning">警告</lh-tag>
+    <lh-tag type="danger">危险</lh-tag>
+  </view>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">尺寸与形态</view>
+  <view class="demo-row">
+    <lh-tag size="small">small</lh-tag>
+    <lh-tag size="medium">medium</lh-tag>
+    <lh-tag round>圆角</lh-tag>
+  </view>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">可关闭</view>
+  <view class="demo-row">
+    <lh-tag closable type="primary">点 x 关闭</lh-tag>
+    <lh-tag closable disabled type="info">禁用</lh-tag>
+  </view>
+</view>

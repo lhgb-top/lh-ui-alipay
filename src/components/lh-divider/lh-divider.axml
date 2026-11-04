@@ -1,0 +1,11 @@
+<!--
+  lh-divider 模板：线 + 可选文案
+  类名由 logic 的 getDividerClasses 计算（share BEM 规范）；
+  文案走 text prop，插槽内容拼接其后（vue3 / uniapp 端为纯默认插槽）
+-->
+<view class="{{classes.join(' ')}}">
+  <view a:if="{{text}}" class="lh-divider__label">
+    <text>{{text}}</text>
+    <slot></slot>
+  </view>
+</view>

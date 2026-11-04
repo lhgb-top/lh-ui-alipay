@@ -1,0 +1,21 @@
+<view class="demo-section">
+  <view class="demo-section__title">message 命令式服务</view>
+  <view class="demo-row">
+    <lh-button type="success" onClick="onMessage" data-type="success">success</lh-button>
+    <lh-button type="warning" onClick="onMessage" data-type="warning">warning</lh-button>
+    <lh-button type="danger" onClick="onMessage" data-type="error">error</lh-button>
+    <lh-button type="info" onClick="onMessage" data-type="info">info</lh-button>
+  </view>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">手动关闭（duration 0 + showClose）</view>
+  <lh-button onClick="onClosable">常驻消息</lh-button>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">loading 命令式服务</view>
+  <lh-button type="primary" onClick="onLoading">全屏加载 2s</lh-button>
+</view>
+
+<!-- 挂载点组件（页面各放一个即可，缺这个时服务调用只给开发期告警） -->
+<lh-message-host />
+<lh-loading-host />

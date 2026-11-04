@@ -1,0 +1,5 @@
+<!--
+  lh-icon 模板：iconfont 字体渲染（小程序不支持 <svg>）
+  使用方需在 app.acss 引入 @lh-ui/alipay/dist/icon/iconfont.acss
+-->
+<text class="lh-iconfont {{classes.join(' ')}}" style="{{iconStyle}}"></text>

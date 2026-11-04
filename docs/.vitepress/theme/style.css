@@ -1,0 +1,61 @@
+/* 站点样式：HTML 手机框模拟器（D19 模式，零框架依赖） */
+
+/* 模拟器外框 */
+.sim-frame {
+  position: relative;
+  width: 320px;
+  min-height: 480px;
+  margin: 16px auto;
+  padding: 32px 12px;
+  border: 12px solid #1d2129;
+  border-radius: 36px;
+  background-color: #f5f6f8;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+/* 模拟器内部基础 reset：模拟器 HTML 复用真实 lh-* 类（净化 ACSS 产物），
+   浏览器对原生标签的默认样式与小程序渲染容器不同，这里归零对齐 */
+.sim-frame {
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+  line-height: 1.5;
+  color: var(--lh-text-regular, #5a5a5a);
+}
+.sim-frame button,
+.sim-frame input,
+.sim-frame textarea {
+  appearance: none;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+.sim-frame p {
+  margin: 0;
+}
+.sim-frame img {
+  display: block;
+  max-width: 100%;
+}
+
+/* 非真机渲染声明条（R-n7 对策：避免「已见即真机」错觉） */
+.sim-note {
+  margin: 8px auto;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: #fff7e8;
+  color: #d4690a;
+  font-size: 12px;
+  text-align: center;
+  width: fit-content;
+}
+
+html.dark .sim-frame {
+  background-color: #17171a;
+  border-color: #3a3a3f;
+}
+
+html.dark .sim-note {
+  background-color: #3a2c10;
+  color: #ffb454;
+}

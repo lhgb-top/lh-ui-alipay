@@ -1,0 +1,4 @@
+/**
+ * badge demo
+ */
+Page({})

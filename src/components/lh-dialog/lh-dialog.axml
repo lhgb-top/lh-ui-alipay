@@ -1,0 +1,28 @@
+<!--
+  lh-dialog 模板：页面级 mask + 弹层
+  catchtouchmove 拦截滚动穿透；slot 分 footer（操作区）与默认（内容区）
+-->
+<view
+  a:if="{{visible}}"
+  class="lh-dialog__mask"
+  catchTap="onModalClick"
+  catchTouchMove="noop"
+>
+  <view
+    class="{{classes.join(' ')}}"
+    style="{{contentStyle}}"
+    catchTap="noop"
+    catchTouchMove="noop"
+  >
+    <view a:if="{{title}}" class="lh-dialog__header">
+      <text class="lh-dialog__title">{{title}}</text>
+      <text class="lh-dialog__close lh-iconfont lh-iconfont--close" catchTap="onClose"></text>
+    </view>
+    <view class="lh-dialog__body">
+      <slot></slot>
+    </view>
+    <view class="lh-dialog__footer">
+      <slot name="footer"></slot>
+    </view>
+  </view>
+</view>

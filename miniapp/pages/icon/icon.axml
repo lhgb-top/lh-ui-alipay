@@ -1,0 +1,16 @@
+<view class="demo-section">
+  <view class="demo-section__title">尺寸（fontSize）</view>
+  <view class="demo-row">
+    <lh-icon name="check" size="16"></lh-icon>
+    <lh-icon name="check" size="24"></lh-icon>
+    <lh-icon name="check" size="32"></lh-icon>
+  </view>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">颜色</view>
+  <view class="demo-row">
+    <lh-icon name="check" size="24" color="#3a7afe"></lh-icon>
+    <lh-icon name="close" size="24" color="#f53f3f"></lh-icon>
+    <lh-icon name="loading" size="24" color="#00b42a"></lh-icon>
+  </view>
+</view>

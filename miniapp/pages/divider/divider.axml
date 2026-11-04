@@ -1,0 +1,12 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法</view>
+  <lh-divider></lh-divider>
+  <lh-divider dashed></lh-divider>
+  <lh-divider direction="vertical"></lh-divider>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">带文案（text prop，小程序端等价形态）</view>
+  <lh-divider text="章节一"></lh-divider>
+  <lh-divider text="靠左" label-position="left"></lh-divider>
+  <lh-divider text="靠右" label-position="right" border-style="dotted"></lh-divider>
+</view>

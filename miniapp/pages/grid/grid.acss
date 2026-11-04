@@ -1,0 +1,25 @@
+.demo-section {
+  margin-bottom: 24px;
+}
+.demo-section__title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.demo-grid-cell {
+  padding: 10px 8px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  background-color: #e8edf5;
+  color: #3a5a8c;
+  font-size: 12px;
+  text-align: center;
+}
+.demo-grid-cell--dark {
+  background-color: #3a5a8c;
+  color: #fff;
+}
+.demo-grid-row {
+  background-color: #f0f0f0;
+  border-radius: 6px;
+}

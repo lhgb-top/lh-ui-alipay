@@ -1,0 +1,14 @@
+<view class="demo-home">
+  <view class="demo-home__title">lh-ui-alipay demos</view>
+  <view class="demo-home__desc">支付宝小程序原生组件库（总纲 D24 / M8）—— 点击进入各组件 demo</view>
+  <view
+    a:for="{{components}}"
+    a:key="*this"
+    class="demo-home__item"
+    data-name="{{item}}"
+    onTap="onTap"
+  >
+    <text>{{item}}</text>
+    <text class="demo-home__arrow lh-iconfont lh-iconfont--chevron-right"></text>
+  </view>
+</view>

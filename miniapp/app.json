@@ -1,0 +1,31 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/button/button",
+    "pages/icon/icon",
+    "pages/input/input",
+    "pages/tag/tag",
+    "pages/checkbox/checkbox",
+    "pages/radio/radio",
+    "pages/switch/switch",
+    "pages/dialog/dialog",
+    "pages/message/message",
+    "pages/config-provider/config-provider",
+    "pages/loading/loading",
+    "pages/divider/divider",
+    "pages/space/space",
+    "pages/grid/grid",
+    "pages/layout/layout",
+    "pages/avatar/avatar",
+    "pages/badge/badge",
+    "pages/card/card",
+    "pages/empty/empty",
+    "pages/image/image"
+  ],
+  "window": {
+    "defaultTitle": "lh-ui-alipay demos",
+    "titleBarColor": "#ffffff",
+    "pullRefresh": false,
+    "allowsBounceVertical": "NO"
+  }
+}

@@ -1,0 +1,12 @@
+.demo-section {
+  margin-bottom: 24px;
+}
+.demo-section__title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.demo-card-footer {
+  display: flex;
+  justify-content: flex-end;
+}

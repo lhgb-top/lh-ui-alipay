@@ -1,0 +1,16 @@
+<view class="demo-section">
+  <view class="demo-section__title">对话框</view>
+  <lh-button type="primary" onClick="open">打开 dialog</lh-button>
+</view>
+
+<lh-dialog
+  visible="{{visible}}"
+  title="提示"
+  onClose="onClose"
+>
+  <view>这是 lh-dialog 的内容区，点遮罩或右上角 x 关闭。</view>
+  <view slot="footer" class="dialog-demo-footer">
+    <lh-button onClick="onClose">取消</lh-button>
+    <lh-button type="primary" onClick="onClose">确定</lh-button>
+  </view>
+</lh-dialog>

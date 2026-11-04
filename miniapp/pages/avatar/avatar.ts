@@ -1,0 +1,4 @@
+/**
+ * avatar demo
+ */
+Page({})

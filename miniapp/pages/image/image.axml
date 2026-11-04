@@ -1,0 +1,21 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（fit 裁切模式）</view>
+  <lh-space size="medium">
+    <lh-image class="demo-img" src="https://cdn.weicons.cn/demo/ink-1.jpg" alt="山水" fit="cover"></lh-image>
+    <lh-image class="demo-img" src="https://cdn.weicons.cn/demo/ink-1.jpg" alt="山水" fit="contain"></lh-image>
+  </lh-space>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">点击预览（my.previewImage）</view>
+  <lh-image
+    class="demo-img"
+    src="https://cdn.weicons.cn/demo/ink-1.jpg"
+    alt="山水"
+    preview
+    preview-src-list="{{['https://cdn.weicons.cn/demo/ink-1.jpg', 'https://cdn.weicons.cn/demo/ink-2.jpg']}}"
+  ></lh-image>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">加载失败（alt 占位）</view>
+  <lh-image class="demo-img" src="https://not-exist.example/x.png" alt="加载失败"></lh-image>
+</view>

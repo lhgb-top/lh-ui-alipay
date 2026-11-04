@@ -1,0 +1,7 @@
+<!--
+  lh-space 模板：flex + gap 间距容器
+  类名走 share BEM（--horizontal/--vertical/--wrap/--档位），gap 与对齐走内联样式
+-->
+<view class="{{classes.join(' ')}}" style="{{spaceStyle}}">
+  <slot></slot>
+</view>

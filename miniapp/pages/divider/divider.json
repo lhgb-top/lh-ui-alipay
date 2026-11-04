@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Divider 分割线",
+  "usingComponents": {
+    "lh-divider": "@lh-ui/alipay/dist/components/lh-divider/lh-divider"
+  }
+}

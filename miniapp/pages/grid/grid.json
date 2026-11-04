@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Layout 栅格",
+  "usingComponents": {
+    "lh-row": "@lh-ui/alipay/dist/components/lh-row/lh-row",
+    "lh-col": "@lh-ui/alipay/dist/components/lh-col/lh-col"
+  }
+}

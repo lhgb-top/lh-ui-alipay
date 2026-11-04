@@ -1,0 +1,17 @@
+<view class="demo-section">
+  <view class="demo-section__title">水平间距（档位）</view>
+  <lh-space size="small"><lh-tag>small</lh-tag><lh-tag>间距</lh-tag><lh-tag>8px</lh-tag></lh-space>
+  <lh-space size="medium"><lh-tag>medium</lh-tag><lh-tag>间距</lh-tag><lh-tag>16px</lh-tag></lh-space>
+  <lh-space size="large"><lh-tag>large</lh-tag><lh-tag>间距</lh-tag><lh-tag>24px</lh-tag></lh-space>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">垂直与自定义间距</view>
+  <lh-space direction="vertical" size="large">
+    <lh-button size="small">第一项</lh-button>
+    <lh-button size="small">第二项</lh-button>
+  </lh-space>
+  <lh-space size="{{12}}">
+    <lh-button size="small">数字 12</lh-button>
+    <lh-button size="small">像素间距</lh-button>
+  </lh-space>
+</view>

@@ -1,0 +1,4 @@
+<!-- lh-main 模板：布局主区（类名在 lh-layout 的 acss 里） -->
+<view class="{{classes.join(' ')}}">
+  <slot></slot>
+</view>

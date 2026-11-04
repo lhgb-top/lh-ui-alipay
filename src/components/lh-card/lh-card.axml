@@ -1,0 +1,24 @@
+<!--
+  lh-card 模板：header（title / header+extra 插槽）+ body（loading 骨架 / 默认插槽）+ footer 插槽
+  类名由 logic 的 getCardClasses 计算（share BEM 规范 lh-card / lh-card--<mod>）
+-->
+<view
+  class="{{classes.join(' ')}}"
+  onTap="onTap"
+>
+  <view a:if="{{title}}" class="lh-card__header">
+    <text class="lh-card__title">{{title}}</text>
+    <slot name="extra"></slot>
+  </view>
+  <view class="lh-card__body">
+    <block a:if="{{loading}}">
+      <view class="lh-card__loading-line"></view>
+      <view class="lh-card__loading-line lh-card__loading-line--wide"></view>
+      <view class="lh-card__loading-line lh-card__loading-line--narrow"></view>
+    </block>
+    <slot a:else></slot>
+  </view>
+  <view class="lh-card__footer">
+    <slot name="footer"></slot>
+  </view>
+</view>

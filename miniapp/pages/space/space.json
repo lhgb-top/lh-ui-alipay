@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "Space 间距",
+  "usingComponents": {
+    "lh-space": "@lh-ui/alipay/dist/components/lh-space/lh-space",
+    "lh-button": "@lh-ui/alipay/dist/components/lh-button/lh-button",
+    "lh-tag": "@lh-ui/alipay/dist/components/lh-tag/lh-tag"
+  }
+}

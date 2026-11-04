@@ -1,0 +1,18 @@
+<view class="demo-section">
+  <view class="demo-section__title">上-中-下结构</view>
+  <lh-layout direction="vertical" class="demo-layout-frame">
+    <lh-header class="demo-layout-header">顶栏</lh-header>
+    <lh-main class="demo-layout-main">主区</lh-main>
+    <lh-footer class="demo-layout-footer">底栏</lh-footer>
+  </lh-layout>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">侧栏结构（horizontal + aside）</view>
+  <lh-layout class="demo-layout-frame">
+    <lh-aside width="80" class="demo-layout-aside">侧栏</lh-aside>
+    <lh-layout direction="vertical" class="demo-layout-nested">
+      <lh-header class="demo-layout-header">顶栏</lh-header>
+      <lh-main class="demo-layout-main">主区</lh-main>
+    </lh-layout>
+  </lh-layout>
+</view>

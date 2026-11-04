@@ -1,0 +1,14 @@
+/**
+ * lh-ui-alipay demo 工程全局样式：引入组件库主题令牌与 iconfont
+ *
+ * 【端机制】ACSS @import 不做 npm 包名→mini_npm 的映射（该映射只
+ * 用于 usingComponents 的 js/json 解析），acss 引用必须走相对路径——
+ * app.acss 与 mini_npm 同处 miniappRoot，故相对 ./mini_npm。
+ * 这也是使用方引入主题的标准形态（见 docs/guide/installation）。
+ */
+@import './mini_npm/@lh-ui/alipay/dist/theme/index.acss';
+@import './mini_npm/@lh-ui/alipay/dist/icon/iconfont.acss';
+
+page {
+  background-color: #f5f6f8;
+}

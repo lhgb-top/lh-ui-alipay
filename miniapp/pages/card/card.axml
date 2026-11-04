@@ -1,0 +1,19 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（title + 内容）</view>
+  <lh-card title="山水小记">
+    <text>寄蜉蝣于天地，渺沧海之一粟。</text>
+  </lh-card>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">可点击 + footer 插槽</view>
+  <lh-card title="可点击卡片" clickable onClick="onCardTap">
+    <text>点按整卡触发 click 事件。</text>
+    <view slot="footer" class="demo-card-footer">
+      <lh-tag size="small">footer 插槽</lh-tag>
+    </view>
+  </lh-card>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">加载态（骨架行）</view>
+  <lh-card title="加载中" loading></lh-card>
+</view>

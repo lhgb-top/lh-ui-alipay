@@ -1,0 +1,21 @@
+<!--
+  lh-button 模板：内置 <button> 标签保留原生表单提交与支付宝开放能力
+  类名由 logic 的 getButtonClasses 计算（share BEM 规范 lh-button / lh-button--<mod>）
+
+  【平台差异登记】支付宝 button 的开放能力事件与微信不同：
+  - 微信侧用 bindgetuserinfo / bindgetphonenumber / bindopensetting 各自回调；
+  - 支付宝侧统一为 getAuthorize 授权流（open-type="getAuthorize" + onGetAuthorize）
+    与 onError 失败回调。本组件仍把回调原样透传为 opentypeevent 事件（detail 随平台），
+    props 契约（open-type 字符串）与 wxapp 端保持一致，由使用方按平台填合法值。
+-->
+<button
+  class="lh-button {{classes.join(' ')}}"
+  open-type="{{openType}}"
+  loading="{{loading}}"
+  disabled="{{disabled}}"
+  onTap="onTap"
+  onGetAuthorize="onOpenTypeEvent"
+  onError="onOpenTypeEvent"
+>
+  <slot></slot>
+</button>

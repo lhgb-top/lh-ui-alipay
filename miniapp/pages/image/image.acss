@@ -1,0 +1,14 @@
+.demo-section {
+  margin-bottom: 24px;
+}
+.demo-section__title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.demo-img {
+  width: 120px;
+  height: 90px;
+  border-radius: 8px;
+  background-color: #f0f0f0;
+}

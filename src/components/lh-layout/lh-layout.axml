@@ -1,0 +1,6 @@
+<!--
+  lh-layout 模板：页面布局容器（--horizontal / --vertical 两个方向类）
+-->
+<view class="{{classes.join(' ')}}">
+  <slot></slot>
+</view>

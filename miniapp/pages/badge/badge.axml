@@ -1,0 +1,18 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（数字封顶 / 圆点 / 文案）</view>
+  <lh-space size="large">
+    <lh-badge value="12"><lh-button size="small">消息</lh-button></lh-badge>
+    <lh-badge value="120" max="99"><lh-button size="small">封顶</lh-button></lh-badge>
+    <lh-badge is-dot><lh-button size="small">圆点</lh-button></lh-badge>
+    <lh-badge content="新"><lh-button size="small">文案</lh-button></lh-badge>
+  </lh-space>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">语义色与隐藏</view>
+  <lh-space size="large">
+    <lh-badge value="3" type="primary"><lh-tag>primary</lh-tag></lh-badge>
+    <lh-badge value="3" type="success"><lh-tag>success</lh-tag></lh-badge>
+    <lh-badge value="3" type="warning"><lh-tag>warning</lh-tag></lh-badge>
+    <lh-badge value="0" show-zero><lh-tag>show-zero</lh-tag></lh-badge>
+  </lh-space>
+</view>

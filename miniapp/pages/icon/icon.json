@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Icon",
+  "usingComponents": {
+    "lh-icon": "@lh-ui/alipay/dist/components/lh-icon/lh-icon"
+  }
+}

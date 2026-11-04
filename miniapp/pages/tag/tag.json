@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Tag",
+  "usingComponents": {
+    "lh-tag": "@lh-ui/alipay/dist/components/lh-tag/lh-tag"
+  }
+}

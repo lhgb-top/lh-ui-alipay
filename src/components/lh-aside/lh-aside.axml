@@ -1,0 +1,4 @@
+<!-- lh-aside 模板：布局侧栏（类名在 lh-layout 的 acss 里，宽度走内联样式） -->
+<view class="{{classes.join(' ')}}" style="{{asideStyle}}">
+  <slot></slot>
+</view>

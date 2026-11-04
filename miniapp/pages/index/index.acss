@@ -1,0 +1,22 @@
+.demo-home {
+  padding: 16px;
+}
+.demo-home__title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.demo-home__desc {
+  font-size: 12px;
+  color: #86909c;
+  margin-bottom: 16px;
+}
+.demo-home__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  background-color: #fff;
+  border-radius: 8px;
+}

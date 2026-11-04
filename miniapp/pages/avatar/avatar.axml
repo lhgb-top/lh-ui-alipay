@@ -1,0 +1,17 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（图片 / 图标 / 文字）</view>
+  <lh-space size="medium">
+    <lh-avatar src="https://cdn.weicons.cn/demo/avatar-1.png" alt="水墨"></lh-avatar>
+    <lh-avatar icon="user"></lh-avatar>
+    <lh-avatar text="水墨"></lh-avatar>
+  </lh-space>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">尺寸与形状</view>
+  <lh-space size="medium">
+    <lh-avatar text="小" size="small"></lh-avatar>
+    <lh-avatar text="中" size="medium"></lh-avatar>
+    <lh-avatar text="大" size="large"></lh-avatar>
+    <lh-avatar text="方" shape="square"></lh-avatar>
+  </lh-space>
+</view>

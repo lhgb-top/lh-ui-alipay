@@ -1,0 +1,94 @@
+{
+  "name": "@lh-ui/alipay",
+  "type": "module",
+  "version": "0.1.0",
+  "description": "lh-ui 支付宝小程序原生 UI 组件库（Component 构造器 + AXML/ACSS/SJS，零第三方框架依赖），基于 @lh-ui/share 框架无关共享层",
+  "license": "Apache-2.0",
+  "author": "lhgb <i@lhgb.top>",
+  "keywords": [
+    "lh-ui",
+    "ui",
+    "components",
+    "component-library",
+    "design-system",
+    "alipay",
+    "miniprogram",
+    "tinyapp",
+    "小程序",
+    "支付宝小程序",
+    "chinese-style",
+    "ink-wash"
+  ],
+  "homepage": "https://www.lhgb.top/lhui/alipay/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lhgb-top/lh-ui-alipay.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lhgb-top/lh-ui-alipay/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "**/*.acss",
+    "**/*.scss"
+  ],
+  "packageManager": "pnpm@10.34.5",
+  "scripts": {
+    "sync:share": "node scripts/local-share-sync.mjs",
+    "build": "pnpm run sync:share && pnpm run build:iconfont && pnpm run build:styles && pnpm run build:components",
+    "build:assets": "pnpm run sync:share && pnpm run build:iconfont && pnpm run build:styles",
+    "build:iconfont": "node scripts/build-iconfont.mjs",
+    "build:styles": "node scripts/build-styles.mjs",
+    "build:components": "node scripts/build-components.mjs",
+    "verify:acss": "node scripts/verify-acss.mjs",
+    "build:docs-styles": "node scripts/build-docs-styles.mjs",
+    "lint": "eslint src tests scripts docs/.vitepress vitest.config.ts",
+    "lint:fix": "eslint src tests scripts docs/.vitepress vitest.config.ts --fix",
+    "format": "prettier --write .prettierrc.json eslint.config.mjs .changeset/**/*.md",
+    "format:check": "prettier --check .prettierrc.json eslint.config.mjs .changeset/**/*.md",
+    "typecheck": "node scripts/gen-dev-tsconfig.mjs && tsc -p tsconfig.dev.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "changeset": "changeset",
+    "changeset:status": "changeset status",
+    "changeset:version": "changeset version",
+    "changeset:publish": "changeset publish",
+    "release": "changeset publish",
+    "release:push": "node scripts/push-release.mjs",
+    "prepublishOnly": "pnpm run build && pnpm run verify:acss",
+    "docs:dev": "pnpm run build:assets && pnpm run build:docs-styles && vitepress dev docs --port 5189",
+    "docs:build": "pnpm run build:assets && pnpm run build:docs-styles && vitepress build docs",
+    "docs:preview": "vitepress preview docs --port 5189"
+  },
+  "dependencies": {
+    "@lh-ui/share": "^0.4.0"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.0.3",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.1",
+    "eslint": "^10.10.0",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.12.0",
+    "postcss": "^8.5.6",
+    "prettier": "^3.9.7",
+    "sass": "^1.104.1",
+    "svgtofont": "^3.6.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.72.1",
+    "vitepress": "^1.6.3",
+    "vitest": "^2.1.9"
+  }
+}

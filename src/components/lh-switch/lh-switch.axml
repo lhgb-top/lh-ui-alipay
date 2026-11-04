@@ -1,0 +1,12 @@
+<!--
+  lh-switch 模板：自绘 view（内置 <switch> 样式难统一）
+  加载态用 lh-icon（name=loading）旋转，滚动条文本走 labelText
+-->
+<view class="{{classes.join(' ')}}" onTap="onTap">
+  <text a:if="{{labelText}}" class="lh-switch__text">{{labelText}}</text>
+  <view class="lh-switch__track">
+    <view class="lh-switch__thumb">
+      <text a:if="{{loading}}" class="lh-switch__loading lh-iconfont lh-iconfont--loading"></text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "ConfigProvider 配置",
+  "usingComponents": {
+    "lh-button": "@lh-ui/alipay/dist/components/lh-button/lh-button",
+    "lh-config-provider": "@lh-ui/alipay/dist/components/lh-config-provider/lh-config-provider"
+  }
+}

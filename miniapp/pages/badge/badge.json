@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "Badge 徽标",
+  "usingComponents": {
+    "lh-badge": "@lh-ui/alipay/dist/components/lh-badge/lh-badge",
+    "lh-button": "@lh-ui/alipay/dist/components/lh-button/lh-button",
+    "lh-tag": "@lh-ui/alipay/dist/components/lh-tag/lh-tag",
+    "lh-space": "@lh-ui/alipay/dist/components/lh-space/lh-space"
+  }
+}

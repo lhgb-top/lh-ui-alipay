@@ -1,0 +1,7 @@
+<!--
+  lh-col 模板：栅格列（CSS Grid 定位项）
+  类名在 lh-row 的 acss 里（shared 隔离复用），定位走内联 grid-column
+-->
+<view class="{{classes.join(' ')}}" style="{{colStyle}}">
+  <slot></slot>
+</view>

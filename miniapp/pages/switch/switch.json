@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Switch",
+  "usingComponents": {
+    "lh-switch": "@lh-ui/alipay/dist/components/lh-switch/lh-switch"
+  }
+}

@@ -1,0 +1,37 @@
+# 依赖
+node_modules/
+.pnpm-store/
+
+# 构建产物
+dist/
+src/components/*/lh-*.acss
+src/theme/index.acss
+src/icon/iconfont.acss
+src/icon/icon-map.ts
+
+# 本地联动产物（local-share-sync.mjs 同步的 share 产物，gitignore）
+vendor/
+
+# 开发者工具产物
+miniapp/mini_npm/
+miniapp/.tinyapp/
+
+# 文档站产物
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+docs/.vitepress/theme/lh-styles.css
+
+# 备案同步产物
+docs/.beian/beian.json
+
+# 杂项
+*.log
+.DS_Store
+.idea/
+.vsbook/
+tsconfig.dev.json
+
+# ---------- AI 工具产物目录（不上传）----------
+.mimosa/
+.v2c/
+.zcode/

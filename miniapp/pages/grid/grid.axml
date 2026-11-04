@@ -1,0 +1,27 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础栅格（24 列制）</view>
+  <lh-row>
+    <lh-col span="8"><view class="demo-grid-cell">span 8</view></lh-col>
+    <lh-col span="8"><view class="demo-grid-cell demo-grid-cell--dark">span 8</view></lh-col>
+    <lh-col span="8"><view class="demo-grid-cell">span 8</view></lh-col>
+  </lh-row>
+  <lh-row>
+    <lh-col span="4"><view class="demo-grid-cell">4</view></lh-col>
+    <lh-col span="16"><view class="demo-grid-cell demo-grid-cell--dark">16</view></lh-col>
+    <lh-col span="4"><view class="demo-grid-cell">4</view></lh-col>
+  </lh-row>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">分栏偏移（offset）</view>
+  <lh-row>
+    <lh-col span="8"><view class="demo-grid-cell">span 8</view></lh-col>
+    <lh-col span="8" offset="8"><view class="demo-grid-cell demo-grid-cell--dark">offset 8</view></lh-col>
+  </lh-row>
+</view>
+<view class="demo-section">
+  <view class="demo-section__title">对齐（justify / align）</view>
+  <lh-row justify="space-between" align="middle" class="demo-grid-row">
+    <lh-col span="6"><view class="demo-grid-cell">justify-between</view></lh-col>
+    <lh-col span="6"><view class="demo-grid-cell demo-grid-cell--dark">align-middle</view></lh-col>
+  </lh-row>
+</view>
