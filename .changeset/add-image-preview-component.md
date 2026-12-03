@@ -1,3 +1,4 @@
+---
 '@lh-ui/alipay': minor
 ---
 
