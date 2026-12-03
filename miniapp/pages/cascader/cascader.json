@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Cascader 级联选择",
+  "usingComponents": {
+    "lh-cascader": "@lh-ui/alipay/dist/components/lh-cascader/lh-cascader"
+  }
+}

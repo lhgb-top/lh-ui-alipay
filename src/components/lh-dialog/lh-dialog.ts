@@ -8,7 +8,13 @@
  * 滚动穿透问题的 DOM 解法）。
  */
 import type { AlipayComponentOptions, AlipayComponentInstance } from '../../types/alipay'
-import { LH_DIALOG_DEFAULTS, canDialogClose, getDialogClasses, getDialogContentStyle } from './logic'
+import {
+  LH_DIALOG_DEFAULTS,
+  canDialogClose,
+  getDialogAriaFields,
+  getDialogClasses,
+  getDialogContentStyle,
+} from './logic'
 import type { LhDialogProps } from './logic'
 import { normalizePropsKeys } from '../../utils/props'
 
@@ -36,6 +42,9 @@ export function createLhDialogOptions(): AlipayComponentOptions {
     data: {
       classes: [] as string[],
       contentStyle: '',
+      // 无障碍（getDialogAriaFields 真源）
+      ariaRole: 'dialog',
+      ariaModal: true,
     },
 
     observers: {
@@ -53,9 +62,12 @@ export function createLhDialogOptions(): AlipayComponentOptions {
 
     methods: {
       buildViewState(props: LhDialogProps) {
+        const aria = getDialogAriaFields()
         return {
           classes: getDialogClasses(props),
           contentStyle: getDialogContentStyle(props),
+          ariaRole: aria.role,
+          ariaModal: aria.modal,
         }
       },
       onModalClick(this: LhDialogInstance) {

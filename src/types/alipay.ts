@@ -58,4 +58,16 @@ export interface AlipayComponentOptions {
   }
   externalClasses?: string[]
   relations?: Record<string, unknown>
+  properties?: Record<string, AlipayPropertyOption>
+  data?: Record<string, unknown>
+  /** observers 的字段监听键（逗号分隔多字段）与 handler；this 宽松见类注释 */
+  observers?: Record<string, (...args: unknown[]) => unknown>
+  lifetimes?: {
+    attached?(this: AlipayComponentInstance): void
+    detached?(this: AlipayComponentInstance): void
+    ready?(this: AlipayComponentInstance): void
+  }
+  /** 方法表；this 各组件自定义接口，故参数与 this 一律宽松（类注释同款理由） */
+   
+  methods?: Record<string, (...args: any[]) => any>
 }

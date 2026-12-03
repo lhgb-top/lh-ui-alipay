@@ -1,0 +1,20 @@
+<!--
+  lh-barcode 模板：canvas[type=2d] 画布（share encodeBarcode →
+  drawBarcodeToCanvas 重绘，编码真源在 core）+ 可读数字节点。
+  canvas 为端能力节点：宽高内联 style，class 沿用 share 的
+  lh-barcode__canvas（display: block 令牌形态），节点选取走 id，
+  对齐 lh-qrcode 纪律。根节点承载 aria-role="img" + aria-label。
+-->
+<view
+  class="{{classes.join(' ')}}"
+  aria-role="{{ariaRole}}"
+  aria-label="{{ariaLabel}}"
+>
+  <canvas
+    type="2d"
+    id="{{canvasId}}"
+    class="lh-barcode__canvas"
+    style="width: {{canvasWidth}}px; height: {{canvasHeight}}px;"
+  ></canvas>
+  <text a:if="{{showText}}" class="lh-barcode__text">{{codeText}}</text>
+</view>

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Select",
+  "usingComponents": {
+    "lh-select": "@lh-ui/alipay/dist/components/lh-select/lh-select"
+  }
+}

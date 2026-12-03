@@ -1,0 +1,86 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（插槽直写 swiper-item）</view>
+  <lh-carousel count="{{3}}" height="{{140}}" aria-label="示例轮播">
+    <swiper-item>
+      <view class="carousel-page carousel-page--1"><text>山水第一页</text></view>
+    </swiper-item>
+    <swiper-item>
+      <view class="carousel-page carousel-page--2"><text>花鸟第二页</text></view>
+    </swiper-item>
+    <swiper-item>
+      <view class="carousel-page carousel-page--3"><text>人物第三页</text></view>
+    </swiper-item>
+  </lh-carousel>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">自动轮播（3s 间隔）+ 不循环</view>
+  <lh-carousel count="{{3}}" height="{{140}}" autoplay="{{3000}}" loop="{{false}}">
+    <swiper-item>
+      <view class="carousel-page carousel-page--1"><text>第一页</text></view>
+    </swiper-item>
+    <swiper-item>
+      <view class="carousel-page carousel-page--2"><text>第二页</text></view>
+    </swiper-item>
+    <swiper-item>
+      <view class="carousel-page carousel-page--3"><text>第三页</text></view>
+    </swiper-item>
+  </lh-carousel>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">overlay 叠加指示器 / none 无指示器</view>
+  <lh-carousel count="{{3}}" height="{{140}}" indicator-position="overlay">
+    <swiper-item>
+      <view class="carousel-page carousel-page--1"><text>第一页</text></view>
+    </swiper-item>
+    <swiper-item>
+      <view class="carousel-page carousel-page--2"><text>第二页</text></view>
+    </swiper-item>
+    <swiper-item>
+      <view class="carousel-page carousel-page--3"><text>第三页</text></view>
+    </swiper-item>
+  </lh-carousel>
+  <lh-carousel count="{{3}}" height="{{120}}" indicator="none">
+    <swiper-item>
+      <view class="carousel-page carousel-page--1"><text>第一页</text></view>
+    </swiper-item>
+    <swiper-item>
+      <view class="carousel-page carousel-page--2"><text>第二页</text></view>
+    </swiper-item>
+    <swiper-item>
+      <view class="carousel-page carousel-page--3"><text>第三页</text></view>
+    </swiper-item>
+  </lh-carousel>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">受控（model-value + change/input 回写）</view>
+  <lh-carousel model-value="{{current}}" count="{{3}}" height="{{140}}" bindChange="onChange">
+    <swiper-item>
+      <view class="carousel-page carousel-page--1"><text>第一页</text></view>
+    </swiper-item>
+    <swiper-item>
+      <view class="carousel-page carousel-page--2"><text>第二页</text></view>
+    </swiper-item>
+    <swiper-item>
+      <view class="carousel-page carousel-page--3"><text>第三页</text></view>
+    </swiper-item>
+  </lh-carousel>
+  <view class="demo-note">当前页：{{current}}（change 已触发 {{changed}} 次）</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">禁用（灰化并停自动轮播）</view>
+  <lh-carousel count="{{3}}" height="{{140}}" autoplay="{{2000}}" disabled>
+    <swiper-item>
+      <view class="carousel-page carousel-page--1"><text>第一页</text></view>
+    </swiper-item>
+    <swiper-item>
+      <view class="carousel-page carousel-page--2"><text>第二页</text></view>
+    </swiper-item>
+    <swiper-item>
+      <view class="carousel-page carousel-page--3"><text>第三页</text></view>
+    </swiper-item>
+  </lh-carousel>
+</view>

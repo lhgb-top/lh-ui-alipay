@@ -1,0 +1,23 @@
+<view class="demo-section">
+  <view class="demo-section__title">语义类型</view>
+  <view class="demo-row">
+    <lh-link onClick="onLinkClick">默认链接</lh-link>
+    <lh-link type="primary" onClick="onLinkClick">主要链接</lh-link>
+    <lh-link type="success" onClick="onLinkClick">成功链接</lh-link>
+    <lh-link type="warning" onClick="onLinkClick">警告链接</lh-link>
+    <lh-link type="danger" onClick="onLinkClick">危险链接</lh-link>
+  </view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">下划线形态</view>
+  <view class="demo-row">
+    <lh-link type="primary" underline="always" onClick="onLinkClick">常驻下划线</lh-link>
+    <lh-link type="primary" underline="none" onClick="onLinkClick">无下划线</lh-link>
+    <lh-link type="primary" disabled>禁用链接</lh-link>
+  </view>
+</view>
+
+<view a:if="{{clicked}}" class="demo-section">
+  <view class="demo-section__title">{{clicked}}</view>
+</view>

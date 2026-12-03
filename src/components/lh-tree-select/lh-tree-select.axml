@@ -1,0 +1,57 @@
+<!--
+  lh-tree-select 模板：触发器（回显 / 占位 + 箭头）+ 透明遮罩 + 面板
+  （内嵌 lh-tree，组件树内以内联 fixed style 定位，无 root-portal，
+  平台差异见 ts 层头注释）。类名对齐 share styles/tree-select。
+  面板 a:if 控制：每次打开树重新挂载，以当前值作为 default-*-keys 初值。
+  【aria】触发器 role=combobox + aria-expanded/haspopup=tree/controls/
+  disabled（端侧轻量纯函数，logic 层展平绑定）；面板内嵌 lh-tree
+  自带 role=tree（见 lh-tree 组件登记）。
+-->
+<view
+  id="lh-tree-select-trigger"
+  class="lh-tree-select"
+  aria-role="{{ariaRole}}"
+  aria-expanded="{{ariaExpanded}}"
+  aria-haspopup="{{ariaHaspopup}}"
+  aria-controls="{{ariaControls}}"
+  aria-disabled="{{ariaDisabled}}"
+  catchTap="onTriggerTap"
+>
+  <view class="lh-tree-select__trigger">
+    <view
+      a:if="{{displayText}}"
+      class="lh-tree-select__value"
+    >{{displayText}}</view>
+    <view
+      a:else
+      class="lh-tree-select__placeholder"
+    >{{displayPlaceholder}}</view>
+    <text class="lh-iconfont lh-iconfont--arrow-down lh-tree-select__arrow"></text>
+  </view>
+</view>
+<view
+  a:if="{{innerVisible}}"
+  style="{{maskStyle}}"
+  catchTap="onMaskTap"
+  catchTouchMove="noop"
+></view>
+<view
+  a:if="{{innerVisible}}"
+  id="lh-tree-select-panel"
+  class="lh-tree-select__panel"
+  style="{{popperStyle}}"
+  catchTouchMove="noop"
+>
+  <!-- 滚动容器 max-height 为端内结构性内联样式（share styles 无 __tree 类） -->
+  <scroll-view scroll-y="{{true}}" style="max-height: 300px;">
+    <lh-tree
+      data="{{data}}"
+      show-checkbox="{{multiple}}"
+      expand-on-click-node="{{multiple}}"
+      default-selected-keys="{{multiple ? [] : selectedKeys}}"
+      default-checked-keys="{{multiple ? selectedKeys : []}}"
+      onSelect="onTreeSelect"
+      onCheck="onTreeCheck"
+    ></lh-tree>
+  </scroll-view>
+</view>

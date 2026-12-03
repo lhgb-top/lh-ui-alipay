@@ -1,0 +1,23 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（第三项禁用）</view>
+  <lh-segmented model-value="{{value}}" options="{{options}}" onInput="onInput"></lh-segmented>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">字符串快捷写法</view>
+  <lh-segmented
+    model-value="{{framework}}"
+    options="{{frameworkOptions}}"
+    onInput="onFrameworkInput"
+  ></lh-segmented>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">撑满容器（block）</view>
+  <lh-segmented
+    model-value="{{blockValue}}"
+    options="{{['list', 'grid']}}"
+    block
+    onInput="onBlockInput"
+  ></lh-segmented>
+</view>

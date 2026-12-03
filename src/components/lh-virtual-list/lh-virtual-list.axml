@@ -1,0 +1,33 @@
+<!--
+  lh-virtual-list 模板：定高 scroll-view 容器 + phantom 占位 + 窗口平移
+  scrollTop 由 scroll-view 的 onScroll 事件 detail 取值，喂 logic 层
+  buildVirtualViewState（share computeRange 区间）后重渲染。
+  【端上适配】
+  - phantom 撑总高制造原生滚动条；window 以 translateY 平移到区间起点；
+    项绝对定位于 top = index * item-height（相对窗口）。
+  - 项为数据驱动形态（label 文案），点按发 item-tap（含 index 与原 item）。
+  - 所有渲染数据为 plain 结构（数字 / 字符串），模板零计算。
+  【aria】容器 role=list、窗口项 role=listitem（端侧轻量纯函数，
+  logic 层展平绑定，列表语义供读屏逐项播报窗口内容）。
+-->
+<scroll-view
+  class="{{rootClasses.join(' ')}}"
+  aria-role="{{ariaRole}}"
+  scroll-y="{{true}}"
+  style="{{containerStyle}}"
+  onScroll="onScroll"
+>
+  <view class="lh-virtual-list__phantom" style="{{phantomStyle}}">
+    <view class="lh-virtual-list__window" style="{{windowStyle}}">
+      <view
+        a:for="{{renderItems}}"
+        a:key="key"
+        class="{{item.classes}}"
+        aria-role="{{item.ariaRole}}"
+        style="position:absolute;top:{{item.top}}px;left:0;right:0;"
+        data-index="{{item.index}}"
+        onTap="onItemTap"
+      >{{item.label}}</view>
+    </view>
+  </view>
+</scroll-view>

@@ -1,0 +1,30 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（confirm-type=search 提交）</view>
+  <lh-search
+    model-value="{{value}}"
+    placeholder="请输入关键词"
+    aria-label="搜索商品"
+    bindInput="onInput"
+    bindSearch="onSearch"
+    bindClear="onClear"
+  ></lh-search>
+  <view class="demo-note">当前值：{{value || '（空）'}}｜已提交 {{times}} 次：{{last || '尚未提交'}}</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">方角 + 取消按钮</view>
+  <lh-search
+    model-value="{{value2}}"
+    shape="square"
+    cancel-text="取消"
+    bindInput="onInput2"
+    bindCancel="onCancel"
+  ></lh-search>
+  <view class="demo-note">{{cancelTip}}</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">禁用 / 只读</view>
+  <lh-search model-value="固定词" disabled="{{true}}"></lh-search>
+  <lh-search model-value="只读词" readonly="{{true}}"></lh-search>
+</view>

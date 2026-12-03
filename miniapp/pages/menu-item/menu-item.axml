@@ -1,0 +1,9 @@
+<view class="demo-section">
+  <view class="demo-section__title">独立菜单项（active 由使用方回写）</view>
+  <view class="demo-row">
+    <lh-menu-item index="home" active="{{activeIndex === 'home'}}" onClick="onItemSelect">首页</lh-menu-item>
+    <lh-menu-item index="order" active="{{activeIndex === 'order'}}" onClick="onItemSelect">订单</lh-menu-item>
+    <lh-menu-item index="user" disabled>用户（禁用）</lh-menu-item>
+  </view>
+  <view a:if="{{clickedIndex}}" class="demo-section__title">最近点选：{{clickedIndex}}</view>
+</view>

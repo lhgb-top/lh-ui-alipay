@@ -1,0 +1,4 @@
+/* Highlight 演示页：内容样式（组件样式真源在 share styles/highlight 净化产物） */
+.custom-mark {
+  text-decoration: underline;
+}

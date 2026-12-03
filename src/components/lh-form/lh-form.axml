@@ -1,0 +1,7 @@
+<!--
+  lh-form 模板：纯容器（默认插槽承载 lh-form-item 列表）
+  model / rules / 标签配置经 relations 下发给子 form-item（无 provide/inject）
+-->
+<view class="{{classes.join(' ')}}">
+  <slot></slot>
+</view>

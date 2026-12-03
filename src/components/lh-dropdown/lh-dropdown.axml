@@ -1,0 +1,45 @@
+<!--
+  lh-dropdown 模板：触发器（默认插槽）+ 菜单浮层 + 层外拦截层
+  显示由外层受控（visible）；点按触发器发 visible-change，菜单项点按发 command。
+  【端上适配】层外拦截层是结构性元素（share 无对应 BEM 类），用内联 fixed
+  定位实现；浮层本身带 z-index，叠在其上。
+  【aria】触发器 aria-expanded/haspopup/controls/disabled（share
+  getDropdownTriggerAria），菜单 role=menu（share getDropdownMenuAria），
+  菜单项 role=menuitem + aria-disabled（share getDropdownItemAria，
+  均经 logic 层展平绑定）。
+-->
+<view class="lh-dropdown">
+  <view
+    id="lh-dropdown-trigger"
+    aria-expanded="{{ariaExpanded}}"
+    aria-haspopup="{{ariaHaspopup}}"
+    aria-controls="{{ariaControls}}"
+    aria-disabled="{{ariaDisabled}}"
+    onTap="onTriggerTap"
+  >
+    <slot></slot>
+  </view>
+
+  <view a:if="{{visible}}" style="position:fixed;top:0;left:0;right:0;bottom:0;" catchTap="onMaskTap"></view>
+  <view
+    a:if="{{visible}}"
+    id="lh-dropdown-popper"
+    class="{{menuClasses.join(' ')}}"
+    aria-role="{{menuRole}}"
+    style="{{menuStyle}}"
+    catchTap="noop"
+    catchTouchMove="noop"
+  >
+    <view
+      a:for="{{menuItems}}"
+      a:key="key"
+      class="{{item.classes}}"
+      aria-role="{{item.ariaRole}}"
+      aria-disabled="{{item.ariaDisabled}}"
+      data-index="{{index}}"
+      onTap="onItemTap"
+    >
+      <text>{{item.label}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,32 @@
+<!--
+  lh-list 模板：scroll-view 承载滚动视口（scroll-y + lower-threshold +
+  onScrollToLower）。底部状态区三态（loading / finished / error）滚动随内容。
+  平台差异：emptyText / empty 插槽在本端不生效（内容计数不可得，见 logic.ts）。
+-->
+<view class="{{classes.join(' ')}}" aria-role="feed" aria-label="{{ariaLabel}}">
+  <scroll-view
+    scroll-y="{{true}}"
+    class="lh-list__scroll"
+    style="{{scrollStyle}}"
+    lower-threshold="{{offset}}"
+    onScrollToLower="onScrollToLower"
+  >
+    <view class="lh-list__content">
+      <slot></slot>
+    </view>
+
+    <view a:if="{{showLoading}}" class="lh-list__footer">
+      <slot name="loading">
+        <lh-spinner size="small"></lh-spinner>
+      </slot>
+    </view>
+    <view a:elif="{{showFinished}}" class="lh-list__footer">
+      <slot name="finished">{{finishedText}}</slot>
+    </view>
+    <view a:elif="{{showError}}" class="lh-list__footer">
+      <slot name="error">
+        <text class="lh-list__error" onTap="onRetryTap">{{errorText}}</text>
+      </slot>
+    </view>
+  </scroll-view>
+</view>

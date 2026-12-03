@@ -1,0 +1,16 @@
+<view class="demo-section">
+  <view class="demo-section__title">页面级下拉刷新（onPullDownRefresh 驱动）</view>
+  <lh-pull-refresh model-value="{{refreshing}}" head-height="{{50}}">
+    <view a:for="{{items}}" a:key="*this" class="pull-demo-item">
+      <text>条目 {{item}}</text>
+    </view>
+  </lh-pull-refresh>
+  <view class="demo-note">在页面顶部下拉触发（开发者工具需开启「下拉刷新」）；已刷新 {{times}} 次</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">禁用</view>
+  <lh-pull-refresh model-value="{{false}}" disabled="{{true}}">
+    <view class="pull-demo-item"><text>内容（禁用）</text></view>
+  </lh-pull-refresh>
+</view>

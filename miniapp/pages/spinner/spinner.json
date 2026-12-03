@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Spinner",
+  "usingComponents": {
+    "lh-spinner": "@lh-ui/alipay/dist/components/lh-spinner/lh-spinner"
+  }
+}

@@ -1,0 +1,48 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（value 受控，点击展开下一级）</view>
+  <lh-cascader
+    options="{{cascaderOptions}}"
+    value="{{value}}"
+    onInput="onCascaderInput"
+    onChange="onCascaderChange"
+  ></lh-cascader>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">只回显末级</view>
+  <lh-cascader
+    options="{{cascaderOptions}}"
+    value="{{value}}"
+    show-all-levels="{{false}}"
+    onInput="onCascaderInput"
+    onChange="onCascaderChange"
+  ></lh-cascader>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">可选任意一级（check-strictly）</view>
+  <lh-cascader
+    options="{{cascaderOptions}}"
+    check-strictly
+    placeholder="请选择（任意层级）"
+  ></lh-cascader>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">多选（collapse-tags 折叠标签）</view>
+  <lh-cascader
+    options="{{cascaderOptions}}"
+    multiple
+    collapse-tags
+    placeholder="请选择（多选）"
+  ></lh-cascader>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">可搜索</view>
+  <lh-cascader
+    options="{{cascaderOptions}}"
+    filterable
+    placeholder="输入关键字搜索"
+  ></lh-cascader>
+</view>

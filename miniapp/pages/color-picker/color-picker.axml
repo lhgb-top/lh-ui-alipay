@@ -1,0 +1,23 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（触发器 + 面板：饱和度板 / 色相 / 预设色 / hex 输入）</view>
+  <lh-color-picker
+    model-value="{{color}}"
+    predefine="{{predefine}}"
+    onChange="onColorChange"
+  ></lh-color-picker>
+  <view class="demo-section__title">当前颜色：{{color}}</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">透明度滑杆 + rgb 输出</view>
+  <lh-color-picker
+    model-value="#2B4C7C"
+    format="rgb"
+    show-alpha
+  ></lh-color-picker>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">可清空</view>
+  <lh-color-picker model-value="" clearable placeholder="选择颜色" onChange="onColorChange"></lh-color-picker>
+</view>

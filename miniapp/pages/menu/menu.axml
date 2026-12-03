@@ -1,0 +1,4 @@
+<view class="demo-section">
+  <view class="demo-section__title">垂直内联模式（手风琴式展开）</view>
+  <lh-menu active="{{active}}" items="{{items}}" onSelect="onSelect"></lh-menu>
+</view>

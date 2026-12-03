@@ -1,0 +1,21 @@
+<view class="demo-section">
+  <view class="demo-section__title">单行 / 多行（CSS line-clamp）</view>
+  <lh-ellipsis content="{{longText}}"></lh-ellipsis>
+  <lh-ellipsis content="{{longText}}" rows="{{2}}"></lh-ellipsis>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">middle 位置（JS 截断）</view>
+  <lh-ellipsis content="{{longText}}" position="middle"></lh-ellipsis>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">可展开 / 收起</view>
+  <lh-ellipsis
+    content="{{longText}}"
+    rows="{{2}}"
+    expandable="{{true}}"
+    onChange="onEllipsisChange"
+  ></lh-ellipsis>
+  <view class="demo-note">change 事件 detail：{{changeDetail}}</view>
+</view>

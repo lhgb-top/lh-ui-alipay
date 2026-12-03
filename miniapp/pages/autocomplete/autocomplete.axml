@@ -1,0 +1,12 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（输入即过滤，选中回填 label / change 提交 value）</view>
+  <lh-autocomplete
+    model-value="{{value}}"
+    options="{{options}}"
+    placeholder="输入北 / 上试试"
+    onChange="onValueChange"
+    onSelect="onSelect"
+    onVisibleChange="onVisibleChange"
+  ></lh-autocomplete>
+  <view class="demo-section__title">输入值：{{value}} ｜ 最近选中：{{selected}} ｜ 面板：{{visible ? '开' : '关'}}</view>
+</view>

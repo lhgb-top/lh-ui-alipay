@@ -1,0 +1,16 @@
+<view class="demo-section">
+  <view class="demo-section__title">四个方向</view>
+  <lh-button onClick="openRight">右侧打开</lh-button>
+  <lh-button onClick="openLeft">左侧打开</lh-button>
+  <lh-button onClick="openTop">上方打开</lh-button>
+  <lh-button onClick="openBottom">下方打开</lh-button>
+</view>
+
+<lh-drawer
+  visible="{{visible}}"
+  title="抽屉标题"
+  direction="{{direction}}"
+  onClose="onClose"
+>
+  <view>这是 {{direction}} 方向抽屉的内容区。</view>
+</lh-drawer>

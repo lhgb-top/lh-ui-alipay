@@ -1,0 +1,38 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（默认 roll 跑马灯）</view>
+  <lh-notice-bar text="{{text}}"></lh-notice-bar>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">多行逐条轮换（每轮 replay 后切下一条）</view>
+  <lh-notice-bar text="{{multiText}}" onReplay="onReplay"></lh-notice-bar>
+  <view class="demo-section__tip">已播报轮次：{{replayCount}}</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">静止模式（mode=none）</view>
+  <lh-notice-bar text="{{staticText}}" mode="none"></lh-notice-bar>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">速率与首播延迟（speed px/s / delay ms）</view>
+  <lh-notice-bar text="{{text}}" speed="{{40}}" delay="{{500}}"></lh-notice-bar>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">左侧图标 + 关闭按钮（close 端内隐藏）</view>
+  <lh-notice-bar
+    id="nb"
+    text="{{text}}"
+    left-icon="sound"
+    closeable="{{true}}"
+    onReplay="onReplay"
+    onClose="onClose"
+  ></lh-notice-bar>
+  <view a:if="{{lastEvent}}" class="demo-section__tip">最近事件：{{lastEvent}}</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">手动复播（selectComponent 调 replay()）</view>
+  <button size="mini" onTap="onReplayBtn">复播</button>
+</view>

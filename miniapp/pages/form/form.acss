@@ -1,0 +1,17 @@
+.demo-section {
+  margin-bottom: 24px;
+}
+.demo-section__title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.demo-form-actions {
+  display: flex;
+  gap: 8px;
+}
+.demo-form-result {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--lh-color-danger, #F56C6C);
+}

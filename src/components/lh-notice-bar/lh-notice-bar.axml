@@ -1,0 +1,28 @@
+<!--
+  lh-notice-bar 模板：通告图标 + 视口（溢出隐藏）+ 内容（内联位移）+
+  关闭按钮
+  滚动位移由 setData 驱动（端上帧步进，logic 头注释登记）；
+  关闭为端内态（closed 后整体不渲染）；aria 走 region + share 兜底标签。
+-->
+<view
+  a:if="{{!closed}}"
+  class="{{classes.join(' ')}}"
+  aria-role="{{ariaRole}}"
+  aria-label="{{ariaLabel}}"
+>
+  <text
+    a:if="{{leftIcon}}"
+    class="lh-notice-bar__icon lh-iconfont lh-iconfont--{{leftIcon}}"
+  ></text>
+  <view class="lh-notice-bar__viewport">
+    <text
+      class="lh-notice-bar__content"
+      style="transform: translateX({{rollOffset}}px);"
+    >{{displayText}}</text>
+  </view>
+  <text
+    a:if="{{closeable}}"
+    class="lh-notice-bar__close lh-iconfont lh-iconfont--close"
+    catchTap="onCloseTap"
+  ></text>
+</view>

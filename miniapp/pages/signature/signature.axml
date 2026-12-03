@@ -1,0 +1,47 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（默认线宽 3 / 高度 200）</view>
+  <lh-signature
+    id="sigBasic"
+    onStart="onStart"
+    onSigning="onSigning"
+    onEnd="onEnd"
+    onExport="onExportedBasic"
+  ></lh-signature>
+  <view class="demo-section__ops">
+    <lh-button size="small" onTap="onUndoBasic">撤销</lh-button>
+    <lh-button size="small" onTap="onClearBasic">清空</lh-button>
+    <lh-button size="small" type="primary" onTap="onExportBasic">导出</lh-button>
+  </view>
+  <view a:if="{{exportedBasic}}" class="demo-section__tip">已导出：{{exportedBasic}}</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">辅助线（guideline）</view>
+  <lh-signature id="sigGuideline" guideline="{{true}}"></lh-signature>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">自定义笔色 / 线宽 / 背景色</view>
+  <lh-signature
+    id="sigCustom"
+    pen-color="#B23A3A"
+    line-width="{{5}}"
+    background-color="#F7F3EC"
+  ></lh-signature>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">禁用（disabled）</view>
+  <lh-signature id="sigDisabled" disabled="{{true}}"></lh-signature>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">橡皮擦（eraser：擦除路径）</view>
+  <lh-signature id="sigEraser" eraser="{{true}}"></lh-signature>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">高度 120 + 事件日志（start / signing / end）</view>
+  <lh-signature id="sigEvents" height="{{120}}" onStart="onStart" onSigning="onSigning" onEnd="onEnd"></lh-signature>
+  <view class="demo-section__tip">最近事件：{{lastEvent}}</view>
+</view>

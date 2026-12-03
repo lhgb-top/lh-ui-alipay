@@ -1,0 +1,10 @@
+<!--
+  lh-affix 模板：内容包在 .lh-affix 视图里（slot 承载使用方内容）
+  - sticky 路径：纯 CSS（style 由 logic 的 getAffixContentStyle 预计算）
+  - 精确路径：固定后前置一个空占位视图撑高（share 无占位 BEM，按 AGENTS 五
+    「AXML 类名纪律」只用内联 style，不自造 class）
+-->
+<view a:if="{{placeholderStyle}}" style="{{placeholderStyle}}"></view>
+<view class="{{classes.join(' ')}}" style="{{contentStyle}}">
+  <slot></slot>
+</view>

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Highlight",
+  "usingComponents": {
+    "lh-highlight": "../../src/components/lh-highlight/lh-highlight"
+  }
+}

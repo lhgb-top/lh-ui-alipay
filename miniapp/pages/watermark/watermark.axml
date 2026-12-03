@@ -1,0 +1,17 @@
+<view class="demo-section">
+  <view class="demo-section__title">文字水印（CSS 网格平铺）</view>
+  <lh-watermark content="lh-ui 家族" font-size="{{16}}" gap-x="{{120}}">
+    <view class="watermark-demo-content">
+      <text>受保护的内容：水印叠加在本区域之上，不阻断交互。</text>
+    </view>
+  </lh-watermark>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">禁用</view>
+  <lh-watermark disabled="{{true}}" content="关闭态">
+    <view class="watermark-demo-content">
+      <text>disabled：不渲染水印层。</text>
+    </view>
+  </lh-watermark>
+</view>

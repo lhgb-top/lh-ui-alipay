@@ -1,0 +1,36 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（受控百分比）</view>
+  <lh-circle-progress model-value="{{percent}}"></lh-circle-progress>
+  <lh-button size="small" onClick="onAdd">+10%（上限 100）</lh-button>
+  <lh-button size="small" onClick="onReset">归零</lh-button>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">尺寸与线宽</view>
+  <lh-circle-progress model-value="{{70}}" size="{{80}}"></lh-circle-progress>
+  <lh-circle-progress model-value="{{70}}" size="{{160}}" stroke-width="{{14}}"></lh-circle-progress>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">自定义颜色（单色 / 渐变色组 / 轨道色）</view>
+  <lh-circle-progress model-value="{{60}}" color="#B23A3A"></lh-circle-progress>
+  <lh-circle-progress model-value="{{75}}" color="{{gradient}}"></lh-circle-progress>
+  <lh-circle-progress model-value="{{45}}" color="#5B8C5A" track-color="#EEE9E2"></lh-circle-progress>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">方向与起始角（clockwise / start-angle）</view>
+  <lh-circle-progress model-value="{{65}}" clockwise="{{false}}"></lh-circle-progress>
+  <lh-circle-progress model-value="{{65}}" start-angle="{{90}}"></lh-circle-progress>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">端点形状与隐藏文案</view>
+  <lh-circle-progress model-value="{{55}}" linecap="butt"></lh-circle-progress>
+  <lh-circle-progress model-value="{{55}}" show-text="{{false}}"></lh-circle-progress>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">无障碍标签（aria-label）</view>
+  <lh-circle-progress model-value="{{80}}" label="文件上传进度"></lh-circle-progress>
+</view>

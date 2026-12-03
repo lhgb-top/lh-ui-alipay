@@ -1,0 +1,55 @@
+<!--
+  lh-calendar 模板：
+  - 面板模式（默认）：标题 + 今天/前后月导航 + 星期表头 + 日期网格
+  - input 模式：输入框触发器 + 层外拦截层 + 面板（absolute 于输入框下方）
+  选择结果以 change / select 事件回写，显隐（input 模式）受控于 visible。
+  【端上适配】
+  - input 模式的层外拦截层是结构性元素（share 无对应 BEM 类），用内联
+    fixed 定位实现。
+  - 日期网格全部预计算为 plain 数据（无 Date 实例），模板零计算渲染。
+  - 网格单元格修饰类即 share styles 的 BEM（--outside/--today/--selected/
+    --in-range）。
+-->
+<view class="{{rootClasses.join(' ')}}">
+  <block a:if="{{inputMode}}">
+    <view class="lh-calendar__input" onTap="onInputTap">{{valueText}}</view>
+    <view a:if="{{visible}}" style="position:fixed;top:0;left:0;right:0;bottom:0;" catchTap="onMaskTap"></view>
+  </block>
+
+  <view
+    a:if="{{!inputMode || visible}}"
+    class="lh-calendar__panels"
+    style="{{panelsStyle}}"
+    catchTouchMove="noop"
+  >
+    <view class="lh-calendar__header">
+      <text class="lh-calendar__title">{{title}}</text>
+      <view class="lh-calendar__actions">
+        <view class="lh-calendar__nav-row">
+          <text class="lh-calendar__nav" onTap="onPrev">‹</text>
+          <text class="lh-calendar__nav" onTap="onToday">{{todayText}}</text>
+          <text class="lh-calendar__nav" onTap="onNext">›</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="lh-calendar__row">
+      <text
+        a:for="{{weekdays}}"
+        a:key="*this"
+        class="lh-calendar__weekday"
+      >{{item}}</text>
+    </view>
+    <view class="lh-calendar__row">
+      <view
+        a:for="{{cells}}"
+        a:key="key"
+        class="{{item.classes}}"
+        aria-current="{{item.ariaCurrent}}"
+        aria-disabled="{{item.ariaDisabled}}"
+        data-index="{{index}}"
+        onTap="onCellTap"
+      >{{item.day}}</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,19 @@
+<view class="demo-section">
+  <view class="demo-section__title">面板常驻渲染（active prop 控制显隐，保留内部状态）</view>
+  <view class="demo-row">
+    <view
+      a:for="{{panes}}"
+      a:key="name"
+      data-name="{{item.name}}"
+      onTap="onPaneTap"
+    >【{{item.label}}】</view>
+  </view>
+  <lh-tab-pane
+    a:for="{{panes}}"
+    a:key="name"
+    name="{{item.name}}"
+    label="{{item.label}}"
+    disabled="{{item.disabled}}"
+    active="{{item.active}}"
+  >「{{item.label}}」的内容（切换到其他页签后滚动位置不丢失）</lh-tab-pane>
+</view>

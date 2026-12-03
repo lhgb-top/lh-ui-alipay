@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Qrcode",
+  "usingComponents": {
+    "lh-qrcode": "../../src/components/lh-qrcode/lh-qrcode"
+  }
+}

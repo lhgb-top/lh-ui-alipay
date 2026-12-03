@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Chart 统计图",
+  "usingComponents": {
+    "lh-chart": "@lh-ui/alipay/dist/components/lh-chart/lh-chart"
+  }
+}

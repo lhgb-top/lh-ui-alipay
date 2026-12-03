@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Menu",
+  "usingComponents": {
+    "lh-menu": "@lh-ui/alipay/dist/components/lh-menu/lh-menu"
+  }
+}

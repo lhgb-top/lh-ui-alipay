@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Barcode",
+  "usingComponents": {
+    "lh-barcode": "../../src/components/lh-barcode/lh-barcode"
+  }
+}

@@ -1,11 +1,19 @@
 <!--
   lh-checkbox 模板：自绘 view（内置 checkbox-group 样式不可控，与 vue3 视觉一致）
-  勾选标记用 lh-icon（name=check）
+  勾选标记由 .lh-checkbox__box::after 伪元素绘制（share styles 真源，
+  --checked / --indeterminate 修饰类驱动）
+  aria 落图（getCheckboxAria 端侧纯函数）：role/checked/disabled/label 由
+  logic 层展平为数据字段（AXML 无法展开属性包，见 logic.ts 登记）
 -->
-<view class="{{classes.join(' ')}}" onTap="onTap">
-  <view class="lh-checkbox__box">
-    <text a:if="{{checked}}" class="lh-checkbox__mark lh-iconfont lh-iconfont--check"></text>
-  </view>
+<view
+  class="{{classes.join(' ')}}"
+  aria-role="{{ariaRole}}"
+  aria-checked="{{ariaChecked}}"
+  aria-disabled="{{ariaDisabled}}"
+  aria-label="{{ariaLabel}}"
+  onTap="onTap"
+>
+  <view class="lh-checkbox__box"></view>
   <text a:if="{{label}}" class="lh-checkbox__label">{{label}}</text>
   <slot></slot>
 </view>

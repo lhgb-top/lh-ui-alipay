@@ -1,0 +1,34 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（title + 左右区）</view>
+  <lh-navbar
+    title="订单详情"
+    left-text="返回"
+    left-icon="left"
+    right-text="更多"
+    onLeftClick="onBack"
+    onRightClick="onMore"
+  ></lh-navbar>
+  <view a:if="{{lastEvent}}" class="demo-section__tip">最近事件：{{lastEvent}}</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">无边框（bordered=false）</view>
+  <lh-navbar title="纯净导航" left-text="返回" bordered="{{false}}"></lh-navbar>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">纯图标左右区（读屏走 locales「返回」兜底）</view>
+  <lh-navbar title="设置" left-icon="left" right-icon="more"></lh-navbar>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">固定顶部 + 占位块（placeholder 默认跟随 fixed）</view>
+  <lh-navbar title="固定导航" fixed="{{true}}"></lh-navbar>
+  <view class="demo-section__tip">fixed 时默认渲染 44px 占位块防塌陷。</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">固定顶部 + 显式关闭占位</view>
+  <lh-navbar title="无占位" fixed="{{true}}" placeholder="{{false}}"></lh-navbar>
+  <view class="demo-section__tip">页面已自带占位时传 placeholder=false。</view>
+</view>

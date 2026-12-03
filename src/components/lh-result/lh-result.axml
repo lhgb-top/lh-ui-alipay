@@ -1,0 +1,14 @@
+<!--
+  lh-result 模板：状态图标（iconfont 字形）+ 标题 + 副标题 + 额外区
+  （默认插槽）。类名对齐 share styles/result。
+-->
+<view class="{{classes.join(' ')}}">
+  <text
+    a:if="{{iconName}}"
+    class="lh-result__icon lh-iconfont lh-iconfont--{{iconName}}"
+    style="{{iconStyle}}"
+  ></text>
+  <view a:if="{{title}}" class="lh-result__title">{{title}}</view>
+  <view a:if="{{hasSubTitle}}" class="lh-result__subtitle">{{subTitleText}}</view>
+  <view class="lh-result__extra"><slot></slot></view>
+</view>

@@ -1,0 +1,45 @@
+<!--
+  lh-slider 模板：刻度层 + 轨道（填充条 + 滑块[×2]）+ 右侧数值（showInput）
+  位置（left / width 百分比）是运行时数据，share styles 不承载，走内联 style。
+  catchTouchMove 拦截页面滚动，保证拖动连贯（与 lh-dialog 的 catchTouchMove 同款）。
+  aria 落图（share getSliderThumbAria 真源展平）：根节点 role/valuenow/min/max/
+  valuetext/disabled 由 logic 层展平为数据字段（range 第二滑块不单独落图，
+  见 logic.ts 登记）
+-->
+<view
+  class="{{wrapperClasses.join(' ')}}"
+  aria-role="{{ariaRole}}"
+  aria-valuenow="{{ariaValueNow}}"
+  aria-valuemin="{{ariaValueMin}}"
+  aria-valuemax="{{ariaValueMax}}"
+  aria-disabled="{{ariaDisabled}}"
+  aria-valuetext="{{ariaValueText}}"
+>
+  <view a:if="{{marksView.length}}" class="lh-slider__marks">
+    <view
+      a:for="{{marksView}}"
+      a:key="key"
+      class="lh-slider__mark"
+      style="{{item.style}}"
+    >
+      <text>{{item.label}}</text>
+    </view>
+  </view>
+
+  <view
+    class="lh-slider__track"
+    catchTouchMove="onTrackTouchMove"
+    onTouchStart="onTrackTouchStart"
+    onTouchEnd="onTrackTouchEnd"
+  >
+    <view class="lh-slider__bar" style="{{barStyle}}"></view>
+    <view class="lh-slider__button-wrapper" style="{{thumbStyles[0]}}">
+      <view class="lh-slider__button"></view>
+    </view>
+    <view a:if="{{thumbStyles.length > 1}}" class="lh-slider__button-wrapper" style="{{thumbStyles[1]}}">
+      <view class="lh-slider__button"></view>
+    </view>
+  </view>
+
+  <text a:if="{{showInput}}" class="lh-slider__input lh-slider__input-text">{{displayText}}</text>
+</view>

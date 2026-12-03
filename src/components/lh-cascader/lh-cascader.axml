@@ -1,0 +1,116 @@
+<!--
+  lh-cascader 模板：触发器（.tags / 回显 / 清空 / 箭头）+ 层外拦截层 + 面板
+  面板列 / 搜索结果 / 标签 / 回显全部由 logic 层预计算（share getPanelItems /
+  searchNodes / findPathByValues 真源）。面板相对触发器 absolute 定位
+  （CSS 预设，无 DOM 测量）；多列与搜索结果走 scroll-view。
+  【aria】触发器 aria-expanded/haspopup/controls/disabled（share
+  getCascaderTriggerAria），面板列 role=listbox + aria-level（share
+  getCascaderColumnAria），面板项 / 搜索结果 role=option + aria-expanded/
+  selected/disabled（share getCascaderItemAria，均经 logic 层展平绑定）。
+-->
+<view
+  class="{{classes.join(' ')}}"
+  aria-expanded="{{ariaExpanded}}"
+  aria-haspopup="{{ariaHaspopup}}"
+  aria-controls="{{ariaControls}}"
+  aria-disabled="{{ariaDisabled}}"
+  onTap="onTriggerTap"
+>
+  <view a:if="{{showTags}}" class="lh-cascader__tags">
+    <view a:for="{{tags}}" a:for-index="tagIndex" a:key="tagIndex" class="lh-cascader__tag">
+      <text>{{item}}</text>
+    </view>
+    <text a:if="{{showTagMore}}" class="lh-cascader__tag-more">+{{moreCount}}</text>
+  </view>
+
+  <view class="lh-cascader__input">
+    <text
+      class="lh-cascader__input-inner"
+      style="{{placeholderStyle}}"
+    >{{displayValue || placeholderText}}</text>
+  </view>
+
+  <view a:if="{{showClear}}" class="lh-cascader__clear" catchTap="onClear">
+    <text class="lh-iconfont lh-iconfont--close"></text>
+  </view>
+  <text class="lh-iconfont lh-iconfont--arrow-down"></text>
+
+  <!-- 层外拦截层 -->
+  <view
+    a:if="{{visible}}"
+    style="position:fixed;top:0;left:0;right:0;bottom:0;"
+    catchTap="onMaskTap"
+  ></view>
+
+  <!-- 级联面板 -->
+  <view
+    a:if="{{visible}}"
+    id="lh-cascader-panel"
+    class="lh-cascader-panel"
+    style="{{panelStyle}}"
+    catchTap="noop"
+  >
+    <input
+      a:if="{{filterable}}"
+      style="width:100%;box-sizing:border-box;padding:4px 8px;font-size:13px;"
+      value="{{filterText}}"
+      placeholder="{{filterPlaceholder}}"
+      onInput="onFilterInput"
+    />
+
+    <block a:if="{{filtering}}">
+      <scroll-view scroll-y="{{true}}" class="lh-cascader-panel__search">
+        <view
+          a:for="{{searchResults}}"
+          a:key="key"
+          class="{{item.classes}}"
+          aria-role="{{item.ariaRole}}"
+          aria-selected="{{item.ariaSelected}}"
+          aria-disabled="{{item.ariaDisabled}}"
+          data-key="{{item.key}}"
+          onTap="onSearchResultTap"
+        >
+          <text>{{item.label}}</text>
+        </view>
+        <view a:if="{{searchResults.length === 0}}" class="lh-cascader-panel__empty">{{noMatchText}}</view>
+      </scroll-view>
+    </block>
+
+    <block a:else>
+      <scroll-view
+        a:for="{{panels}}"
+        a:for-item="panel"
+        a:for-index="panelIndex"
+        a:key="panelIndex"
+        scroll-y="{{true}}"
+        class="lh-cascader-panel__column"
+        aria-role="{{panel.ariaRole}}"
+        aria-level="{{panel.ariaLevel}}"
+      >
+        <view
+          a:for="{{panel.items}}"
+          a:for-item="item"
+          a:key="key"
+          class="{{item.classes}}"
+          aria-role="{{item.ariaRole}}"
+          aria-expanded="{{item.ariaExpanded}}"
+          aria-selected="{{item.ariaSelected}}"
+          aria-disabled="{{item.ariaDisabled}}"
+          data-panel="{{panelIndex}}"
+          data-key="{{item.key}}"
+          onTap="onItemClick"
+        >
+          <text>{{item.label}}</text>
+          <text
+            a:if="{{item.expanded}}"
+            class="lh-iconfont lh-iconfont--arrow-right"
+          ></text>
+          <text
+            a:elif="{{item.hasChildren}}"
+            class="lh-iconfont lh-iconfont--arrow-down"
+          ></text>
+        </view>
+      </scroll-view>
+    </block>
+  </view>
+</view>

@@ -1,0 +1,20 @@
+<view class="demo-section">
+  <view class="demo-section__title">单选（点节点即选中并关闭）</view>
+  <lh-tree-select
+    model-value="{{value}}"
+    data="{{treeData}}"
+    placeholder="选择地区"
+    onChange="onValueChange"
+  ></lh-tree-select>
+  <view class="demo-section__title">当前值：{{value || '未选'}}</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">多选（勾选框父子级联）</view>
+  <lh-tree-select
+    multiple
+    data="{{treeData}}"
+    placeholder="选择多个地区"
+    onChange="onValueChange"
+  ></lh-tree-select>
+</view>

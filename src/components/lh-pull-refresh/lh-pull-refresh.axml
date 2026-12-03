@@ -1,0 +1,15 @@
+<!--
+  lh-pull-refresh 模板：页面级降级形态（受控刷新容器）。
+  modelValue=true 渲染 loading 头部；false 经 success 短暂提示后复位。
+  平台差异见 types.ts 头注释（本端 scroll-view 无 refresher）。
+-->
+<view class="{{classes.join(' ')}}" aria-role="region" aria-busy="{{ariaBusy}}">
+  <view a:if="{{showHead}}" class="lh-pull-refresh__head" style="height:{{headHeight}}px;">
+    <slot name="head">
+      <text class="lh-pull-refresh__text">{{headText}}</text>
+    </slot>
+  </view>
+  <view class="lh-pull-refresh__content">
+    <slot></slot>
+  </view>
+</view>

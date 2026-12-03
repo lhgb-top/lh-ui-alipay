@@ -1,0 +1,42 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（校验 / 重置）</view>
+  <lh-form id="lh-form" model="{{model}}" rules="{{rules}}" label-width="{{80}}">
+    <lh-form-item label="用户名" prop="name">
+      <lh-input value="{{model.name}}" placeholder="请输入用户名" onInput="onNameInput"></lh-input>
+    </lh-form-item>
+
+    <lh-form-item label="年龄" prop="age">
+      <lh-input-number
+        value="{{model.age}}"
+        controls="{{false}}"
+        placeholder="请输入年龄"
+        onInput="onAgeInput"
+      ></lh-input-number>
+    </lh-form-item>
+
+    <lh-form-item label="协议" prop="agree">
+      <lh-switch checked="{{model.agree}}" onChange="onAgreeChange"></lh-switch>
+    </lh-form-item>
+
+    <lh-form-item label=" ">
+      <view class="demo-form-actions">
+        <lh-button type="primary" onClick="onValidate">校验</lh-button>
+        <lh-button onClick="onReset">重置</lh-button>
+      </view>
+    </lh-form-item>
+  </lh-form>
+
+  <view a:if="{{validateText}}" class="demo-form-result">{{validateText}}</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">行内布局（inline）</view>
+  <lh-form model="{{model}}" inline>
+    <lh-form-item label="用户名" prop="name">
+      <lh-input value="{{model.name}}" placeholder="请输入用户名" onInput="onNameInput"></lh-input>
+    </lh-form-item>
+    <lh-form-item label="年龄" prop="age">
+      <lh-input value="{{model.age === null ? '' : model.age}}" placeholder="请输入年龄" onInput="onAgeInput"></lh-input>
+    </lh-form-item>
+  </lh-form>
+</view>

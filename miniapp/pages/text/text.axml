@@ -1,0 +1,36 @@
+<view class="demo-section">
+  <view class="demo-section__title">排版级别</view>
+  <view class="demo-row">
+    <lh-text a:for="{{levels}}" a:key="*this" level="{{item}}">{{item}} 级文本</lh-text>
+  </view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">语义色与布尔修饰</view>
+  <view class="demo-row">
+    <lh-text type="secondary">次要文本</lh-text>
+    <lh-text type="success">成功文本</lh-text>
+    <lh-text type="warning">警告文本</lh-text>
+    <lh-text type="danger">危险文本</lh-text>
+    <lh-text strong>加粗文本</lh-text>
+    <lh-text italic>斜体文本</lh-text>
+    <lh-text underline>下划线文本</lh-text>
+    <lh-text mark>标记文本</lh-text>
+    <lh-text code>const token = 'lh'</lh-text>
+    <lh-text disabled>禁用文本</lh-text>
+  </view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">省略</view>
+  <view class="demo-row" style="width: 220px;">
+    <lh-text ellipsis="{{true}}">单行省略：水墨丹青千山万壑总是情，一笔一画皆学问。</lh-text>
+    <lh-text ellipsis="{{2}}">多行省略（两行）：水墨丹青千山万壑总是情，一笔一画皆学问。留白之处自有天地，观者各自会意。</lh-text>
+  </view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">可复制（copy-text 为复制内容来源）</view>
+  <lh-text copyable copy-text="{{copyText}}" onCopy="onCopy">{{copyText}}</lh-text>
+  <view a:if="{{copied}}" class="demo-section__title">已复制：{{copied}}</view>
+</view>

@@ -1,0 +1,32 @@
+<!--
+  lh-drawer 模板：页面级 mask + 方向预设滑出面板
+  catchtouchmove 拦截滚动穿透；slot 分 footer（操作区）与默认（内容区）
+-->
+<view
+  a:if="{{visible}}"
+  class="lh-drawer__mask"
+  catchTap="onMaskClick"
+  catchTouchMove="noop"
+>
+  <view
+    class="{{classes.join(' ')}}"
+    style="{{panelStyle}}"
+    catchTap="noop"
+    catchTouchMove="noop"
+  >
+    <view a:if="{{title}}" class="lh-drawer__header">
+      <text class="lh-drawer__title">{{title}}</text>
+      <text
+        a:if="{{showClose}}"
+        class="lh-drawer__close lh-iconfont lh-iconfont--close"
+        catchTap="onClose"
+      ></text>
+    </view>
+    <view class="lh-drawer__body">
+      <slot></slot>
+    </view>
+    <view class="lh-drawer__footer">
+      <slot name="footer"></slot>
+    </view>
+  </view>
+</view>

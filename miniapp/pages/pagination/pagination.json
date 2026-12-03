@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Pagination",
+  "usingComponents": {
+    "lh-pagination": "@lh-ui/alipay/dist/components/lh-pagination/lh-pagination"
+  }
+}

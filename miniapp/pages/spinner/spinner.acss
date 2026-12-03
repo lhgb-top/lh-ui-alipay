@@ -1,0 +1,14 @@
+.demo-section {
+  margin-bottom: 24px;
+}
+.demo-section__title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.spinner-demo-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+}

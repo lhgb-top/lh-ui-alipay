@@ -1,0 +1,25 @@
+<view class="demo-section">
+  <view class="demo-section__title">独立 step 节点（声明式 status / index / line-last）</view>
+  <view class="demo-row">
+    <lh-step
+      a:for="{{steps}}"
+      a:key="index"
+      title="{{item.title}}"
+      description="{{item.description}}"
+      index="{{item.index}}"
+      status="{{item.status}}"
+      clickable
+      line-last="{{item.lineLast}}"
+      onSelect="onStepSelect"
+    ></lh-step>
+  </view>
+  <view a:if="{{selected >= 0}}" class="demo-section__title">点选：第 {{selected}} 步</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">自定义图标（icon prop 回退链最高优先）</view>
+  <view class="demo-row">
+    <lh-step title="完成" index="0" status="finish" icon="★"></lh-step>
+    <lh-step title="进行中" index="1" status="process"></lh-step>
+  </view>
+</view>

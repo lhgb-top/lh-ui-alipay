@@ -9,7 +9,7 @@
 >
   <image
     a:if="{{showImage && !loadError}}"
-    class="lh-avatar__img lh-img"
+    class="lh-avatar__img"
     src="{{src}}"
     mode="{{mode}}"
     onError="onImgError"

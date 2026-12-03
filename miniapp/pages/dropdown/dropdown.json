@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Dropdown",
+  "usingComponents": {
+    "lh-button": "@lh-ui/alipay/dist/components/lh-button/lh-button",
+    "lh-dropdown": "@lh-ui/alipay/dist/components/lh-dropdown/lh-dropdown"
+  }
+}

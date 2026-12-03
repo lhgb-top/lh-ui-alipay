@@ -1,0 +1,43 @@
+<!--
+  lh-backtop 模板：圆形悬浮按钮（share BEM lh-backtop / lh-backtop--visible）
+  - target="page"：只渲染按钮，可见性由使用方回写 scroll-top prop 驱动，
+    点击 my.pageScrollTo 回顶；
+  - target="scroll-view"：组件接管滚动内容（默认 slot），内部 scroll-view
+    onScroll 驱动可见性，点击 setData scroll-top=0 回顶。
+  share 的 .lh-backtop-fade-* 过渡类是 Vue transition 语义，端上用 a:if 显隐。
+  【aria】回顶按钮为纯图标节点，可达名称走 aria-label（语言包
+  backtop.label 真源），role=button（getBackTopAriaFields 端侧真源）。
+-->
+<view a:if="{{isScrollView}}" style="{{containerStyle}}">
+  <scroll-view
+    style="{{containerStyle}}"
+    scroll-y="{{true}}"
+    scroll-top="{{controlTop}}"
+    scroll-with-animation="{{true}}"
+    onScroll="onScroll"
+  >
+    <slot></slot>
+  </scroll-view>
+  <view
+    a:if="{{visible}}"
+    class="lh-backtop"
+    aria-role="{{ariaRole}}"
+    aria-label="{{ariaLabel}}"
+    style="{{buttonStyle}}"
+    onTap="onTap"
+  >
+    <text>↑</text>
+  </view>
+</view>
+<view a:else>
+  <view
+    a:if="{{visible}}"
+    class="lh-backtop"
+    aria-role="{{ariaRole}}"
+    aria-label="{{ariaLabel}}"
+    style="{{buttonStyle}}"
+    onTap="onTap"
+  >
+    <text>↑</text>
+  </view>
+</view>

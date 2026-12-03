@@ -1,0 +1,10 @@
+<!--
+  lh-link 模板：view 承载语义类，文案节点为 text（view 无文本装饰渲染
+  能力，下划线形态经 logic 层内联 style 落到 text 节点）。prefix / suffix
+  命名插槽承载图标。类名对齐 share styles/link。
+-->
+<view class="{{classes.join(' ')}}" onTap="onClick">
+  <slot name="prefix"></slot>
+  <text class="lh-link__text" style="{{contentStyle}}"><slot></slot></text>
+  <slot name="suffix"></slot>
+</view>

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Carousel",
+  "usingComponents": {
+    "lh-carousel": "../../src/components/lh-carousel/lh-carousel"
+  }
+}

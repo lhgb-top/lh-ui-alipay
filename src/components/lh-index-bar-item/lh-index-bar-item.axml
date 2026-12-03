@@ -1,0 +1,6 @@
+<!--
+  lh-index-bar-item 模板：分组内普通条目（+ 禁用修饰）。
+-->
+<view class="{{itemClasses.join(' ')}}">
+  <slot></slot>
+</view>

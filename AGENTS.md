@@ -73,7 +73,25 @@ node_modules 里的包**原样拷贝**进 `mini_npm/`，TS 不编译。
   （引 share core 纯函数的胶水）、`types.ts`（消费 share core types）、`lh-<name>.axml`、
   `lh-<name>.json`。
 - `json` 固定形态：`{ "component": true, "styleIsolation": "shared", "multipleSlots": true,
-  "addGlobalClass": true }`。
+  "addGlobalClass": true }`。**例外**：组件内部组合本库其他组件时追加
+  `"usingComponents"` 相对路径（如 lh-popconfirm 内嵌 lh-button，
+  `"usingComponents": { "lh-button": "../lh-button/lh-button" }`），dist 目录结构天然支持。
+- **组件真源两条路径**（2026-11-05 登记）：前 23 组件为 wxapp 结构翻译；此后新增组件
+  （alert / drawer / dropdown / popover / tooltip / popconfirm / tabs / steps / pagination /
+  breadcrumb / timeline / segmented / input-number / select / slider / rate / form /
+  progress / skeleton / statistic / transfer / tree / table / cascader / date-picker /
+  time-picker / calendar / virtual-list / notification）**直接消费 share core 纯函数**
+  （wxapp 当时尚无这些组件，本仓为家族首个落地的原生端。**2026-11-14 复核：wxapp
+  现已补齐同名组件，且本仓 M8 批次也已补齐 autocomplete / breadcrumb-item / chart /
+  collapse-item / color-picker / dropdown-item / input-tag / link / mentions /
+  menu-item / result / root-portal / skeleton-item / step / sub-menu / tab-pane /
+  text / timeline-item / tree-select 19 项，两仓已追平——此注记为历史口径**）。
+  移植规范不变：logic 层零副本引
+  `@lh-ui/share/lib/core/<name>/logic`，模板类名必须与 share styles 的 BEM 一致。
+- **AXML 类名纪律**：模板只用 share styles 存在的 BEM 类（`grep styles/<name>/index.scss`
+  取清单）；share 没有的结构性元素（如浮层层外拦截层）用内联 style（fixed inset）实现，
+  不得自造 class。勾选标记 / 滑块等装饰常由 share styles 的 `::after` 伪元素绘制，
+  模板不补内部元素。
 - **【平台差异登记】与 wxapp 的实测/约定差异**（翻译自 wxapp 后手工适配，IDE 实测后回填）：
   1. **指令**：`wx:if/elif/else/for/key` → `a:if/elif/else/for/key`（机械替换）。
   2. **事件命名**：`bindtap` → `onTap`、`catchtap` → `catchTap`、`catchtouchmove` →
@@ -95,6 +113,16 @@ node_modules 里的包**原样拷贝**进 `mini_npm/`，TS 不编译。
      差异点以支付宝开发者工具实测后回填（风险登记 R3）。
   7. **SJS**：wxapp 经查无任何 WXS 文件（复杂 class 计算全部走 observers），本仓暂无
      SJS 翻译面；若后续引入模板内表达式，用 `<import-sjs>` 并登记。
+  8. **浮层定位：SelectorQuery 测量 + share popper 纯数学**（2026-11-06 从纯 CSS
+     预设升级，M-a5 F1）：popover / tooltip / popconfirm / dropdown 四浮层在 visible
+     翻 true 时链式量触发器与浮层 rect（createSelectorQuery，组件内作用域 id），
+     配合 `my.getSystemInfoSync()` 视口喂 `core/shared/popper` 的 computePosition
+     纯数学算 `position:fixed/left/top`（内联 style 覆盖预设 class），flip 后的
+     placement 驱动方位修饰类与箭头朝向；**测量任一环节失败即静默回退纯 CSS 预设
+     class 定位（降级路径必须保留）**。exec 回调时浮层节点可测性以支付宝开发者工具
+     实测为准（R3）。其余浮层（dialog / drawer / date-picker 等）仍为纯 CSS 预设。
+  9. **setData 不可序列化值**：Date 对象需在 logic 层 plain 化（date-picker / calendar
+     的日历网格映射为 year/month/day/状态字段）后才能 setData；函数与 Class 实例同理。
 - **properties 键归一**：与 wxapp 同——小程序 properties 的 kebab-case 键不会自动变
   camelCase，把 `this.properties` 传给 logic 层前必须过 `src/utils/props.ts` 的
   `normalizePropsKeys`。

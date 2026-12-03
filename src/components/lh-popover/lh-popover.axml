@@ -1,0 +1,40 @@
+<!--
+  lh-popover 模板：触发器（默认插槽）+ 气泡浮层（标题 / 内容插槽 / 箭头）
+  显示由外层受控（visible）；点按触发器发 visible-change。
+  【端上适配】层外拦截层是结构性元素（share 无对应 BEM 类），用内联 fixed
+  定位实现；浮层本身带 z-index，叠在其上。
+  【aria】触发器 aria-expanded/haspopup/controls/disabled（share
+  getPopoverTriggerAria），浮层 role=dialog + aria-label 携带标题
+  （share getPopoverPopperAria，aria-label 替代 labelledby 的端上登记
+  见 logic.ts，均经 logic 层展平绑定）。
+-->
+<view class="lh-popover">
+  <view
+    id="lh-popover-trigger"
+    aria-expanded="{{ariaExpanded}}"
+    aria-haspopup="{{ariaHaspopup}}"
+    aria-controls="{{ariaControls}}"
+    aria-disabled="{{ariaDisabled}}"
+    onTap="onTriggerTap"
+  >
+    <slot></slot>
+  </view>
+
+  <view a:if="{{visible}}" style="position:fixed;top:0;left:0;right:0;bottom:0;" catchTap="onMaskTap"></view>
+  <view
+    a:if="{{visible}}"
+    id="lh-popover-popper"
+    class="{{popperClasses.join(' ')}}"
+    aria-role="{{popperRole}}"
+    aria-label="{{ariaLabel}}"
+    style="{{popperStyle}}"
+    catchTap="noop"
+    catchTouchMove="noop"
+  >
+    <view a:if="{{title}}" class="lh-popover__title">{{title}}</view>
+    <view class="lh-popover__content">
+      <slot></slot>
+    </view>
+    <view a:if="{{arrow}}" class="lh-popover__arrow"></view>
+  </view>
+</view>

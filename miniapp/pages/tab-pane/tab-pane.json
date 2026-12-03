@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "TabPane 标签页面板",
+  "usingComponents": {
+    "lh-tab-pane": "@lh-ui/alipay/dist/components/lh-tab-pane/lh-tab-pane"
+  }
+}

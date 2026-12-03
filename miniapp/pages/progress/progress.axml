@@ -1,0 +1,30 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（受控百分比）</view>
+  <lh-progress percentage="{{percent}}"></lh-progress>
+  <lh-button size="small" onClick="onAdd">+10%（上限 100）</lh-button>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">自定义颜色</view>
+  <lh-progress percentage="{{70}}" color="#7232dd"></lh-progress>
+  <lh-progress percentage="{{100}}" color="#13a36a"></lh-progress>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">状态（percentage 达 100 自动 success）</view>
+  <lh-progress percentage="{{100}}"></lh-progress>
+  <lh-progress percentage="{{55}}" status="exception"></lh-progress>
+  <lh-progress percentage="{{75}}" status="warning"></lh-progress>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">线宽与隐藏文字</view>
+  <lh-progress percentage="{{60}}" stroke-width="{{16}}"></lh-progress>
+  <lh-progress percentage="{{60}}" show-text="{{false}}"></lh-progress>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">环形进度（canvas 2d 实绘；弧色不随暗色切换，需暗色请显式传 color）</view>
+  <lh-progress type="circle" percentage="{{80}}"></lh-progress>
+  <lh-progress type="circle" percentage="{{100}}"></lh-progress>
+</view>

@@ -1,0 +1,63 @@
+<!--
+  lh-notification 模板：位置容器（fixed 四角）+ 卡片（图标 + 标题 / 内容 + 关闭）
+  显隐由外层受控（visible）；关闭按钮 / 自动关闭到点只发 close 事件，
+  点击卡片发 click 事件，均由外层决定是否真正隐藏。
+  【端上适配】
+  - 位置容器为 share 的 .lh-notification（+ --{{position}} 修饰），
+    四角 fixed 定位由 logic 层 getContainerStyleText 计算
+    （isTopPosition / isRightPosition 决定贴边方向）。
+  - 语义图标与关闭按钮用 iconfont 字体节点（小程序不支持 svg，
+    与 lh-alert 同款方案）。
+  - 无障碍角色（alert / status）按 share 契约挂在 aria-role 上。
+  - 堆叠队列模式（stack prop 非空数组，stackMode 为真）：容器内渲染多条
+    卡片，每条绝对定位 + translateY 偏移（logic 层 buildStackCards 预计算：
+    测量卡高 → share computeStackOffsets → 贴顶正向 / 贴底反向）；
+    data-index 使 close / click 事件 detail 附带卡片下标。单卡模式
+    （默认）走 a:else 分支，结构与原实现一致。
+-->
+<view
+  a:if="{{visible}}"
+  class="{{containerClasses.join(' ')}}"
+  style="{{containerStyle}}"
+>
+  <block a:if="{{stackMode}}">
+    <view
+      a:for="{{stackCards}}"
+      a:key="key"
+      class="{{card.classes}}"
+      style="{{card.style}}"
+      aria-role="{{card.role}}"
+      data-index="{{index}}"
+      onTap="onCardTap"
+    >
+      <text class="lh-notification__icon lh-iconfont lh-iconfont--{{card.iconName}}"></text>
+      <view class="lh-notification__body">
+        <text a:if="{{card.title}}" class="lh-notification__title">{{card.title}}</text>
+        <text a:if="{{card.message}}" class="lh-notification__content">{{card.message}}</text>
+      </view>
+      <text
+        a:if="{{card.showClose}}"
+        class="lh-notification__close lh-iconfont lh-iconfont--close"
+        data-index="{{index}}"
+        catchTap="onCloseTap"
+      ></text>
+    </view>
+  </block>
+  <view
+    a:else
+    class="{{cardClasses.join(' ')}}"
+    aria-role="{{role}}"
+    onTap="onCardTap"
+  >
+    <text class="lh-notification__icon lh-iconfont lh-iconfont--{{iconName}}"></text>
+    <view class="lh-notification__body">
+      <text a:if="{{title}}" class="lh-notification__title">{{title}}</text>
+      <text a:if="{{message}}" class="lh-notification__content">{{message}}</text>
+    </view>
+    <text
+      a:if="{{showClose}}"
+      class="lh-notification__close lh-iconfont lh-iconfont--close"
+      catchTap="onCloseTap"
+    ></text>
+  </view>
+</view>

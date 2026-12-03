@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "InputTag 标签输入框",
+  "usingComponents": {
+    "lh-input-tag": "@lh-ui/alipay/dist/components/lh-input-tag/lh-input-tag"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Popconfirm",
+  "usingComponents": {
+    "lh-button": "@lh-ui/alipay/dist/components/lh-button/lh-button",
+    "lh-popconfirm": "@lh-ui/alipay/dist/components/lh-popconfirm/lh-popconfirm"
+  }
+}

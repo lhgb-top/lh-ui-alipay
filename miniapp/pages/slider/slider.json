@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Slider",
+  "usingComponents": {
+    "lh-slider": "@lh-ui/alipay/dist/components/lh-slider/lh-slider"
+  }
+}

@@ -1,0 +1,9 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（CSS sticky，仅 offset-top）</view>
+  <lh-affix offset-top="{{48}}" onFixedChange="onFixedChange">
+    <lh-tag type="primary">吸顶元素（滚动页面查看吸附）</lh-tag>
+  </lh-affix>
+  <view a:if="{{fixed}}" class="affix-demo-state">已吸附：fixedChange 事件触发</view>
+</view>
+
+<view class="affix-demo-fill"></view>

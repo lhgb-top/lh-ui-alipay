@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Breadcrumb",
+  "usingComponents": {
+    "lh-breadcrumb": "@lh-ui/alipay/dist/components/lh-breadcrumb/lh-breadcrumb"
+  }
+}

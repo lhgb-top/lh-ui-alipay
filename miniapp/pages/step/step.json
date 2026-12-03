@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Step 步骤条节点",
+  "usingComponents": {
+    "lh-step": "@lh-ui/alipay/dist/components/lh-step/lh-step"
+  }
+}

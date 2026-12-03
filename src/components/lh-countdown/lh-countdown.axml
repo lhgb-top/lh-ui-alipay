@@ -1,0 +1,11 @@
+<!--
+  lh-countdown 模板：逐段渲染（令牌段 __value / 字面量段 __sep 交替）。
+  tokenFlags 与 segments 一一对应（logic 层预计算，axml 无 isToken 分支逻辑）。
+-->
+<view class="{{classes.join(' ')}}" aria-role="timer" aria-label="{{ariaLabel}}">
+  <block a:for="{{segments}}" a:key="index">
+    <text a:if="{{tokenFlags[index]}}" class="lh-countdown__value">{{values[segments[index]]}}</text>
+    <text a:else class="lh-countdown__sep">{{segments[index]}}</text>
+  </block>
+  <slot></slot>
+</view>

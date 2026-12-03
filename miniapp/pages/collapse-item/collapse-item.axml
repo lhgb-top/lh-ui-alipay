@@ -1,0 +1,14 @@
+<view class="demo-section">
+  <view class="demo-section__title">独立面板项（expanded 受控，点头部发 toggle）</view>
+  <lh-collapse-item
+    a:for="{{panels}}"
+    a:key="name"
+    data-index="{{index}}"
+    title="{{item.title}}"
+    name="{{item.name}}"
+    disabled="{{item.disabled}}"
+    expanded="{{item.expanded}}"
+    onToggle="onPanelToggle"
+  >「{{item.title}}」的折叠内容。</lh-collapse-item>
+  <view a:if="{{log}}" class="demo-section__title">{{log}}</view>
+</view>

@@ -1,0 +1,7 @@
+<!--
+  lh-tab-pane 模板：面板常驻渲染，hidden 属性显隐（使用方经 active prop 下发）
+  【aria】role=tabpanel（share getTabpanelAria 真源，logic 层展平绑定）。
+-->
+<view class="lh-tab-pane" aria-role="{{ariaRole}}" hidden="{{!active}}">
+  <slot></slot>
+</view>

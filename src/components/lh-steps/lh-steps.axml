@@ -1,0 +1,23 @@
+<!--
+  lh-steps 模板：步骤项（数据驱动 items）= 圆圈图标 + 标题 / 描述
+  连接线由 share 样式伪元素绘制，末项 / 行末项由 --line-last 类隐藏
+  （classes 里已含 share getStepClassNames 的修饰）。
+-->
+<view class="{{classes.join(' ')}}">
+  <view
+    a:for="{{stepsItems}}"
+    a:key="key"
+    class="{{item.classes}}"
+    aria-current="{{item.ariaCurrent}}"
+    data-index="{{index}}"
+    onTap="onStepTap"
+  >
+    <view class="lh-steps__head">
+      <text class="lh-steps__icon {{item.iconFontClass}}">{{item.iconText}}</text>
+    </view>
+    <view class="lh-steps__main">
+      <text class="lh-steps__title">{{item.title}}</text>
+      <text a:if="{{item.description}}" class="lh-steps__description">{{item.description}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,8 @@
+<!--
+  lh-image-preview 模板：原生 API 薄壳——组件不渲染遮罩 / 图片层 / 手势区
+  （缩放与滑动由 my.previewImage 原生提供），根节点只承载 default slot
+  （触发器包裹位）。薄壳无自绘视图，不消费 share styles 的 BEM 类。
+-->
+<view aria-label="{{ariaLabel}}">
+  <slot />
+</view>

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Mentions 提及输入框",
+  "usingComponents": {
+    "lh-mentions": "@lh-ui/alipay/dist/components/lh-mentions/lh-mentions"
+  }
+}

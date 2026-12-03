@@ -1,0 +1,40 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（默认 M 纠错、v1 自动选版）</view>
+  <lh-qrcode value="{{url}}"></lh-qrcode>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">尺寸（size px）</view>
+  <lh-qrcode value="{{url}}" size="{{80}}"></lh-qrcode>
+  <lh-qrcode value="{{url}}" size="{{200}}"></lh-qrcode>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">纠错级别（level）</view>
+  <lh-qrcode value="{{url}}" level="L"></lh-qrcode>
+  <lh-qrcode value="{{url}}" level="Q"></lh-qrcode>
+  <lh-qrcode value="{{url}}" level="H"></lh-qrcode>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">指定版本（version 1-40；0 = 自动）</view>
+  <lh-qrcode value="{{url}}" version="{{2}}"></lh-qrcode>
+  <lh-qrcode value="{{url}}" version="{{5}}"></lh-qrcode>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">静默区（margin 模块数）</view>
+  <lh-qrcode value="{{url}}" margin="{{1}}"></lh-qrcode>
+  <lh-qrcode value="{{url}}" margin="{{8}}"></lh-qrcode>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">自定义前景 / 背景色</view>
+  <lh-qrcode value="{{url}}" color="#B23A3A"></lh-qrcode>
+  <lh-qrcode value="{{url}}" color="#2B4C7C" bg-color="#F3EDE2"></lh-qrcode>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">中文与无障碍（label 优先，未传以 value 兜底）</view>
+  <lh-qrcode value="{{cn}}" label="支付二维码"></lh-qrcode>
+</view>

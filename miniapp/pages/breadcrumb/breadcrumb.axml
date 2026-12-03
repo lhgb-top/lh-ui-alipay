@@ -1,0 +1,19 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法</view>
+  <lh-breadcrumb items="{{items}}" onItemClick="onItemClick"></lh-breadcrumb>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">自定义分隔符</view>
+  <lh-breadcrumb items="{{arrowItems}}" separator=">" onItemClick="onItemClick"></lh-breadcrumb>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">折叠（max-items，点 ••• 展开）</view>
+  <lh-breadcrumb items="{{longItems}}" max-items="{{3}}" onItemClick="onItemClick"></lh-breadcrumb>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">最近点击</view>
+  <view class="demo-breadcrumb-last">{{lastClicked || '（尚未点击链接项）'}}</view>
+</view>

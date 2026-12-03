@@ -1,0 +1,39 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（面板平铺，单选）</view>
+  <lh-calendar value="{{value}}" onChange="onChange"></lh-calendar>
+  <view class="demo-calendar-value">选中：{{value || '（尚未选择）'}}</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">区间选择（range，两次点选归一）</view>
+  <lh-calendar
+    value="{{rangeValue}}"
+    selection="range"
+    min-date="2026-11-01"
+    max-date="2026-11-30"
+    first-day-of-week="{{1}}"
+    onChange="onRangeChange"
+  ></lh-calendar>
+  <view class="demo-calendar-value">选中：{{rangeValue || '（尚未选择）'}}</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">多选（multiple，命中已选则移除）</view>
+  <lh-calendar
+    value="{{multipleValue}}"
+    selection="multiple"
+    onChange="onMultipleChange"
+  ></lh-calendar>
+  <view class="demo-calendar-value">选中：{{multipleValue || '（尚未选择）'}}</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">输入框模式（input-mode，显隐受控）</view>
+  <lh-calendar
+    input-mode
+    visible="{{inputVisible}}"
+    value="{{inputValue}}"
+    onVisibleChange="onInputVisibleChange"
+    onChange="onInputChange"
+  ></lh-calendar>
+</view>

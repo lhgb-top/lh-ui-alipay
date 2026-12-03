@@ -1,22 +1,31 @@
 <!--
   lh-dialog 模板：页面级 mask + 弹层
   catchtouchmove 拦截滚动穿透；slot 分 footer（操作区）与默认（内容区）
+  【aria】弹层 role=dialog + aria-modal（share getDialogAria 真源展平），
+  关闭按钮补 role=button + aria-label（端侧轻量补充）。
 -->
 <view
   a:if="{{visible}}"
-  class="lh-dialog__mask"
+  class="lh-dialog__overlay"
   catchTap="onModalClick"
   catchTouchMove="noop"
 >
   <view
     class="{{classes.join(' ')}}"
+    aria-role="{{ariaRole}}"
+    aria-modal="{{ariaModal}}"
     style="{{contentStyle}}"
     catchTap="noop"
     catchTouchMove="noop"
   >
     <view a:if="{{title}}" class="lh-dialog__header">
       <text class="lh-dialog__title">{{title}}</text>
-      <text class="lh-dialog__close lh-iconfont lh-iconfont--close" catchTap="onClose"></text>
+      <text
+        class="lh-dialog__close lh-iconfont lh-iconfont--close"
+        aria-role="button"
+        aria-label="关闭"
+        catchTap="onClose"
+      ></text>
     </view>
     <view class="lh-dialog__body">
       <slot></slot>

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "DatePicker",
+  "usingComponents": {
+    "lh-date-picker": "@lh-ui/alipay/dist/components/lh-date-picker/lh-date-picker"
+  }
+}

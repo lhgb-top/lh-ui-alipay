@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "NoticeBar",
+  "usingComponents": {
+    "lh-notice-bar": "../../src/components/lh-notice-bar/lh-notice-bar"
+  }
+}

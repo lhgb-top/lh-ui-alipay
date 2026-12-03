@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "ImagePreview",
+  "usingComponents": {
+    "lh-image-preview": "../../src/components/lh-image-preview/lh-image-preview",
+    "lh-button": "../../src/components/lh-button/lh-button"
+  }
+}

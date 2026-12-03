@@ -1,0 +1,33 @@
+<!--
+  ImagePreview 演示页：薄壳组件包裹触发器（default slot），方法驱动
+  （selectComponent 拿实例后调 open / close）；change / close 事件回写
+  页面受控态。原生缩放与滑动由 my.previewImage 提供。
+-->
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（open 方法唤起原生预览）</view>
+  <lh-image-preview
+    id="preview"
+    images="{{images}}"
+    model-value="{{current}}"
+    loop="{{loop}}"
+    onChange="onChange"
+    onClose="onCloseEvent"
+  >
+    <lh-button size="small" onTap="onOpenFirst">预览图片（第 1 张）</lh-button>
+  </lh-image-preview>
+  <view class="demo-tip">受控态：{{currentText}}</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">指定起始下标（open(index)）</view>
+  <lh-button size="small" onTap="onOpenThird">从第 3 张打开</lh-button>
+  <lh-button size="small" onTap="onOpenOverRange">越界下标 open(4)</lh-button>
+  <view class="demo-tip">loop=true 时 4 回绕到下标 1；loop=false 时钳制到末张（下标 2）</view>
+  <lh-button size="small" onTap="onToggleLoop">loop 切换（当前 {{loop ? '开' : '关'}}）</lh-button>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">close 方法（端差异：无原生关闭 API）</view>
+  <lh-button size="small" onTap="onClose">close() 置 model-value = -1</lh-button>
+  <view class="demo-tip">支付宝未提供关闭原生预览的编程接口，close 只回写受控态并抛 close 事件</view>
+</view>

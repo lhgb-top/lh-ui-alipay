@@ -6,7 +6,7 @@
 
 <div class="sim-frame">
   <!-- mask 类是 fixed 定位，模拟器内降级为局部绝对定位 -->
-  <div class="lh-dialog__mask" style="position: absolute; inset: 32px 12px;">
+  <div class="lh-dialog__overlay" style="position: absolute; inset: 32px 12px;">
     <div class="lh-dialog" style="position: relative; inset: auto; transform: none; margin: 48px auto 0; width: 240px;">
       <div class="lh-dialog__header">
         <span class="lh-dialog__title">提示</span>

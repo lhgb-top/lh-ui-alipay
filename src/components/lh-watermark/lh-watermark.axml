@@ -1,0 +1,28 @@
+<!--
+  lh-watermark 模板：CSS 网格平铺形态（无 canvas tile，同 uniapp / wxapp 口径）。
+  view 网格单元 + transform rotate 平铺；容器尺寸经 selectorQuery 度量。
+-->
+<view class="{{classes.join(' ')}}" aria-role="region" aria-label="{{ariaLabel}}">
+  <slot></slot>
+  <view
+    a:if="{{renderLayer}}"
+    class="lh-watermark__cells"
+    style="{{layerStyle}}"
+    aria-hidden="true"
+  >
+    <view
+      a:for="{{cells}}"
+      a:key="key"
+      class="lh-watermark__cell"
+      style="{{item.cellStyle}}"
+    >
+      <image
+        a:if="{{image}}"
+        class="lh-watermark__cell-img"
+        src="{{image}}"
+        mode="aspectFit"
+      />
+      <text a:else class="lh-watermark__cell-text">{{text}}</text>
+    </view>
+  </view>
+</view>

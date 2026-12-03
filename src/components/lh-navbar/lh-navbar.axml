@@ -1,0 +1,25 @@
+<!--
+  lh-navbar 模板：44px 导航条 + fixed 时的占位块
+  左右区按文字 / 图标存在性渲染（share hasNavbarLeft / hasNavbarRight）；
+  图标走 iconfont 语义类；点击左右区抛 left-click / right-click。
+  外层无类名 view 为「fixed 条 + 占位块」兄弟节点的宿主（支付宝无
+  virtualHost，AGENTS 五.3）。
+-->
+<view>
+  <view
+    class="{{classes.join(' ')}}"
+    aria-role="{{ariaRole}}"
+    aria-label="{{ariaLabel}}"
+  >
+    <view a:if="{{hasLeft}}" class="lh-navbar__left" catchTap="onLeftTap" aria-label="{{leftAriaLabel}}">
+      <text a:if="{{leftIcon}}" class="lh-navbar__icon lh-iconfont lh-iconfont--{{leftIcon}}"></text>
+      <text a:if="{{leftText}}" class="lh-navbar__btn">{{leftText}}</text>
+    </view>
+    <text a:if="{{title}}" class="lh-navbar__title">{{title}}</text>
+    <view a:if="{{hasRight}}" class="lh-navbar__right" catchTap="onRightTap">
+      <text a:if="{{rightIcon}}" class="lh-navbar__icon lh-iconfont lh-iconfont--{{rightIcon}}"></text>
+      <text a:if="{{rightText}}" class="lh-navbar__btn">{{rightText}}</text>
+    </view>
+  </view>
+  <view a:if="{{showPlaceholder}}" class="lh-navbar__placeholder"></view>
+</view>

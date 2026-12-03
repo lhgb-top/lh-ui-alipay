@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "FloatingPanel",
+  "usingComponents": {
+    "lh-floating-panel": "../../src/components/lh-floating-panel/lh-floating-panel",
+    "lh-button": "../../src/components/lh-button/lh-button"
+  }
+}

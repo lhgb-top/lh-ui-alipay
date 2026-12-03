@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Tree 树形控件",
+  "usingComponents": {
+    "lh-tree": "@lh-ui/alipay/dist/components/lh-tree/lh-tree"
+  }
+}

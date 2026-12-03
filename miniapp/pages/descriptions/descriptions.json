@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Descriptions",
+  "usingComponents": {
+    "lh-descriptions": "@lh-ui/alipay/dist/components/lh-descriptions/lh-descriptions"
+  }
+}

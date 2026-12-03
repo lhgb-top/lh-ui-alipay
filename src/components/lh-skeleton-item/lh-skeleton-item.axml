@@ -1,0 +1,4 @@
+<!--
+  lh-skeleton-item 模板：单占位块（variant 修饰类由 logic 层派生）
+-->
+<view class="{{classes.join(' ')}}"></view>

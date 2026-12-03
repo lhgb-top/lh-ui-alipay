@@ -1,0 +1,32 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（CODE128，仅支持 ASCII）</view>
+  <lh-barcode value="{{value}}"></lh-barcode>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">EAN-13（12 位自动补校验位）</view>
+  <lh-barcode value="{{ean}}" type="EAN13" show-text="{{true}}"></lh-barcode>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">可读数字（show-text，等宽字体）</view>
+  <lh-barcode value="{{value}}" show-text="{{true}}"></lh-barcode>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">条高与静默区（height / margin）</view>
+  <lh-barcode value="{{value}}" height="{{80}}" margin="{{6}}"></lh-barcode>
+  <lh-barcode value="{{value}}" height="{{40}}" margin="{{16}}"></lh-barcode>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">自定义前景 / 背景色</view>
+  <lh-barcode value="{{value}}" color="#B23A3A"></lh-barcode>
+  <lh-barcode value="{{value}}" color="#2B4C7C" bg-color="#F3EDE2"></lh-barcode>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">非法输入降级（中文 / 校验失败的 EAN-13）</view>
+  <lh-barcode value="中文不可编码"></lh-barcode>
+  <view class="demo-section__tip">非 ASCII 或校验不通过时 console.warn 告警 + 画布清空，不崩页。</view>
+</view>

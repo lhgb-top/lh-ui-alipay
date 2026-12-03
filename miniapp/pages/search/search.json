@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Search",
+  "usingComponents": {
+    "lh-search": "../../src/components/lh-search/lh-search"
+  }
+}

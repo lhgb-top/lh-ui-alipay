@@ -5,10 +5,19 @@
  * 两种用法：
  *   1. 单项受控：使用方维护 checked，监听 bind:change 回写
  *   2. group 模式：配合 lh-checkbox-group（page 层维护 values 数组）
+ *
+ * 【aria】根节点落 role="checkbox" + aria-checked/aria-disabled/aria-label
+ * （getCheckboxAria 端侧纯函数，share core 无 checkbox 专属 aria，见 logic.ts 登记）。
  */
 import type { AlipayComponentOptions, AlipayComponentInstance } from '../../types/alipay'
-import { getCheckboxClasses, LH_CHECKBOX_DEFAULTS } from './logic'
+import { getCheckboxAria, getCheckboxClasses, LH_CHECKBOX_DEFAULTS } from './logic'
 import type { LhCheckboxProps } from './logic'
+import { normalizePropsKeys } from '../../utils/props'
+
+/** 组件实例（追加本组件自定义方法） */
+interface LhCheckboxInstance extends AlipayComponentInstance {
+  buildViewState(props: LhCheckboxProps): Record<string, unknown>
+}
 
 export function createLhCheckboxOptions(): AlipayComponentOptions {
   return {
@@ -23,26 +32,50 @@ export function createLhCheckboxOptions(): AlipayComponentOptions {
 
     data: {
       classes: [] as string[],
+      ariaRole: 'checkbox',
+      ariaChecked: false,
+      ariaDisabled: false,
+      ariaLabel: '',
     },
 
     observers: {
-      'checked, disabled': function (this: AlipayComponentInstance) {
-        this.setData({ classes: getCheckboxClasses(this.properties as unknown as LhCheckboxProps) })
+      'checked, disabled': function (this: LhCheckboxInstance) {
+        this.setData(
+          this.buildViewState(normalizePropsKeys(this.properties) as unknown as LhCheckboxProps),
+        )
       },
     },
 
     lifetimes: {
-      attached(this: AlipayComponentInstance) {
-        this.setData({ classes: getCheckboxClasses(this.properties as unknown as LhCheckboxProps) })
+      attached(this: LhCheckboxInstance) {
+        this.setData(
+          this.buildViewState(normalizePropsKeys(this.properties) as unknown as LhCheckboxProps),
+        )
       },
     },
 
     methods: {
-      onTap(this: AlipayComponentInstance) {
+      buildViewState(props: LhCheckboxProps) {
+        const aria = getCheckboxAria(props)
+        return {
+          classes: getCheckboxClasses(props),
+          ariaRole: aria.role,
+          ariaChecked: aria.checked,
+          ariaDisabled: aria.disabled,
+          ariaLabel: aria.label,
+        }
+      },
+      onTap(this: LhCheckboxInstance) {
         const { disabled, checked } = this.properties as unknown as LhCheckboxProps
         if (disabled) return
         const next = !checked
-        this.setData({ checked: next, classes: getCheckboxClasses({ ...(this.properties as unknown as LhCheckboxProps), checked: next }) })
+        this.setData({
+          checked: next,
+          ...this.buildViewState({
+            ...(normalizePropsKeys(this.properties) as unknown as LhCheckboxProps),
+            checked: next,
+          }),
+        })
         this.triggerEvent('change', { checked: next, value: this.properties.value })
       },
     },

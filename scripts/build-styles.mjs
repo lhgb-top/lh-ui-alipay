@@ -9,6 +9,13 @@
  * 就是死代码且违反 ACSS 白名单，所以**直接删除**。逻辑属性也不需要双发，直接
  * 替换为物理属性（MP 固定 LTR 渲染）。
  *
+ *【同步登记】2026-11-05：block 轴逻辑属性映射表（margin/padding/border/inset 的
+ * block-start/end 系列）从 wxapp 残缺版补齐至与 uniapp 一致（share 的 calendar
+ * 用 margin-block-end 触发）；新增 `:nth-child(even|odd)` → `--even/--odd` 修饰类
+ * 改写（share table 斑马纹，奇偶判定由端侧 table 预计算补类）；H5-only 判定由
+ * 整串改为按逗号分片过滤（share 的 pagination 连体规则曾把激活态基样式连坐删除）。
+ * 三处均已同步 wxapp / uniapp（uniapp 侧为条件编译拆分形态）。
+ *
  * 管线（确定性机械变换，全部可 diff 抽查）：
  *   1. sass modern API 编译 share 的 styles/<name>/index.scss
  *   2. postcss 净化：
@@ -155,8 +162,27 @@ const INLINE_SHORTHANDS = {
 
 /** block 轴（垂直）逻辑属性：ACSS 不识别，LTR 下映射到固定物理边（top / bottom） */
 const BLOCK_LOGICAL_PROPS = {
+  'margin-block-start': 'margin-top',
+  'margin-block-end': 'margin-bottom',
+  'padding-block-start': 'padding-top',
+  'padding-block-end': 'padding-bottom',
   'border-block-start': 'border-top',
   'border-block-end': 'border-bottom',
+  'border-block-start-width': 'border-top-width',
+  'border-block-start-style': 'border-top-style',
+  'border-block-start-color': 'border-top-color',
+  'border-block-end-width': 'border-bottom-width',
+  'border-block-end-style': 'border-bottom-style',
+  'border-block-end-color': 'border-bottom-color',
+  'inset-block-start': 'top',
+  'inset-block-end': 'bottom',
+}
+
+/** block 轴简写：一份值拆成上下两条物理声明（同 INLINE_SHORTHANDS 对称） */
+const BLOCK_SHORTHANDS = {
+  'margin-block': ['margin-top', 'margin-bottom'],
+  'padding-block': ['padding-top', 'padding-bottom'],
+  'inset-block': ['top', 'bottom'],
 }
 
 /** 角圆角逻辑属性（block 轴 + inline 轴组合），LTR 下映射到固定物理角 */
@@ -196,6 +222,13 @@ function rewriteLogicalDeclarations(ruleNode) {
 
     if (INLINE_SHORTHANDS[prop]) {
       const physical = INLINE_SHORTHANDS[prop].map((p) => physicalDecl(p, value, important))
+      node.replaceWith(physical)
+      continue
+    }
+
+    // block 轴简写（margin-block / padding-block / inset-block）
+    if (BLOCK_SHORTHANDS[prop]) {
+      const physical = BLOCK_SHORTHANDS[prop].map((p) => physicalDecl(p, value, important))
       node.replaceWith(physical)
       continue
     }
@@ -362,10 +395,20 @@ const purifyPlugin = () => ({
     }
 
     // 仅 H5 的规则**直接删除**（alipay 无 uni 条件编译预处理器，
-    // 包裹 #ifdef H5 只会留下死代码并违反 ACSS 白名单）
-    if (isH5Only(ruleNode.selector)) {
+    // 包裹 #ifdef H5 只会留下死代码并违反 ACSS 白名单）。
+    // 【连体规则按分片过滤（2026-11-05 修）】share 常见形态
+    //   `.lh-pagination__page--active, .lh-pagination__page--active:hover:not(:disabled) { … }`
+    // 早期整串判定把干净分片一并连坐删除（激活态基样式因此丢失）。
+    // 改为按逗号分片：只删命中 :hover/:focus/::placeholder/[dir= 的分片，
+    // 保留其余；全部分片都被删才移除整规则。
+    const selectorList = ruleNode.selector.split(',')
+    const keptSelectors = selectorList.filter((s) => !isH5Only(s))
+    if (keptSelectors.length === 0) {
       ruleNode.remove()
       return
+    }
+    if (keptSelectors.length < selectorList.length) {
+      ruleNode.selector = keptSelectors.join(',')
     }
 
     // 剩余裸标签选择器（svg / img 已改写、page 已放行）整规则删除：
@@ -398,6 +441,21 @@ const purifyPlugin = () => ({
         `[build-styles] :not(:last-child) 结构性剥离：${ruleNode.selector.trim()} -> ${lastChildStripped.trim()}`,
       )
       ruleNode.selector = lastChildStripped
+    }
+
+    // `:nth-child(even|odd)` → 修饰类改写（ACSS/WXSS 不支持 :nth-*，verify-acss 硬卡）。
+    //   `.lh-table__row:nth-child(even)` → `.lh-table__row--even`
+    //   奇偶判定改为端侧预计算补类（行数据本就经 observer 预计算，见各 table 组件）。
+    //   除 even/odd 外的 nth 表达式（2n+1 等）不转换，保留命中 verify-acss 报错暴露。
+    const nthRewritten = ruleNode.selector.replace(
+      /(\.[A-Za-z_][\w-]*):nth-child\((even|odd)\)/g,
+      (_, base, parity) => `${base}--${parity}`,
+    )
+    if (nthRewritten !== ruleNode.selector) {
+      console.warn(
+        `[build-styles] :nth-child() 修饰类改写：${ruleNode.selector.trim()} -> ${nthRewritten.trim()}`,
+      )
+      ruleNode.selector = nthRewritten
     }
 
     // 逻辑属性等值替换（ACSS 不识别 inline/start/end，MP 固定 LTR）
@@ -434,6 +492,18 @@ async function purify(css) {
  * `aside` / `header` / `main` / `footer`：布局四件套是独立组件但样式与 layout 同源，
  * share 只有 `styles/layout/index.scss`（.lh-layout / .lh-layout-{aside,header,main,
  * footer} 规则），组件类名由 LH_LAYOUT_SECTION_CLASSES 复用同一批 .lh-layout-*。
+ *
+ * `form-item`：share 的表单样式只有 `styles/form/index.scss`，
+ * lh-form 与 lh-form-item（2026-11-05 拆分）共用同一份（B3 批次起登记）。
+ *
+ * 【2026-11-14 增】M8 组件补齐批（19 组件）的子组件别名（对齐 wxapp M-w6~M-w12
+ * 登记的同一批别名；wxapp 已有同款、uniapp 子组件走 SFC `<style src>` 复用父样式
+ * 无需别名——alipay / wxapp 无组件间样式引用机制，别名到父级 scss 生成完整副本）：
+ * timeline-item / skeleton-item / breadcrumb-item / step / tab-pane / menu-item /
+ * sub-menu / dropdown-item / collapse-item。端专属补丁（wxapp 的
+ * COMPONENT_WXSS_PATCHES）本仓不引入：结构性元素按本仓约定走模板内联 style
+ * （AGENTS.md 五「AXML 类名纪律」），文本装饰经 logic 层内联 style 落到
+ * text 节点（见 lh-text / lh-link logic.ts 登记）。
  */
 const SCSS_NAME_ALIASES = {
   row: 'grid',
@@ -442,6 +512,20 @@ const SCSS_NAME_ALIASES = {
   header: 'layout',
   main: 'layout',
   footer: 'layout',
+  'form-item': 'form',
+  'timeline-item': 'timeline',
+  'skeleton-item': 'skeleton',
+  'breadcrumb-item': 'breadcrumb',
+  step: 'steps',
+  'tab-pane': 'tabs',
+  'menu-item': 'menu',
+  'sub-menu': 'menu',
+  'dropdown-item': 'dropdown',
+  'collapse-item': 'collapse',
+  // 新组件族批次 1：index-bar-group / index-bar-item 的样式在 styles/index-bar
+  //（lh-index-bar__group / __anchor / __item），同 menu-item 口径生成完整副本
+  'index-bar-group': 'index-bar',
+  'index-bar-item': 'index-bar',
 }
 
 function getComponentNames() {

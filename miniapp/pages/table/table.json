@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Table 表格",
+  "usingComponents": {
+    "lh-table": "@lh-ui/alipay/dist/components/lh-table/lh-table"
+  }
+}

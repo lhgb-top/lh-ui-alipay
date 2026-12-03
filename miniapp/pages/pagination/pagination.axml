@@ -1,0 +1,33 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法</view>
+  <lh-pagination
+    total="{{120}}"
+    current="{{current}}"
+    onChange="onPageChange"
+  ></lh-pagination>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">总条数 + 条数切换 + 跳页</view>
+  <lh-pagination
+    total="{{120}}"
+    page-size="{{pageSize}}"
+    current="{{current}}"
+    page-sizes="{{[10, 20, 30, 40]}}"
+    show-total
+    show-size-changer
+    show-jumper
+    onChange="onPageChange"
+    onSizeChange="onSizeChange"
+  ></lh-pagination>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">紧凑模式</view>
+  <lh-pagination
+    total="{{120}}"
+    current="{{simpleCurrent}}"
+    simple
+    onChange="onSimpleChange"
+  ></lh-pagination>
+</view>

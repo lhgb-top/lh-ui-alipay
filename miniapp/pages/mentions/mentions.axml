@@ -1,0 +1,20 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（文本尾部 @ 触发，选中写回 @label）</view>
+  <lh-mentions
+    model-value="{{value}}"
+    options="{{options}}"
+    placeholder="输入 @ 触发提及"
+    onChange="onValueChange"
+    onSelect="onMentionSelect"
+  ></lh-mentions>
+  <view class="demo-section__title">文本：{{value}} ｜ 最近选中：{{selected}}</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">多行（textarea 形态）</view>
+  <lh-mentions
+    multiline
+    options="{{options}}"
+    placeholder="多行输入，尾部 @ 触发"
+  ></lh-mentions>
+</view>

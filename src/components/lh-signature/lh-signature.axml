@@ -1,0 +1,25 @@
+<!--
+  lh-signature 模板：canvas[type=2d] 画布（touch → toSignaturePoint →
+  drawSmoothSegment 增量，undo 走快照 + redrawSnapshot，真源全在 core）。
+  canvas 为端能力节点：高度内联 style（props.height），宽度 100% 由
+  share styles 的 lh-signature__canvas 承载，节点选取走 id，对齐
+  lh-circle-progress / lh-qrcode 纪律。空态占位 __placeholder 在无笔迹时
+  覆盖画布中央（pointer-events: none，不拦截落笔）。根节点承载
+  aria-role="img" + aria-label（空 / 非空两态语义）。
+-->
+<view
+  class="{{classes.join(' ')}}"
+  style="height: {{canvasHeight}}px;"
+  aria-role="{{ariaRole}}"
+  aria-label="{{ariaLabel}}"
+>
+  <canvas
+    type="2d"
+    id="{{canvasId}}"
+    class="lh-signature__canvas"
+    onTouchStart="onTouchStart"
+    onTouchMove="onTouchMove"
+    onTouchEnd="onTouchEnd"
+  ></canvas>
+  <view a:if="{{empty}}" class="lh-signature__placeholder">{{placeholder}}</view>
+</view>

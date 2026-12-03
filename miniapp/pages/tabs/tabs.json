@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Tabs",
+  "usingComponents": {
+    "lh-tabs": "@lh-ui/alipay/dist/components/lh-tabs/lh-tabs"
+  }
+}

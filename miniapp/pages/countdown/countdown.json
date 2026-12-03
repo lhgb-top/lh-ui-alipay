@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Countdown",
+  "usingComponents": {
+    "lh-countdown": "../../src/components/lh-countdown/lh-countdown",
+    "lh-button": "../../src/components/lh-button/lh-button"
+  }
+}

@@ -1,0 +1,9 @@
+<!--
+  lh-spinner 模板：根节点（直径 + color 内联样式）+ 圆环节点
+  【端上适配】share 的 svg 描边环在支付宝无 svg 模板标签，降级为 view + border
+  圆环；旋转动画复用 share 的 lh-spinner__circle 类（lh-spinner-rotate 关键帧），
+  描边宽度 / 圆弧构成由 ringStyle 内联承载。见 lh-spinner.ts 平台差异登记。
+-->
+<view class="{{classes.join(' ')}}" style="{{spinnerStyle}}">
+  <view class="lh-spinner__circle" style="{{ringStyle}}"></view>
+</view>

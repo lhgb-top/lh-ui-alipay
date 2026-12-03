@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Segmented",
+  "usingComponents": {
+    "lh-segmented": "@lh-ui/alipay/dist/components/lh-segmented/lh-segmented"
+  }
+}

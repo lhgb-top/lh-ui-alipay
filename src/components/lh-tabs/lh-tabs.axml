@@ -1,0 +1,35 @@
+<!--
+  lh-tabs 模板：页签头（数据驱动 items）+ 面板内容（默认插槽）
+  激活态由 share resolveActiveName 解析；关闭按钮 catchTap 拦截冒泡。
+  【aria】页签头 role=tablist，页签 role=tab + aria-selected/
+  aria-disabled/aria-controls（share getTablistAria / getTabAria 真源，
+  logic 层展平绑定）。
+-->
+<view class="{{classes.join(' ')}}">
+  <view class="lh-tabs__header" aria-role="{{navRole}}">
+    <view
+      a:for="{{navItems}}"
+      a:key="key"
+      class="{{item.classes}}"
+      aria-role="{{item.ariaRole}}"
+      aria-selected="{{item.ariaSelected}}"
+      aria-disabled="{{item.ariaDisabled}}"
+      aria-controls="{{item.ariaControls}}"
+      data-index="{{index}}"
+      onTap="onTabTap"
+    >
+      <text>{{item.label}}</text>
+      <text
+        a:if="{{closable && !item.disabled}}"
+        class="lh-tabs__tab-close"
+        data-index="{{index}}"
+        catchTap="onTabCloseTap"
+      >✕</text>
+    </view>
+    <view a:if="{{addable}}" class="lh-tabs__add" aria-role="button" onTap="onAddTap">+</view>
+  </view>
+
+  <view id="lh-tabs-content" class="lh-tabs__content">
+    <slot></slot>
+  </view>
+</view>

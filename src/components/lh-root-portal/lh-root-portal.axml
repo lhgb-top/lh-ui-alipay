@@ -1,0 +1,9 @@
+<!--
+  lh-root-portal 模板：支付宝无原生 root-portal 标签，恒为页内 fixed view
+  兜底形态（平台差异见 ts 层头注释）；容器样式全量走 logic 层内联 style
+  （share 无 root-portal 样式源，结构性元素不自造 class），弹层自节点
+  恢复 pointer-events: auto。
+-->
+<view style="{{portalStyle}}">
+  <slot></slot>
+</view>

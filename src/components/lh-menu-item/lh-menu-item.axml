@@ -1,0 +1,8 @@
+<!--
+  lh-menu-item 模板：菜单项（active / disabled 修饰类由 logic 层派生）
+  【aria】role=menuitem + aria-disabled（share getMenuItemAria 真源，
+  logic 层展平绑定）。
+-->
+<view class="{{classes.join(' ')}}" aria-role="{{ariaRole}}" aria-disabled="{{ariaDisabled}}" catchTap="onItemClick">
+  <slot></slot>
+</view>

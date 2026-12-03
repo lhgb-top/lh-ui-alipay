@@ -1,0 +1,23 @@
+<!--
+  lh-sub-menu 模板：标题（__title + __arrow 纯文本 ▾）+ 内联面板
+  （__inline > __inline-content，纵向形态；expanded 受控显隐）。
+  飞出面板（横向 / 折叠态）不交付，见 ts 层平台差异登记。
+  【aria】role=menuitem + aria-expanded / aria-disabled（share
+  getSubMenuAria 真源，logic 层展平绑定）。
+-->
+<view class="{{classes.join(' ')}}" aria-role="{{ariaRole}}" aria-expanded="{{ariaExpanded}}" aria-disabled="{{ariaDisabled}}">
+  <view
+    class="lh-sub-menu__title"
+    catchTap="onTitleTap"
+  >
+    <text>{{title}}</text>
+    <text class="lh-sub-menu__arrow">▾</text>
+  </view>
+
+  <!-- 内联面板（纵向形态，expanded 受控显隐） -->
+  <view class="lh-sub-menu__inline" hidden="{{!expanded}}">
+    <view class="lh-sub-menu__inline-content">
+      <slot></slot>
+    </view>
+  </view>
+</view>

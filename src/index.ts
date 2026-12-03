@@ -30,8 +30,100 @@ export const LH_ALIPAY_COMPONENTS = [
   'lh-avatar',
   'lh-badge',
   'lh-card',
+  // 新组件族批次 1（swiper 封装：页内容插槽直写 swiper-item，count 供自绘 dots）
+  'lh-carousel',
+  // 新组件族批次 1（scroll-view 承载：lower-threshold + onScrollToLower 触底）
+  'lh-list',
+  'lh-search',
+  'lh-pull-refresh',
+  'lh-index-bar',
+  'lh-index-bar-group',
+  'lh-index-bar-item',
+  'lh-watermark',
+  'lh-ellipsis',
+  'lh-highlight',
+  'lh-countdown',
+  // 新组件族批次 2（canvas 2d 形态：drawCircleTrack + drawCircleArc 重绘）
+  'lh-circle-progress',
+  // 新组件族批次 2（原生 API 薄壳：my.previewImage 缩放与滑动免费获得）
+  'lh-image-preview',
+  // 新组件族批次 2（canvas 2d 形态：encodeQrcode → drawQrcodeToCanvas 重绘）
+  'lh-qrcode',
   'lh-empty',
   'lh-image',
+  // 反馈与浮层（直接消费 share core，2026-11-05）
+  'lh-alert',
+  'lh-drawer',
+  'lh-dropdown',
+  'lh-popover',
+  'lh-tooltip',
+  'lh-popconfirm',
+  // 导航与步骤
+  'lh-tabs',
+  'lh-steps',
+  'lh-pagination',
+  'lh-breadcrumb',
+  'lh-timeline',
+  'lh-segmented',
+  // 表单增强
+  'lh-input-number',
+  'lh-select',
+  'lh-slider',
+  'lh-rate',
+  'lh-form',
+  'lh-form-item',
+  // 数据展示
+  'lh-progress',
+  'lh-skeleton',
+  'lh-statistic',
+  'lh-transfer',
+  'lh-tree',
+  'lh-table',
+  'lh-cascader',
+  // 日期与高级
+  'lh-date-picker',
+  'lh-time-picker',
+  'lh-calendar',
+  'lh-virtual-list',
+  'lh-notification',
+  // 市场调研补齐（M-a5，2026-11-06）
+  'lh-collapse',
+  'lh-descriptions',
+  'lh-spinner',
+  'lh-affix',
+  'lh-backtop',
+  'lh-anchor',
+  'lh-menu',
+  'lh-upload',
+  // M8 组件补齐批（2026-11-14，19 组件）
+  'lh-text',
+  'lh-link',
+  'lh-result',
+  'lh-skeleton-item',
+  'lh-step',
+  'lh-tab-pane',
+  'lh-timeline-item',
+  'lh-breadcrumb-item',
+  'lh-menu-item',
+  'lh-sub-menu',
+  'lh-dropdown-item',
+  'lh-collapse-item',
+  'lh-autocomplete',
+  'lh-input-tag',
+  'lh-mentions',
+  'lh-color-picker',
+  'lh-tree-select',
+  'lh-root-portal',
+  'lh-chart',
+  // 新组件族批次 3（canvas 2d 笔迹 + fixed 锚点吸附）
+  'lh-signature',
+  'lh-floating-panel',
+  // 新组件族批次 4（navbar / tabbar / action-sheet / notice-bar / barcode）
+  'lh-navbar',
+  'lh-tabbar',
+  'lh-action-sheet',
+  'lh-notice-bar',
+  'lh-barcode',
 ] as const
 
 /** 挂载点组件清单（命令式服务的宿主组件） */
@@ -63,8 +155,95 @@ export { createLhFooterOptions } from './components/lh-footer/lh-footer'
 export { createLhAvatarOptions } from './components/lh-avatar/lh-avatar'
 export { createLhBadgeOptions } from './components/lh-badge/lh-badge'
 export { createLhCardOptions } from './components/lh-card/lh-card'
+export { createLhCarouselOptions } from './components/lh-carousel/lh-carousel'
+export { createLhListOptions } from './components/lh-list/lh-list'
+export { createLhSearchOptions } from './components/lh-search/lh-search'
+export { createLhPullRefreshOptions } from './components/lh-pull-refresh/lh-pull-refresh'
+export { createLhIndexBarOptions } from './components/lh-index-bar/lh-index-bar'
+export { createLhIndexBarGroupOptions } from './components/lh-index-bar-group/lh-index-bar-group'
+export { createLhIndexBarItemOptions } from './components/lh-index-bar-item/lh-index-bar-item'
+export { createLhWatermarkOptions } from './components/lh-watermark/lh-watermark'
+export { createLhEllipsisOptions } from './components/lh-ellipsis/lh-ellipsis'
+export { createLhHighlightOptions } from './components/lh-highlight/lh-highlight'
+export { createLhCircleProgressOptions } from './components/lh-circle-progress/lh-circle-progress'
+export { createLhImagePreviewOptions } from './components/lh-image-preview/lh-image-preview'
+export { createLhQrcodeOptions } from './components/lh-qrcode/lh-qrcode'
+export { createLhCountdownOptions } from './components/lh-countdown/lh-countdown'
 export { createLhEmptyOptions } from './components/lh-empty/lh-empty'
 export { createLhImageOptions } from './components/lh-image/lh-image'
+// 反馈与浮层
+export { createLhAlertOptions } from './components/lh-alert/lh-alert'
+export { createLhDrawerOptions } from './components/lh-drawer/lh-drawer'
+export { createLhDropdownOptions } from './components/lh-dropdown/lh-dropdown'
+export { createLhPopoverOptions } from './components/lh-popover/lh-popover'
+export { createLhTooltipOptions } from './components/lh-tooltip/lh-tooltip'
+export { createLhPopconfirmOptions } from './components/lh-popconfirm/lh-popconfirm'
+// 导航与步骤
+export { createLhTabsOptions } from './components/lh-tabs/lh-tabs'
+export { createLhStepsOptions } from './components/lh-steps/lh-steps'
+export { createLhPaginationOptions } from './components/lh-pagination/lh-pagination'
+export { createLhBreadcrumbOptions } from './components/lh-breadcrumb/lh-breadcrumb'
+export { createLhTimelineOptions } from './components/lh-timeline/lh-timeline'
+export { createLhSegmentedOptions } from './components/lh-segmented/lh-segmented'
+// 表单增强
+export { createLhInputNumberOptions } from './components/lh-input-number/lh-input-number'
+export { createLhSelectOptions } from './components/lh-select/lh-select'
+export { createLhSliderOptions } from './components/lh-slider/lh-slider'
+export { createLhRateOptions } from './components/lh-rate/lh-rate'
+export { createLhFormOptions } from './components/lh-form/lh-form'
+export { createLhFormItemOptions } from './components/lh-form-item/lh-form-item'
+// 数据展示
+export { createLhProgressOptions } from './components/lh-progress/lh-progress'
+export { createLhSkeletonOptions } from './components/lh-skeleton/lh-skeleton'
+export { createLhStatisticOptions } from './components/lh-statistic/lh-statistic'
+export { createLhTransferOptions } from './components/lh-transfer/lh-transfer'
+export { createLhTreeOptions } from './components/lh-tree/lh-tree'
+export { createLhTableOptions } from './components/lh-table/lh-table'
+export { createLhCascaderOptions } from './components/lh-cascader/lh-cascader'
+// 日期与高级
+export { createLhDatePickerOptions } from './components/lh-date-picker/lh-date-picker'
+export { createLhTimePickerOptions } from './components/lh-time-picker/lh-time-picker'
+export { createLhCalendarOptions } from './components/lh-calendar/lh-calendar'
+export { createLhVirtualListOptions } from './components/lh-virtual-list/lh-virtual-list'
+export { createLhNotificationOptions } from './components/lh-notification/lh-notification'
+// 市场调研补齐（M-a5）
+export { createLhCollapseOptions } from './components/lh-collapse/lh-collapse'
+export { createLhDescriptionsOptions } from './components/lh-descriptions/lh-descriptions'
+export { createLhSpinnerOptions } from './components/lh-spinner/lh-spinner'
+export { createLhAffixOptions } from './components/lh-affix/lh-affix'
+export { createLhBackTopOptions } from './components/lh-backtop/lh-backtop'
+export { createLhAnchorOptions } from './components/lh-anchor/lh-anchor'
+export { createLhMenuOptions } from './components/lh-menu/lh-menu'
+export { createLhUploadOptions } from './components/lh-upload/lh-upload'
+// M8 组件补齐批（2026-11-14）
+export { createLhTextOptions } from './components/lh-text/lh-text'
+export { createLhLinkOptions } from './components/lh-link/lh-link'
+export { createLhResultOptions } from './components/lh-result/lh-result'
+export { createLhSkeletonItemOptions } from './components/lh-skeleton-item/lh-skeleton-item'
+export { createLhStepOptions } from './components/lh-step/lh-step'
+export { createLhTabPaneOptions } from './components/lh-tab-pane/lh-tab-pane'
+export { createLhTimelineItemOptions } from './components/lh-timeline-item/lh-timeline-item'
+export { createLhBreadcrumbItemOptions } from './components/lh-breadcrumb-item/lh-breadcrumb-item'
+export { createLhMenuItemOptions } from './components/lh-menu-item/lh-menu-item'
+export { createLhSubMenuOptions } from './components/lh-sub-menu/lh-sub-menu'
+export { createLhDropdownItemOptions } from './components/lh-dropdown-item/lh-dropdown-item'
+export { createLhCollapseItemOptions } from './components/lh-collapse-item/lh-collapse-item'
+export { createLhAutocompleteOptions } from './components/lh-autocomplete/lh-autocomplete'
+export { createLhInputTagOptions } from './components/lh-input-tag/lh-input-tag'
+export { createLhMentionsOptions } from './components/lh-mentions/lh-mentions'
+export { createLhColorPickerOptions } from './components/lh-color-picker/lh-color-picker'
+export { createLhTreeSelectOptions } from './components/lh-tree-select/lh-tree-select'
+export { createLhRootPortalOptions } from './components/lh-root-portal/lh-root-portal'
+export { createLhChartOptions } from './components/lh-chart/lh-chart'
+// 新组件族批次 3
+export { createLhSignatureOptions } from './components/lh-signature/lh-signature'
+export { createLhFloatingPanelOptions } from './components/lh-floating-panel/lh-floating-panel'
+// 新组件族批次 4
+export { createLhNavbarOptions } from './components/lh-navbar/lh-navbar'
+export { createLhTabbarOptions } from './components/lh-tabbar/lh-tabbar'
+export { createLhActionSheetOptions } from './components/lh-action-sheet/lh-action-sheet'
+export { createLhNoticeBarOptions } from './components/lh-notice-bar/lh-notice-bar'
+export { createLhBarcodeOptions } from './components/lh-barcode/lh-barcode'
 export { createLhMessageHostOptions } from './message/lh-message-host'
 export { createLhLoadingHostOptions } from './loading/lh-loading-host'
 

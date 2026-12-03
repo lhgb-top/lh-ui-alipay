@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "List",
+  "usingComponents": {
+    "lh-list": "../../src/components/lh-list/lh-list"
+  }
+}

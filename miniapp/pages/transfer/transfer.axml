@@ -1,0 +1,23 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（value 受控，勾选 → 按钮搬运）</view>
+  <lh-transfer
+    data="{{transferData}}"
+    value="{{value}}"
+    onInput="onTransferInput"
+    onChange="onTransferChange"
+  ></lh-transfer>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">自定义面板标题</view>
+  <lh-transfer
+    data="{{transferData}}"
+    left-title="未选水果"
+    right-title="已选水果"
+  ></lh-transfer>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">禁用</view>
+  <lh-transfer data="{{transferData}}" disabled></lh-transfer>
+</view>

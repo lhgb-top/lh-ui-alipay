@@ -1,0 +1,9 @@
+<view class="demo-section">
+  <view class="demo-section__title">独立菜单项（command / disabled / divided）</view>
+  <view class="demo-row">
+    <lh-dropdown-item command="edit" onClick="onItemSelect">编辑</lh-dropdown-item>
+    <lh-dropdown-item command="delete" divided onClick="onItemSelect">删除</lh-dropdown-item>
+    <lh-dropdown-item command="share" disabled>分享（禁用）</lh-dropdown-item>
+  </view>
+  <view a:if="{{commands.length}}" class="demo-section__title">最近 command：{{commands}}</view>
+</view>

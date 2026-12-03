@@ -1,0 +1,31 @@
+<!--
+  lh-breadcrumb 模板：列表容器 + 数据驱动项
+  折叠时隐藏项由 a:if 跳过，省略号插在 ellipsisBefore 项之前；
+  末项为当前位置（aria-current），带 to 的非末项渲染为链接。
+-->
+<view class="lh-breadcrumb">
+  <view class="lh-breadcrumb__list">
+    <view
+      a:for="{{crumbItems}}"
+      a:key="key"
+      a:if="{{!item.hidden}}"
+      class="{{item.classes}}"
+    >
+      <view a:if="{{item.showEllipsisBefore}}" class="lh-breadcrumb__ellipsis">
+        <view class="lh-breadcrumb__ellipsis-btn" onTap="onExpand">•••</view>
+      </view>
+      <view
+        a:if="{{item.isLink}}"
+        class="lh-breadcrumb__link"
+        data-index="{{index}}"
+        onTap="onItemClick"
+      >
+        <text class="lh-breadcrumb__text">{{item.label}}</text>
+      </view>
+      <view a:else class="lh-breadcrumb__text" aria-current="{{item.ariaCurrent}}">
+        <text>{{item.label}}</text>
+      </view>
+      <text a:if="{{item.separator}}" class="lh-breadcrumb__separator">{{item.separator}}</text>
+    </view>
+  </view>
+</view>

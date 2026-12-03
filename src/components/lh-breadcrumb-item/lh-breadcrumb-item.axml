@@ -1,0 +1,21 @@
+<!--
+  lh-breadcrumb-item 模板：折叠隐藏（a:if）+ 省略号按钮（折叠时渲染于
+  隐藏项前）+ 链接（to 且非末项）/ 文本（末项）+ 分隔符（非末项）。
+  项文案为 label prop 回退 + 默认插槽。
+  【aria】末项（当前页）aria-current=page（share getBreadcrumbItemAria
+  真源，logic 层展平绑定）；省略号按钮补 role=button（端侧轻量补充）。
+-->
+<view a:if="{{!isHidden}}" class="{{classes.join(' ')}}" aria-current="{{ariaCurrent}}">
+  <view a:if="{{ellipsisBefore}}" class="lh-breadcrumb__ellipsis">
+    <view class="lh-breadcrumb__ellipsis-btn" aria-role="button" catchTap="onEllipsisTap">
+      <text>•••</text>
+    </view>
+  </view>
+  <view a:if="{{isLink}}" class="lh-breadcrumb__link" catchTap="onLinkTap">
+    <slot>{{label}}</slot>
+  </view>
+  <view a:else class="lh-breadcrumb__text">
+    <slot>{{label}}</slot>
+  </view>
+  <text a:if="{{!isLast}}" class="lh-breadcrumb__separator">{{separator}}</text>
+</view>

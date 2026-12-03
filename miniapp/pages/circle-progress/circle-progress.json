@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "CircleProgress",
+  "usingComponents": {
+    "lh-circle-progress": "../../src/components/lh-circle-progress/lh-circle-progress",
+    "lh-button": "../../src/components/lh-button/lh-button"
+  }
+}

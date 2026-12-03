@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Affix",
+  "usingComponents": {
+    "lh-affix": "@lh-ui/alipay/dist/components/lh-affix/lh-affix",
+    "lh-tag": "@lh-ui/alipay/dist/components/lh-tag/lh-tag"
+  }
+}

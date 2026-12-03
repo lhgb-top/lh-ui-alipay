@@ -5,9 +5,12 @@
  * active-text / inactive-text；事件 change（detail: { checked }）。
  * 自绘 view（内置 <switch> 样式难统一，与 vue3 视觉一致），加载态用
  * lh-icon（name=loading）旋转。
+ *
+ * 【aria】根节点落 role="switch" + aria-checked/aria-disabled/aria-label
+ * （share getSwitchAria 真源，logic 层展平，见 logic.ts 登记）。
  */
 import type { AlipayComponentOptions, AlipayComponentInstance } from '../../types/alipay'
-import { getSwitchClasses, LH_SWITCH_DEFAULTS, getSwitchLabelText } from './logic'
+import { getSwitchAriaAttrs, getSwitchClasses, LH_SWITCH_DEFAULTS, getSwitchLabelText } from './logic'
 import type { LhSwitchProps } from './logic'
 import { normalizePropsKeys } from '../../utils/props'
 
@@ -32,6 +35,10 @@ export function createLhSwitchOptions(): AlipayComponentOptions {
     data: {
       classes: [] as string[],
       labelText: '',
+      ariaRole: 'switch',
+      ariaChecked: false,
+      ariaDisabled: false,
+      ariaLabel: '',
     },
 
     observers: {
@@ -49,9 +56,14 @@ export function createLhSwitchOptions(): AlipayComponentOptions {
 
     methods: {
       buildViewState(props: LhSwitchProps) {
+        const aria = getSwitchAriaAttrs(props)
         return {
           classes: getSwitchClasses(props),
           labelText: getSwitchLabelText(props),
+          ariaRole: aria.role,
+          ariaChecked: aria.checked,
+          ariaDisabled: aria.disabled,
+          ariaLabel: aria.label,
         }
       },
       onTap(this: LhSwitchInstance) {

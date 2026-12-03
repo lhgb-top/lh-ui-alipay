@@ -1,0 +1,42 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（点节点展开 / 选中，箭头仅切换展开）</view>
+  <lh-tree
+    data="{{treeData}}"
+    default-expanded-keys="{{['1']}}"
+    onExpand="onExpand"
+    onSelect="onSelect"
+  ></lh-tree>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">勾选（父子联动 + 半选）</view>
+  <lh-tree
+    data="{{treeData}}"
+    show-checkbox
+    default-expanded-keys="{{['1']}}"
+    default-checked-keys="{{['1-1-1']}}"
+    onCheck="onCheck"
+  ></lh-tree>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">父子不联动（check-strictly 二态勾选）</view>
+  <lh-tree
+    data="{{treeData}}"
+    show-checkbox
+    check-strictly
+    default-expanded-keys="{{['1', '2']}}"
+    onCheck="onCheck"
+  ></lh-tree>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">多选 + 最大高度（scroll-view 兜底）</view>
+  <lh-tree
+    data="{{treeData}}"
+    multiple
+    max-height="200"
+    default-expanded-keys="{{['1']}}"
+    onSelect="onSelect"
+  ></lh-tree>
+</view>

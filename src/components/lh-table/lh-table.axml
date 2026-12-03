@@ -1,0 +1,121 @@
+<!--
+  lh-table 模板：外层 scroll-x 整表横向滚动 + 表体内嵌 scroll-y 纵向滚动
+  表头 / 排序后行 / sticky 偏移 / 虚拟切片 / 筛选面板全部由 logic 层预计算
+  （share buildHeaderCells / sortTableRows / computeVisibleRange 真源）。
+  斑马纹：share 的 :nth-child(even) 在净化期被改写为 --even 修饰类，
+  奇偶判定由 logic 层预计算补类（见 logic.ts 登记）。
+  【aria】可排序列头 aria-sort（share getTableSortAria 真源，
+  ascending / descending / none，logic 层展平绑定）。
+-->
+<scroll-view class="{{classes.join(' ')}}" scroll-x="{{true}}">
+  <view style="{{innerStyle}}">
+    <view class="lh-table__header" style="{{headerStyle}}">
+      <view
+        a:for="{{headerRows}}"
+        a:for-item="row"
+        a:for-index="rowIndex"
+        a:key="rowIndex"
+        class="lh-table__header-row"
+      >
+        <view
+          a:for="{{row}}"
+          a:for-item="cell"
+          a:key="key"
+          class="{{cell.classes}}"
+          style="{{cell.style}}"
+        >
+          <view
+            a:if="{{cell.sortable}}"
+            class="lh-table__sort-trigger"
+            aria-sort="{{cell.ariaSort}}"
+            data-prop="{{cell.prop}}"
+            onTap="onSortTap"
+          >
+            <text>{{cell.label}}</text>
+            <text
+              class="lh-table__sort-icon {{cell.sortIconActive ? 'lh-table__sort-icon--active' : ''}}"
+            >{{cell.sortIcon}}</text>
+          </view>
+          <text a:else>{{cell.label}}</text>
+
+          <view
+            a:if="{{cell.hasFilter}}"
+            class="lh-table__filter-trigger"
+            data-prop="{{cell.prop}}"
+            catchTap="onFilterTriggerTap"
+          >
+            <text
+              class="lh-table__filter-icon {{cell.filterActive ? 'lh-table__filter-icon--active' : ''}}"
+            >⏚</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <scroll-view
+      class="lh-table__body"
+      style="{{bodyStyle}}"
+      scroll-y="{{true}}"
+      onScroll="onScroll"
+    >
+      <view a:if="{{isEmpty}}" class="lh-table__empty">{{emptyText}}</view>
+      <view a:else class="lh-table__phantom" style="{{phantomStyle}}">
+        <view class="lh-table__window" style="{{windowStyle}}">
+          <view
+            a:for="{{rows}}"
+            a:key="key"
+            class="{{item.classes}}"
+            style="{{item.style}}"
+            data-index="{{item.rowIndex}}"
+            onTap="onRowTap"
+          >
+            <view
+              a:for="{{item.cells}}"
+              a:for-item="cell"
+              a:key="key"
+              class="{{cell.classes}}"
+              style="{{cell.style}}"
+            >
+              <text>{{cell.text}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 筛选面板（层外拦截层 + fixed 定位面板，定位由 createSelectorQuery 测量） -->
+  <view
+    a:if="{{filterPanelOpen}}"
+    style="position:fixed;top:0;left:0;right:0;bottom:0;"
+    catchTap="onFilterMaskTap"
+  ></view>
+  <view
+    a:if="{{filterPanelOpen}}"
+    class="lh-table__filter-panel"
+    style="{{filterPanelStyle}}"
+    catchTap="noop"
+  >
+    <view class="lh-table__filter-list">
+      <view
+        a:for="{{filterOptions}}"
+        a:key="key"
+        class="lh-table__filter-option"
+        data-key="{{item.key}}"
+        onTap="onFilterOptionTap"
+      >
+        <checkbox a:if="{{filterPanelMultiple}}" checked="{{item.checked}}"></checkbox>
+        <radio a:else checked="{{item.checked}}"></radio>
+        <text>{{item.text}}</text>
+      </view>
+    </view>
+    <view class="lh-table__filter-actions">
+      <view class="lh-table__filter-btn" onTap="onFilterReset">
+        <text>{{filterPanelResetText}}</text>
+      </view>
+      <view class="lh-table__filter-btn lh-table__filter-btn--primary" onTap="onFilterConfirm">
+        <text>{{filterPanelConfirmText}}</text>
+      </view>
+    </view>
+  </view>
+</scroll-view>

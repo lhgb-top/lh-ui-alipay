@@ -1,0 +1,76 @@
+<!--
+  lh-select 模板：触发器（值 / 过滤输入框 + 清空 + 箭头）+ 下拉面板 + 层外拦截层
+  显示由外层受控（visible）；点按触发器发 visible-change，选项点按发 change。
+  【端上适配】层外拦截层是结构性元素（share 无对应 BEM 类），用内联 fixed
+  定位实现；面板本身带 z-index，叠在其上。filterable 时触发器内为内置 <input>。
+  【aria】触发器 role=combobox + aria-expanded/haspopup/controls/disabled
+  （share getSelectTriggerAria），面板 role=listbox、选项 role=option +
+  aria-selected/aria-disabled（logic 层展平字段绑定）。
+-->
+<view class="{{wrapperClasses.join(' ')}}">
+  <view
+    class="lh-select__trigger"
+    aria-role="{{ariaRole}}"
+    aria-expanded="{{ariaExpanded}}"
+    aria-haspopup="{{ariaHaspopup}}"
+    aria-controls="{{ariaControls}}"
+    aria-disabled="{{ariaDisabled}}"
+    onTap="onTriggerTap"
+  >
+    <view a:if="{{filterable}}" class="lh-select__value">
+      <input
+        style="flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:inherit;color:inherit;"
+        value="{{query}}"
+        placeholder="{{triggerLabel}}"
+        placeholder-style="color: var(--lh-text-placeholder, #B0B0B0);"
+        disabled="{{disabled}}"
+        onInput="onQueryInput"
+      />
+    </view>
+    <view
+      a:else
+      class="lh-select__value {{hasValue ? '' : 'lh-select__value--placeholder'}}"
+    >{{triggerLabel}}</view>
+    <view class="lh-select__actions">
+      <text
+        a:if="{{clearable && hasValue && !disabled}}"
+        class="lh-select__clear lh-iconfont lh-iconfont--close"
+        catchTap="onClear"
+      ></text>
+      <text
+        class="lh-select__arrow lh-iconfont lh-iconfont--{{visible ? 'arrow-up' : 'arrow-down'}}"
+      ></text>
+    </view>
+  </view>
+
+  <view
+    a:if="{{visible}}"
+    style="position:fixed;top:0;left:0;right:0;bottom:0;"
+    catchTap="onMaskTap"
+  ></view>
+  <view
+    a:if="{{visible}}"
+    id="lh-select-dropdown"
+    class="lh-select__dropdown {{popperClass}}"
+    aria-role="{{dropdownRole}}"
+    style="{{dropdownStyle}}"
+    catchTap="noop"
+    catchTouchMove="noop"
+  >
+    <view
+      a:for="{{optionItems}}"
+      a:key="key"
+      class="{{item.classes}}"
+      aria-role="{{item.ariaRole}}"
+      aria-selected="{{item.ariaSelected}}"
+      aria-disabled="{{item.ariaDisabled}}"
+      data-index="{{item.index}}"
+      onTap="onOptionTap"
+    >
+      <text>{{item.label}}</text>
+    </view>
+    <view a:if="{{optionItems.length === 0}}" class="lh-select__empty" catchTap="noop">
+      <text>{{emptyText}}</text>
+    </view>
+  </view>
+</view>

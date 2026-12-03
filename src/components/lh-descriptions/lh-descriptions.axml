@@ -1,0 +1,38 @@
+<!--
+  lh-descriptions 模板：标题（title prop 传入才渲染）+ 数据驱动的行列视图
+  行结构由 share buildDescriptionRows 预计算（span 钳制 / 换行 / 末行补位），
+  每行内联 flex，label / content 按百分比 basis 各占单元格一半。
+  【端上适配】dl/dt/dd 语义标签换成 view + share BEM 类（WXSS 标签选择器不可用）。
+-->
+<view class="{{classes.join(' ')}}">
+  <view a:if="{{hasTitle}}" class="lh-descriptions__header">
+    <text>{{title}}</text>
+  </view>
+  <view class="lh-descriptions__body">
+    <view
+      a:for="{{rows}}"
+      a:key="key"
+      a:for-item="row"
+      class="lh-descriptions__row"
+      style="{{row.rowStyle}}"
+    >
+      <view
+        a:for="{{row.cells}}"
+        a:key="key"
+        a:for-item="cell"
+      >
+        <view class="lh-descriptions__label" style="{{cell.labelStyle}}">
+          <text>{{cell.label}}</text>
+        </view>
+        <view class="lh-descriptions__content" style="{{cell.contentStyle}}">
+          <text>{{cell.value}}</text>
+        </view>
+      </view>
+      <view
+        a:if="{{row.hasFiller}}"
+        class="lh-descriptions__filler"
+        style="{{row.fillerStyle}}"
+      ></view>
+    </view>
+  </view>
+</view>

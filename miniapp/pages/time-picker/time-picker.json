@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "TimePicker",
+  "usingComponents": {
+    "lh-time-picker": "@lh-ui/alipay/dist/components/lh-time-picker/lh-time-picker"
+  }
+}

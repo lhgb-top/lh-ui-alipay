@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Anchor",
+  "usingComponents": {
+    "lh-anchor": "@lh-ui/alipay/dist/components/lh-anchor/lh-anchor"
+  }
+}

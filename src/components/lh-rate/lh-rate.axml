@@ -1,0 +1,25 @@
+<!--
+  lh-rate 模板：星形节点列表 + 分值文本（showText）
+  星形为 iconfont 字体节点，full / half / empty 由 share BEM 颜色类表达
+  （半星 --half 走背景裁切，详见 logic.ts 平台差异登记）
+  aria 落图（share getRateAria 真源展平）：根节点 role/valuenow/min/max/
+  valuetext/disabled 由 logic 层展平为数据字段（见 logic.ts 升级登记）
+-->
+<view
+  class="{{wrapperClasses.join(' ')}}"
+  aria-role="{{ariaRole}}"
+  aria-valuenow="{{ariaValueNow}}"
+  aria-valuemin="{{ariaValueMin}}"
+  aria-valuemax="{{ariaValueMax}}"
+  aria-disabled="{{ariaDisabled}}"
+  aria-valuetext="{{ariaValueText}}"
+>
+  <text
+    a:for="{{stars}}"
+    a:key="key"
+    class="{{item.classes}} lh-iconfont lh-iconfont--star"
+    data-index="{{item.index}}"
+    onTap="onStarTap"
+  ></text>
+  <text a:if="{{showText}}" class="lh-rate__score">{{scoreText}}</text>
+</view>

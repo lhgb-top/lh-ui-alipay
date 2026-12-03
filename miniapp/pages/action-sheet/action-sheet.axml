@@ -1,0 +1,37 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（分组 / 禁用 / 危险色 / 取消按钮）</view>
+  <lh-button type="primary" onTap="onOpen">打开面板</lh-button>
+  <lh-action-sheet
+    items="{{items}}"
+    model-value="{{visible}}"
+    onSelect="onSelect"
+    onCancel="onCancel"
+  ></lh-action-sheet>
+  <view a:if="{{lastEvent}}" class="demo-section__tip">最近事件：{{lastEvent}}</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">标题 + 二级说明 + 隐藏取消按钮</view>
+  <lh-button onTap="onTitledOpen">带标题面板</lh-button>
+  <lh-action-sheet
+    title="选择操作"
+    items="{{titledItems}}"
+    model-value="{{titledVisible}}"
+    cancel-text=""
+    onSelect="onTitledSelect"
+    onCancel="onTitledCancel"
+  ></lh-action-sheet>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">禁止遮罩关闭（close-on-click-mask=false）</view>
+  <lh-button onTap="onStrictOpen">严格面板</lh-button>
+  <lh-action-sheet
+    items="{{items}}"
+    model-value="{{strictVisible}}"
+    close-on-click-mask="{{false}}"
+    onSelect="onStrictSelect"
+    onCancel="onCancel"
+  ></lh-action-sheet>
+  <view class="demo-section__tip">点遮罩不关闭，需选择或取消。</view>
+</view>

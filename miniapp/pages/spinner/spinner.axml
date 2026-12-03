@@ -1,0 +1,16 @@
+<view class="demo-section">
+  <view class="demo-section__title">尺寸档位</view>
+  <view class="spinner-demo-row">
+    <lh-spinner size="small"></lh-spinner>
+    <lh-spinner size="medium"></lh-spinner>
+    <lh-spinner size="large"></lh-spinner>
+  </view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">自定义颜色</view>
+  <view class="spinner-demo-row">
+    <lh-spinner color="#2B4C7C"></lh-spinner>
+    <lh-spinner color="#C4A35A"></lh-spinner>
+  </view>
+</view>

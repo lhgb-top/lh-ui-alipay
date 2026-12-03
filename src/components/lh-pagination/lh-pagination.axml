@@ -1,0 +1,70 @@
+<!--
+  lh-pagination 模板：总条数 + 上一页 + 页码区间（含省略号）/ 紧凑文本
+  + 下一页 + 条数切换（picker）+ 跳页输入
+  页码区间与省略号由 logic 层预计算（share getPaginationRange 真源），
+  模板只做渲染；页码 / 翻页为 view 自绘点击。
+-->
+<view class="{{classes.join(' ')}}">
+  <text a:if="{{showTotal}}" class="lh-pagination__total">{{totalText}}</text>
+
+  <view
+    class="lh-pagination__btn"
+    aria-label="{{prevLabel}}"
+    aria-disabled="{{disabled || displayCurrent <= 1}}"
+    onTap="onPrevTap"
+  >
+    <text>‹</text>
+  </view>
+
+  <view a:if="{{!simple}}" class="lh-pagination__pages">
+    <view a:for="{{range}}" a:key="key">
+      <view
+        a:if="{{item.type === 'page'}}"
+        class="{{item.classes}}"
+        aria-label="{{item.ariaLabel}}"
+        aria-current="{{item.ariaCurrent}}"
+        data-page="{{item.page}}"
+        onTap="onPageTap"
+      >{{item.page}}</view>
+      <text a:else class="lh-pagination__ellipsis">•••</text>
+    </view>
+  </view>
+
+  <text a:else class="lh-pagination__simple-text">{{displayCurrent}} / {{pageCount}}</text>
+
+  <view
+    class="lh-pagination__btn"
+    aria-label="{{nextLabel}}"
+    aria-disabled="{{disabled || displayCurrent >= pageCount}}"
+    onTap="onNextTap"
+  >
+    <text>›</text>
+  </view>
+
+  <picker
+    a:if="{{showSizeChanger}}"
+    class="lh-pagination__size"
+    mode="selector"
+    range="{{pageSizes}}"
+    value="{{sizeIndex}}"
+    disabled="{{disabled}}"
+    aria-label="{{sizeChangerLabel}}"
+    onChange="onSizeChange"
+  >
+    <text class="lh-pagination__size-label">{{sizeChangerLabel}}</text>
+    <text class="lh-pagination__size-select">{{sizeText}}</text>
+  </picker>
+
+  <view a:if="{{showJumper}}" class="lh-pagination__jumper">
+    <text class="lh-pagination__jumper-label">{{gotoLabel}}</text>
+    <input
+      class="lh-pagination__jumper-input"
+      type="number"
+      value="{{jumpDraft}}"
+      onInput="onJumpInput"
+      onConfirm="onJumpConfirm"
+      onBlur="onJumpConfirm"
+    />
+    <text a:if="{{pageSuffixText}}" class="lh-pagination__jumper-suffix">{{pageSuffixText}}</text>
+  </view>
+</view>

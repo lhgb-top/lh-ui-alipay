@@ -1,0 +1,53 @@
+<view class="demo-section">
+  <view class="demo-section__title">面板形态切换（fixed 底贴，各形态互斥预览）</view>
+  <view class="demo-section__ops">
+    <lh-button size="small" data-name="basic" onTap="onSwitch">默认锚点</lh-button>
+    <lh-button size="small" data-name="custom" onTap="onSwitch">三档锚点</lh-button>
+    <lh-button size="small" data-name="headerOnly" onTap="onSwitch">仅头部可拖</lh-button>
+    <lh-button size="small" data-name="live" onTap="onSwitch">自定义 header</lh-button>
+  </view>
+  <view class="demo-section__tip">{{tip}}</view>
+</view>
+
+<!-- 面板为 fixed 底贴，内容页留底部占位避免遮挡 -->
+<view class="demo-footer-pad"></view>
+
+<lh-floating-panel
+  a:if="{{activePanel === 'basic'}}"
+  anchors="{{basicAnchors}}"
+  model-value="{{basicIndex}}"
+  onChange="onBasicChange"
+  onHeightChange="onHeightChange"
+>
+  <view class="demo-panel__content">默认锚点面板：拖动把手或内容区吸附 60px / 40% 两档。</view>
+</lh-floating-panel>
+
+<lh-floating-panel
+  a:if="{{activePanel === 'custom'}}"
+  anchors="{{customAnchors}}"
+  model-value="{{customIndex}}"
+  onChange="onCustomChange"
+>
+  <view class="demo-panel__content">三档锚点面板：100 / 300 / 500 px。</view>
+</lh-floating-panel>
+
+<lh-floating-panel
+  a:if="{{activePanel === 'headerOnly'}}"
+  anchors="{{headerOnlyAnchors}}"
+  model-value="{{headerOnlyIndex}}"
+  content-draggable="{{false}}"
+  onChange="onHeaderOnlyChange"
+>
+  <view class="demo-panel__content">仅把手区可拖：内容区触控不接管拖拽（保留原生滚动）。</view>
+</lh-floating-panel>
+
+<lh-floating-panel
+  a:if="{{activePanel === 'live'}}"
+  anchors="{{customAnchors}}"
+  model-value="{{liveIndex}}"
+  onHeightChange="onLiveHeightChange"
+  onChange="onLiveChange"
+>
+  <view slot="header" class="demo-panel__custom-header">拖我（自定义 header 插槽）</view>
+  <view class="demo-panel__content">自定义头部面板：heightChange 实时上报高度（{{liveHeight}} px）。</view>
+</lh-floating-panel>

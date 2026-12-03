@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Timeline",
+  "usingComponents": {
+    "lh-timeline": "@lh-ui/alipay/dist/components/lh-timeline/lh-timeline"
+  }
+}

@@ -1,0 +1,30 @@
+<view class="demo-section">
+  <view class="demo-section__title">索引栏（点击 / 触摸定位分组）</view>
+  <view class="index-demo-scroll">
+    <lh-index-bar index-list="{{['A', 'B', 'C']}}" onSelect="onSelect">
+      <lh-index-bar-group a:for="{{['A', 'B', 'C']}}" a:key="*this" index="{{item}}">
+        <lh-index-bar-item a:for="{{groups[item]}}" a:for-item="name" a:key="*this">
+          <text>{{name}}</text>
+        </lh-index-bar-item>
+      </lh-index-bar-group>
+    </lh-index-bar>
+  </view>
+  <view class="demo-note">当前索引：{{current || '—'}}</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">自定义高亮色</view>
+  <view class="index-demo-scroll">
+    <lh-index-bar index-list="{{['甲', '乙', '丙']}}" highlight-color="#c0392b">
+      <lh-index-bar-group index="甲">
+        <lh-index-bar-item><text>甲一</text></lh-index-bar-item>
+      </lh-index-bar-group>
+      <lh-index-bar-group index="乙">
+        <lh-index-bar-item><text>乙一</text></lh-index-bar-item>
+      </lh-index-bar-group>
+      <lh-index-bar-group index="丙">
+        <lh-index-bar-item><text>丙一</text></lh-index-bar-item>
+      </lh-index-bar-group>
+    </lh-index-bar>
+  </view>
+</view>

@@ -1,0 +1,29 @@
+<!--
+  lh-carousel 模板：原生 swiper 透传封装（不手写手势）。
+  页内容由使用方在默认插槽直写原生 swiper-item；dots 自绘（bottom / overlay
+  两位置由根类 --indicator-* 修饰驱动，样式真源 share styles/carousel）。
+  支付宝差异：swiper 原生事件驼峰 onChange；dot 点击 onTap。
+-->
+<view class="{{classes.join(' ')}}" style="{{'height:' + height + 'px;'}}" aria-role="region" aria-roledescription="carousel" aria-label="{{ariaLabel}}">
+  <swiper
+    class="lh-carousel__swiper"
+    current="{{current}}"
+    autoplay="{{swiperAutoplay}}"
+    interval="{{swiperInterval}}"
+    circular="{{swiperCircular}}"
+    onChange="onSwiperChange"
+  >
+    <slot></slot>
+  </swiper>
+
+  <view a:if="{{showDots}}" class="lh-carousel__indicator" aria-role="tablist">
+    <view
+      a:for="{{dots}}"
+      a:key="index"
+      class="{{item.classes.join(' ')}}"
+      data-index="{{item.index}}"
+      aria-label="{{item.index + 1}} / {{count}}"
+      onTap="onDotTap"
+    ></view>
+  </view>
+</view>

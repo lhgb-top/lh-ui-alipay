@@ -1,0 +1,17 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（非受控自走）</view>
+  <lh-countdown time="{{7200000}}"></lh-countdown>
+  <lh-countdown time="{{90000}}" format="mm:ss"></lh-countdown>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">天 + 毫秒格式</view>
+  <lh-countdown time="{{936001500}}" format="DD天HH:mm:ss.S" millisecond></lh-countdown>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">受控直显</view>
+  <lh-countdown model-value="{{controlled}}" bindChange="onChange" bindFinish="onFinish"></lh-countdown>
+  <lh-button size="small" onTap="tick">-1s</lh-button>
+  <view class="demo-note">受控直显：{{controlled}}ms（组件不自驱动）{{finished ? ' · 已归零' : ''}}</view>
+</view>

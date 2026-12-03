@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Steps",
+  "usingComponents": {
+    "lh-steps": "@lh-ui/alipay/dist/components/lh-steps/lh-steps"
+  }
+}

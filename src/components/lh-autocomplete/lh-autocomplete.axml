@@ -1,0 +1,54 @@
+<!--
+  lh-autocomplete 模板：触发器即输入框（受控值双绑）+ 透明遮罩 + 建议面板
+  （选项列表；面板在组件树内以内联 fixed style 定位，无 root-portal，
+  平台差异见 ts 层头注释）。类名对齐 share styles/autocomplete：
+  __inner / __dropdown / __option / __empty。
+  【aria】触发器 role=combobox + aria-expanded/haspopup/controls（share
+  getAutocompleteTriggerAria），面板 role=listbox、选项 role=option +
+  aria-selected/aria-disabled（logic 层展平字段绑定）。
+-->
+<view class="{{classes.join(' ')}}">
+  <input
+    id="lh-autocomplete-trigger"
+    class="lh-autocomplete__inner"
+    value="{{innerValue}}"
+    placeholder="{{placeholder}}"
+    aria-role="{{ariaRole}}"
+    aria-expanded="{{ariaExpanded}}"
+    aria-haspopup="{{ariaHaspopup}}"
+    aria-controls="{{ariaControls}}"
+    disabled="{{disabled}}"
+    onFocus="onFocus"
+    onInput="onInput"
+  ></input>
+</view>
+<view
+  a:if="{{innerVisible}}"
+  style="{{maskStyle}}"
+  catchTap="onMaskTap"
+  catchTouchMove="noop"
+></view>
+<view
+  a:if="{{innerVisible}}"
+  id="lh-autocomplete-panel"
+  class="lh-autocomplete__dropdown"
+  aria-role="{{panelRole}}"
+  style="{{popperStyle}}"
+  catchTouchMove="noop"
+>
+  <view a:if="{{suggestions.length === 0}}" class="lh-autocomplete__empty" catchTap="noop">
+    <text>无匹配建议</text>
+  </view>
+  <scroll-view a:else scroll-y="{{true}}" class="lh-autocomplete__options">
+    <view
+      a:for="{{suggestions}}"
+      a:key="index"
+      class="{{item.optionClasses}}"
+      aria-role="{{item.ariaRole}}"
+      aria-selected="{{item.ariaSelected}}"
+      aria-disabled="{{item.ariaDisabled}}"
+      data-index="{{index}}"
+      catchTap="onOptionTap"
+    >{{item.option.label}}</view>
+  </scroll-view>
+</view>

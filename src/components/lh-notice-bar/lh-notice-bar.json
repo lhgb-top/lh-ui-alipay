@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "styleIsolation": "shared",
+  "multipleSlots": false,
+  "addGlobalClass": true
+}

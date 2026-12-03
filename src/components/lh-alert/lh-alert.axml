@@ -1,0 +1,24 @@
+<!--
+  lh-alert 模板：语义图标 + 内容（标题 / 描述 / 默认插槽）+ 关闭按钮
+  关闭按钮只发 close 事件，显隐由外层 visible 受控
+-->
+<view
+  a:if="{{visible}}"
+  class="{{classes.join(' ')}}"
+  aria-role="{{role}}"
+>
+  <text
+    a:if="{{showIcon}}"
+    class="lh-alert__icon lh-iconfont lh-iconfont--{{iconName}}"
+  ></text>
+  <view class="lh-alert__content">
+    <text a:if="{{title}}" class="lh-alert__title">{{title}}</text>
+    <text a:if="{{description}}" class="lh-alert__description">{{description}}</text>
+    <slot></slot>
+  </view>
+  <text
+    a:if="{{closable}}"
+    class="lh-alert__close lh-iconfont lh-iconfont--close"
+    onTap="onClose"
+  ></text>
+</view>

@@ -1,0 +1,20 @@
+/* Carousel 演示页：页内容色块（组件样式真源在 share styles/carousel 净化产物） */
+.carousel-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #fff;
+}
+
+.carousel-page--1 {
+  background: #2b4c7c;
+}
+
+.carousel-page--2 {
+  background: #4c7c2b;
+}
+
+.carousel-page--3 {
+  background: #7c2b4c;
+}

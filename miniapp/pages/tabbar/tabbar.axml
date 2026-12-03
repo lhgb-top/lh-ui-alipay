@@ -1,0 +1,29 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（角标 / 圆点 / 禁用，默认 fixed 底贴）</view>
+  <lh-tabbar items="{{items}}" model-value="{{active}}" onSelect="onSelect"></lh-tabbar>
+  <view a:if="{{lastEvent}}" class="demo-section__tip">最近事件：{{lastEvent}}</view>
+  <view class="demo-section__tip">角标 badge&gt;99 显示 99+；dot 为圆点；disabled 置灰不可点。</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">非固定内嵌（关闭 fixed / placeholder / 安全区）</view>
+  <lh-tabbar
+    items="{{inlineItems}}"
+    model-value="{{inlineActive}}"
+    fixed="{{false}}"
+    placeholder="{{false}}"
+    safe-area-inset-bottom="{{false}}"
+    onSelect="onInlineSelect"
+  ></lh-tabbar>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">无角标（badge 1-99 显示数字）</view>
+  <lh-tabbar
+    items="{{inlineItems}}"
+    model-value="{{inlineActive}}"
+    fixed="{{false}}"
+    placeholder="{{false}}"
+    safe-area-inset-bottom="{{false}}"
+  ></lh-tabbar>
+</view>

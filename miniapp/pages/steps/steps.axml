@@ -1,0 +1,29 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（可点击导航）</view>
+  <lh-steps
+    current="{{current}}"
+    items="{{items}}"
+    clickable
+    onInput="onStepInput"
+  ></lh-steps>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">整体错误状态（status）</view>
+  <lh-steps
+    current="{{errorCurrent}}"
+    status="error"
+    items="{{items}}"
+  ></lh-steps>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">竖向步骤条</view>
+  <lh-steps
+    current="{{verticalCurrent}}"
+    direction="vertical"
+    items="{{verticalItems}}"
+    clickable
+    onInput="onVerticalInput"
+  ></lh-steps>
+</view>

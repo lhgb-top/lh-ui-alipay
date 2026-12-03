@@ -1,0 +1,21 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（带描述与图标）</view>
+  <lh-alert
+    a:for="{{alerts}}"
+    a:key="type"
+    type="{{item.type}}"
+    title="{{item.title}}"
+    description="这是 {{item.type}} 类型的描述文案"
+    show-icon
+  ></lh-alert>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">可关闭</view>
+  <lh-alert type="warning" title="点右上角 x 关闭" closable onClose="noop"></lh-alert>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">朴素样式</view>
+  <lh-alert type="success" title="plain 模式" plain></lh-alert>
+</view>

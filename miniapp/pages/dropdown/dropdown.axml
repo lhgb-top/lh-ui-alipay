@@ -1,0 +1,14 @@
+<view class="demo-section">
+  <view class="demo-section__title">数据驱动菜单（command 事件）</view>
+  <view class="dropdown-demo-row">
+    <lh-dropdown
+      visible="{{visible}}"
+      items="{{items}}"
+      onVisibleChange="onVisibleChange"
+      onCommand="onCommand"
+    >
+      <lh-button>点我展开菜单</lh-button>
+    </lh-dropdown>
+  </view>
+  <view a:if="{{lastCommand}}" class="dropdown-demo-result">最近命令：{{lastCommand}}</view>
+</view>

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "ActionSheet",
+  "usingComponents": {
+    "lh-action-sheet": "../../src/components/lh-action-sheet/lh-action-sheet",
+    "lh-button": "../../src/components/lh-button/lh-button"
+  }
+}

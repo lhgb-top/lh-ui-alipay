@@ -1,0 +1,21 @@
+<!--
+  lh-form-item 模板：标签（必填红星）+ 内容（默认插槽承载控件）+ 错误文案
+  类名与结构对齐 share styles/form 的 BEM；标签宽度是运行时数据走内联 style
+  【aria】内容区承载 aria-required / aria-invalid / aria-describedby
+  （share getFormFieldAria 真源展平），错误文案元素带 id 供 describedby 引用。
+-->
+<view class="{{classes.join(' ')}}">
+  <view a:if="{{label}}" class="lh-form-item__label" style="{{labelStyle}}">
+    <text a:if="{{showStar}}" class="lh-form-item__required">*</text>
+    <text>{{label}}</text>
+  </view>
+  <view
+    class="lh-form-item__content"
+    aria-required="{{ariaRequired}}"
+    aria-invalid="{{ariaInvalid}}"
+    aria-describedby="{{ariaDescribedby}}"
+  >
+    <slot></slot>
+    <text a:if="{{showError}}" id="{{errorId}}" class="lh-form-item__error">{{error}}</text>
+  </view>
+</view>

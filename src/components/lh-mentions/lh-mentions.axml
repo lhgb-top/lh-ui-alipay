@@ -1,0 +1,67 @@
+<!--
+  lh-mentions 模板：输入框（multiline 走 textarea）+ 透明遮罩 + 建议面板
+  （选项列表；面板在组件树内以内联 fixed style 定位，无 root-portal，
+  平台差异见 ts 层头注释）。类名对齐 share styles/mentions：
+  __inner / __dropdown / __option / __empty。
+  【aria】触发器 role=combobox + aria-expanded/haspopup/controls（share
+  getMentionsTriggerAria），面板 role=listbox、选项 role=option +
+  aria-disabled（logic 层展平字段绑定）。
+-->
+<view class="{{classes.join(' ')}}">
+  <textarea
+    a:if="{{multiline}}"
+    id="lh-mentions-trigger"
+    class="lh-mentions__inner"
+    value="{{innerValue}}"
+    placeholder="{{placeholder}}"
+    aria-role="{{ariaRole}}"
+    aria-expanded="{{ariaExpanded}}"
+    aria-haspopup="{{ariaHaspopup}}"
+    aria-controls="{{ariaControls}}"
+    disabled="{{disabled}}"
+    onInput="onInput"
+  ></textarea>
+  <input
+    a:else
+    id="lh-mentions-trigger"
+    class="lh-mentions__inner"
+    value="{{innerValue}}"
+    placeholder="{{placeholder}}"
+    aria-role="{{ariaRole}}"
+    aria-expanded="{{ariaExpanded}}"
+    aria-haspopup="{{ariaHaspopup}}"
+    aria-controls="{{ariaControls}}"
+    disabled="{{disabled}}"
+    onInput="onInput"
+  ></input>
+</view>
+<view
+  a:if="{{innerVisible}}"
+  style="{{maskStyle}}"
+  catchTap="onMaskTap"
+  catchTouchMove="noop"
+></view>
+<view
+  a:if="{{innerVisible}}"
+  id="lh-mentions-panel"
+  class="lh-mentions__dropdown"
+  aria-role="{{panelRole}}"
+  style="{{popperStyle}}"
+  catchTouchMove="noop"
+>
+  <view a:if="{{suggestions.length === 0}}" class="lh-mentions__empty" catchTap="noop">
+    <text>无匹配成员</text>
+  </view>
+  <scroll-view a:else scroll-y="{{true}}" class="lh-mentions__options">
+    <view
+      a:for="{{suggestions}}"
+      a:key="index"
+      class="{{item.optionClasses}}"
+      aria-role="{{item.ariaRole}}"
+      aria-selected="{{item.ariaSelected}}"
+      aria-disabled="{{item.ariaDisabled}}"
+      data-index="{{index}}"
+      catchTap="onOptionTap"
+    >{{item.option.label}}</view>
+  </scroll-view>
+</view>

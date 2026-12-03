@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Upload",
+  "usingComponents": {
+    "lh-upload": "@lh-ui/alipay/dist/components/lh-upload/lh-upload"
+  }
+}

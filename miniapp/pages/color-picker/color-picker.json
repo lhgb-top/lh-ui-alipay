@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "ColorPicker 颜色选择器",
+  "usingComponents": {
+    "lh-color-picker": "@lh-ui/alipay/dist/components/lh-color-picker/lh-color-picker"
+  }
+}

@@ -1,0 +1,104 @@
+<!--
+  lh-transfer 模板：左面板（源）+ 操作按钮 + 右面板（目标）
+  结构对齐 share styles/transfer：panel(header + body(search + list)) / actions。
+  列表走 scroll-view 纵向滚动；勾选框用原生 <checkbox> 受控显示，
+  整行 onTap 触发勾选（半选态端上无 indeterminate，见 logic.ts 登记）。
+  【aria】侧面板列表 role=listbox，列表项 role=option +
+  aria-selected/aria-disabled（端侧轻量纯函数，勾选态即选中语义，
+  logic 层展平绑定）。
+-->
+<view class="{{classes.join(' ')}}">
+  <!-- 左面板（源） -->
+  <view class="{{leftPanelClasses.join(' ')}}">
+    <view class="lh-transfer-panel__header">
+      <view class="lh-transfer-panel__check-all" data-side="left" onTap="onCheckAllTap">
+        <checkbox checked="{{leftAllChecked}}" disabled="{{disabled}}"></checkbox>
+        <text>{{leftTitle}}</text>
+      </view>
+      <text class="lh-transfer-panel__count">{{leftCountText}}</text>
+    </view>
+    <view class="lh-transfer-panel__body">
+      <input
+        class="lh-transfer-panel__search"
+        value="{{leftQuery}}"
+        placeholder="{{searchPlaceholder}}"
+        disabled="{{disabled}}"
+        onInput="onLeftQueryInput"
+      />
+      <scroll-view scroll-y="{{true}}" class="lh-transfer-panel__list" aria-role="{{listAriaRole}}">
+        <view
+          a:for="{{leftList}}"
+          a:key="key"
+          class="{{item.classes}}"
+          aria-role="{{item.ariaRole}}"
+          aria-selected="{{item.ariaSelected}}"
+          aria-disabled="{{item.ariaDisabled}}"
+          data-side="left"
+          data-key="{{item.key}}"
+          onTap="onItemTap"
+        >
+          <checkbox checked="{{item.checked}}" disabled="{{disabled || item.disabled}}"></checkbox>
+          <text>{{item.label}}</text>
+        </view>
+        <view a:if="{{leftList.length === 0}}" class="lh-transfer-panel__empty">{{emptyText}}</view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="lh-transfer__actions">
+    <button
+      class="lh-transfer__button"
+      disabled="{{moveRightDisabled}}"
+      data-direction="left-to-right"
+      onTap="onMoveTap"
+    >
+      <text>›</text>
+    </button>
+    <button
+      class="lh-transfer__button"
+      disabled="{{moveLeftDisabled}}"
+      data-direction="right-to-left"
+      onTap="onMoveTap"
+    >
+      <text>‹</text>
+    </button>
+  </view>
+
+  <!-- 右面板（目标） -->
+  <view class="{{rightPanelClasses.join(' ')}}">
+    <view class="lh-transfer-panel__header">
+      <view class="lh-transfer-panel__check-all" data-side="right" onTap="onCheckAllTap">
+        <checkbox checked="{{rightAllChecked}}" disabled="{{disabled}}"></checkbox>
+        <text>{{rightTitle}}</text>
+      </view>
+      <text class="lh-transfer-panel__count">{{rightCountText}}</text>
+    </view>
+    <view class="lh-transfer-panel__body">
+      <input
+        class="lh-transfer-panel__search"
+        value="{{rightQuery}}"
+        placeholder="{{searchPlaceholder}}"
+        disabled="{{disabled}}"
+        onInput="onRightQueryInput"
+      />
+      <scroll-view scroll-y="{{true}}" class="lh-transfer-panel__list" aria-role="{{listAriaRole}}">
+        <view
+          a:for="{{rightList}}"
+          a:key="key"
+          class="{{item.classes}}"
+          aria-role="{{item.ariaRole}}"
+          aria-selected="{{item.ariaSelected}}"
+          aria-disabled="{{item.ariaDisabled}}"
+          data-side="right"
+          data-key="{{item.key}}"
+          onTap="onItemTap"
+        >
+          <checkbox checked="{{item.checked}}" disabled="{{disabled || item.disabled}}"></checkbox>
+          <text>{{item.label}}</text>
+        </view>
+        <view a:if="{{rightList.length === 0}}" class="lh-transfer-panel__empty">{{emptyText}}</view>
+      </scroll-view>
+    </view>
+  </view>
+</view>

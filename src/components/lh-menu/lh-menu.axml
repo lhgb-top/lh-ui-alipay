@@ -1,0 +1,69 @@
+<!--
+  lh-menu 模板：数据驱动行视图（logic 层 buildMenuRows 扁平预计算）
+  内联模式（vertical 非 collapse）：整棵树扁平行，子菜单手风琴展开（行级显隐）。
+  弹层模式（horizontal / collapse）：顶层条目 + .lh-sub-menu__popper 浮层面板，
+  层外拦截层为结构性元素（share 无对应 BEM 类），用内联 fixed 定位实现
+  （同 lh-dropdown 先例）。结构对齐 share styles/menu：
+  lh-menu(根 / --horizontal / --collapse) / lh-menu-item(叶子) /
+  lh-sub-menu + lh-sub-menu__title + lh-sub-menu__arrow / lh-sub-menu__popper(浮层)。
+  【端上适配】缩进由行级内联 padding-left 补偿（share 的后代选择器缩进依赖
+  嵌套 DOM，扁平渲染不匹配）；aria 属性按行视图绑定（share get*Aria 真源）。
+-->
+<view class="{{classes.join(' ')}}" aria-role="{{menuRole}}">
+  <block a:if="{{inline}}">
+    <view
+      a:for="{{rows}}"
+      a:key="rowKey"
+      class="{{item.classes}}"
+      style="{{item.indentStyle}}"
+      aria-role="{{item.role}}"
+      aria-label="{{item.ariaLabel}}"
+      aria-disabled="{{item.ariaDisabled}}"
+      data-index="{{index}}"
+      onTap="onRowTap"
+    >
+      <text>{{item.label}}</text>
+      <text a:if="{{item.kind === 'submenu'}}" class="lh-sub-menu__arrow">▾</text>
+    </view>
+  </block>
+
+  <block a:else>
+    <view
+      a:for="{{rows}}"
+      a:key="rowKey"
+      class="{{item.classes}}"
+      aria-role="{{item.role}}"
+      aria-label="{{item.ariaLabel}}"
+      aria-disabled="{{item.ariaDisabled}}"
+      data-index="{{index}}"
+      onTap="onRowTap"
+    >
+      <text>{{item.label}}</text>
+      <text a:if="{{item.kind === 'submenu'}}" class="lh-sub-menu__arrow">▾</text>
+    </view>
+
+    <view a:if="{{popperVisible}}" style="position:fixed;top:0;left:0;right:0;bottom:0;" catchTap="onMaskTap"></view>
+    <view
+      a:if="{{popperVisible}}"
+      class="lh-sub-menu__popper"
+      style="{{popperStyle}}"
+      catchTap="noop"
+      catchTouchMove="noop"
+    >
+      <view
+        a:for="{{popperRows}}"
+        a:key="rowKey"
+        class="{{item.classes}}"
+        style="{{item.indentStyle}}"
+        aria-role="{{item.role}}"
+        aria-label="{{item.ariaLabel}}"
+        aria-disabled="{{item.ariaDisabled}}"
+        data-index="{{index}}"
+        onTap="onPopperRowTap"
+      >
+        <text>{{item.label}}</text>
+        <text a:if="{{item.kind === 'submenu'}}" class="lh-sub-menu__arrow">▾</text>
+      </view>
+    </view>
+  </block>
+</view>

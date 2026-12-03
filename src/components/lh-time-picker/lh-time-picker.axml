@@ -1,0 +1,76 @@
+<!--
+  lh-time-picker 模板：触发器（输入框形态）+ 面板浮层 + 层外拦截层
+  显示由外层受控（visible）；点按触发器发 visible-change，列项点按发 change，
+  确认 / 取消 / 遮罩点按关面板（均只发事件，由外层决定 visible）。
+  【端上适配】
+  - 层外拦截层是结构性元素（share 无对应 BEM 类），用内联 fixed 定位实现；
+    面板 fixed 居中弹出（无 popper 测量，logic 层 panelStyle）。
+  - 时间列全部预计算为 plain 数据（无 Date 实例），模板零计算渲染；
+    列数由 format 中出现的 HH / mm / ss token 决定。
+  【aria】触发器 aria-expanded/haspopup/controls/disabled（share
+  getTimePickerTriggerAria），面板 role=dialog（share
+  getTimePickerPanelAria），时间列 role=listbox + aria-label（share
+  getTimePickerColumnAria），列项 aria-selected（logic 层展平绑定）。
+-->
+<view class="{{rootClasses.join(' ')}}">
+  <view
+    class="{{inputClasses.join(' ')}}"
+    aria-expanded="{{ariaExpanded}}"
+    aria-haspopup="{{ariaHaspopup}}"
+    aria-controls="{{ariaControls}}"
+    aria-disabled="{{ariaDisabled}}"
+    onTap="onTriggerTap"
+  >
+    <text a:if="{{valueText}}" class="lh-time-picker__value">{{valueText}}</text>
+    <text a:else class="lh-time-picker__value">{{placeholderText}}</text>
+    <text
+      a:if="{{showClear}}"
+      class="lh-time-picker__clear lh-iconfont lh-iconfont--close"
+      catchTap="onClear"
+    ></text>
+    <text class="lh-time-picker__icon lh-iconfont lh-iconfont--clock"></text>
+  </view>
+
+  <view a:if="{{visible}}" style="position:fixed;top:0;left:0;right:0;bottom:0;" catchTap="onMaskTap"></view>
+  <view
+    a:if="{{visible}}"
+    id="lh-time-picker-panel"
+    class="lh-time-picker__panel"
+    aria-role="{{panelRole}}"
+    style="{{panelStyle}}"
+    catchTap="noop"
+    catchTouchMove="noop"
+  >
+    <view class="lh-time-picker-panel">
+      <view class="lh-time-picker-panel__columns">
+        <view
+          a:for="{{columns}}"
+          a:key="type"
+          class="lh-time-picker-panel__column"
+          aria-role="{{item.ariaRole}}"
+          aria-label="{{item.ariaLabel}}"
+        >
+          <view class="lh-time-picker-panel__column-header">
+            <text class="lh-time-picker-panel__column-title">{{item.title}}</text>
+          </view>
+          <view class="lh-time-picker-panel__column-body">
+            <view
+              a:for="{{item.items}}"
+              a:for-item="cItem"
+              a:key="value"
+              class="{{cItem.classes}}"
+              aria-selected="{{cItem.ariaSelected}}"
+              data-type="{{item.type}}"
+              data-value="{{cItem.value}}"
+              onTap="onColumnItemTap"
+            >{{cItem.text}}</view>
+          </view>
+        </view>
+      </view>
+      <view class="lh-time-picker-panel__footer">
+        <text onTap="onCancel">{{cancelText}}</text>
+        <text onTap="onConfirm">{{confirmText}}</text>
+      </view>
+    </view>
+  </view>
+</view>

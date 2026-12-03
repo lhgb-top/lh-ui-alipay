@@ -1,0 +1,14 @@
+<!--
+  lh-ellipsis 模板：text 载体走 line-clamp（--lh-ellipsis-rows 变量），
+  middle 位置由 logic 层 JS 截断后直显；action 为独立 text 节点（onTap）。
+-->
+<view class="{{classes.join(' ')}}" aria-role="text" aria-label="{{ariaLabel}}">
+  <text class="lh-ellipsis__text" style="{{textStyle}}">{{displayText}}</text>
+  <text
+    a:if="{{expandable}}"
+    class="lh-ellipsis__action"
+    aria-role="button"
+    aria-expanded="{{isExpanded ? 'true' : 'false'}}"
+    onTap="onActionTap"
+  >{{actionLabel}}</text>
+</view>

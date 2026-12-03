@@ -1,0 +1,15 @@
+<!--
+  lh-text 模板：view 根承载修饰类（排版 / 颜色 / 字重），文案节点为
+  text（view 无文本装饰与省略渲染能力，underline 修饰经 logic 层内联
+  style 落到 text 节点）；copyable 按钮端内以 copy-text 为内容来源。
+  类名对齐 share styles/text。
+-->
+<view class="{{classes.join(' ')}}" style="{{ellipsisStyle}}">
+  <text class="lh-text__content" style="{{contentStyle}}"><slot></slot></text>
+  <view
+    a:if="{{showCopy}}"
+    class="lh-text__copy {{copied ? 'lh-text__copy--copied' : ''}}"
+    catchTap="onCopy"
+  ><text>{{copyLabel || '复制'}}</text></view>
+
+</view>

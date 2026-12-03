@@ -1,0 +1,30 @@
+<!--
+  lh-tabbar 模板：50px 底部标签条 + fixed 时的占位块
+  项级数据驱动（items prop → 预计算视图项），图标 iconfont 类，
+  角标 / 圆点为绝对定位节点（share styles 的 __badge / __dot）。
+  外层无类名 view 为「fixed 条 + 占位块」兄弟节点的宿主（支付宝无
+  virtualHost，AGENTS 五.3）。
+-->
+<view>
+  <view
+    class="{{classes.join(' ')}}"
+    aria-role="{{ariaRole}}"
+  >
+    <view
+      a:for="{{items}}"
+      a:key="key"
+      class="{{item.classes}}"
+      data-index="{{index}}"
+      catchTap="onItemTap"
+      aria-role="tab"
+      aria-label="{{item.aria}}"
+      aria-selected="{{item.active}}"
+    >
+      <text a:if="{{item.icon}}" class="lh-tabbar__icon lh-iconfont lh-iconfont--{{item.icon}}"></text>
+      <text a:if="{{item.showBadge}}" class="lh-tabbar__badge">{{item.badge}}</text>
+      <text a:if="{{item.showDot}}" class="lh-tabbar__dot"></text>
+      <text class="lh-tabbar__text">{{item.text}}</text>
+    </view>
+  </view>
+  <view a:if="{{showPlaceholder}}" class="lh-tabbar__placeholder"></view>
+</view>

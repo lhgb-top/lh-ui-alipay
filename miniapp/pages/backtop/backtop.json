@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "BackTop",
+  "usingComponents": {
+    "lh-backtop": "@lh-ui/alipay/dist/components/lh-backtop/lh-backtop"
+  }
+}

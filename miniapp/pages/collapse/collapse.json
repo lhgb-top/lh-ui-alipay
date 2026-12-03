@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Collapse",
+  "usingComponents": {
+    "lh-collapse": "@lh-ui/alipay/dist/components/lh-collapse/lh-collapse"
+  }
+}

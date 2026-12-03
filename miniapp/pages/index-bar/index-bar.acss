@@ -1,0 +1,12 @@
+/* IndexBar 演示页：提示文案样式（组件样式真源在 share styles/index-bar 净化产物） */
+.index-demo-scroll {
+  max-height: 220px;
+  border: 1px solid #e5e6eb;
+  border-radius: 8px;
+}
+
+.demo-note {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #8a8a8a;
+}

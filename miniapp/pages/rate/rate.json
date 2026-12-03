@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Rate",
+  "usingComponents": {
+    "lh-rate": "@lh-ui/alipay/dist/components/lh-rate/lh-rate"
+  }
+}

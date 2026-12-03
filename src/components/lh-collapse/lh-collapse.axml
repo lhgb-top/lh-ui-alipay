@@ -1,0 +1,33 @@
+<!--
+  lh-collapse 模板：数据驱动面板项（items prop），展开态由 share toggleCollapseKey
+  计算，--active 类驱动 share styles 的 grid-template-rows 展开（无 JS 测高）。
+  【端上适配】面板内容仅 item.content 纯文本（见 lh-collapse.ts 平台差异登记）。
+  【aria】面板头部 role=button + aria-expanded / aria-disabled（端侧轻量
+  纯函数，logic 层 buildCollapseItems 展平绑定）。
+-->
+<view class="lh-collapse">
+  <view
+    a:for="{{panels}}"
+    a:key="key"
+    class="{{item.classes}}"
+  >
+    <view class="lh-collapse__header-wrap">
+      <view
+        class="lh-collapse__header"
+        aria-role="{{item.ariaRole}}"
+        aria-expanded="{{item.ariaExpanded}}"
+        aria-disabled="{{item.ariaDisabled}}"
+        data-index="{{index}}"
+        onTap="onHeaderTap"
+      >
+        <text>{{item.title}}</text>
+        <text class="lh-collapse__arrow">▾</text>
+      </view>
+    </view>
+    <view class="lh-collapse__wrap">
+      <view class="lh-collapse__content">
+        <text>{{item.content}}</text>
+      </view>
+    </view>
+  </view>
+</view>

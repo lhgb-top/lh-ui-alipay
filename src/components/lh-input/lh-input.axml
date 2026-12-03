@@ -8,12 +8,13 @@
     class="{{labelClasses.join(' ')}}"
   >{{label}}</label>
   <input
-    class="lh-input__control"
+    class="lh-input__inner"
     style="{{controlStyle}}"
     value="{{value}}"
     type="{{type}}"
     password="{{password}}"
     placeholder="{{placeholder}}"
+    aria-label="{{ariaLabel}}"
     maxlength="{{maxlength === null || maxlength === undefined ? -1 : maxlength}}"
     disabled="{{disabled}}"
     onInput="onInput"

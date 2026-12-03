@@ -1,0 +1,69 @@
+<!--
+  lh-chart 模板：图例（view）+ canvas[type=2d] 画布 + 触摸 tooltip 浮层
+  + 空数据态 + 主题探针视图（隐藏 1px，computedStyle 读取当前主题色）
+-->
+<view class="{{classes.join(' ')}}" aria-role="img" aria-label="{{ariaLabel}}">
+  <!-- 图例（可点击切换系列 / 扇区显隐） -->
+  <view
+    a:if="{{showLegend && !empty && legend.length}}"
+    class="lh-chart__legend"
+  >
+    <view
+      a:for="{{legend}}"
+      a:key="index"
+      class="lh-chart__legend-item {{item.hidden ? 'lh-chart__legend-item--hidden' : ''}}"
+      data-index="{{item.index}}"
+      onTap="onLegendTap"
+    >
+      <view class="lh-chart__legend-dot" style="background-color: {{item.color}};"></view>
+      <text>{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 画布 + tooltip 浮层（empty 时整块不渲染，canvas 节点按需重建） -->
+  <view a:if="{{!empty}}" class="lh-chart__canvas" style="height: {{canvasHeight}}px;">
+    <canvas
+      type="2d"
+      id="{{canvasId}}"
+      style="width: 100%; height: 100%;"
+      onTouchStart="onTouchStart"
+      onTouchMove="onTouchMove"
+      onTouchEnd="onTouchEnd"
+    ></canvas>
+
+    <!-- 触摸提示层：view 浮层（canvas 只做 hit-test，文字天然清晰） -->
+    <view
+      a:if="{{tooltip.visible}}"
+      class="lh-chart__tooltip {{tooltip.below ? 'lh-chart__tooltip--below' : ''}}"
+      style="left: {{tooltip.left}}px; top: {{tooltip.top}}px;"
+    >
+      <view class="lh-chart__tooltip-title">{{tooltip.title}}</view>
+      <view
+        a:for="{{tooltip.rows}}"
+        a:key="name"
+        class="lh-chart__tooltip-row"
+      >
+        <view class="lh-chart__tooltip-dot" style="background-color: {{item.color}};"></view>
+        <view class="lh-chart__tooltip-name">{{item.name}}</view>
+        <view class="lh-chart__tooltip-value">{{item.value}}</view>
+      </view>
+    </view>
+
+    <!-- 主题探针（隐藏，颜色令牌经 computedStyle 解析供 canvas 绘制；与
+         LH_CHART_PROBE_TOKENS 顺序一一对应，令牌内置字面量回退；探针视图
+         为隐藏装饰元素，定位尺寸走内联 style——share styles 无该 BEM 类，
+         位置尺寸内联（AGENTS AXML 类名纪律），类名仅作 SelectorQuery 探测锚点） -->
+    <view class="lh-chart__probe" style="position: absolute; top: 0; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; color: var(--lh-chart-series-1, #2B4C7C);"></view>
+    <view class="lh-chart__probe" style="position: absolute; top: 0; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; color: var(--lh-chart-series-2, #5B8C5A);"></view>
+    <view class="lh-chart__probe" style="position: absolute; top: 0; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; color: var(--lh-chart-series-3, #C4A35A);"></view>
+    <view class="lh-chart__probe" style="position: absolute; top: 0; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; color: var(--lh-chart-series-4, #B23A3A);"></view>
+    <view class="lh-chart__probe" style="position: absolute; top: 0; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; color: var(--lh-chart-series-5, #7A6AA8);"></view>
+    <view class="lh-chart__probe" style="position: absolute; top: 0; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; color: var(--lh-chart-series-6, #6E96A8);"></view>
+    <view class="lh-chart__probe" style="position: absolute; top: 0; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; color: var(--lh-chart-axis-color, #8A8A8A);"></view>
+    <view class="lh-chart__probe" style="position: absolute; top: 0; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; color: var(--lh-chart-grid-color, #EEE9E2);"></view>
+    <view class="lh-chart__probe" style="position: absolute; top: 0; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; color: var(--lh-bg-color, #FAF6F0);"></view>
+  </view>
+
+  <!-- 空数据态 -->
+  <view a:if="{{empty}}" class="lh-chart__empty">{{emptyText}}</view>
+</view>

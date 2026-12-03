@@ -1,0 +1,13 @@
+<view class="demo-section">
+  <view class="demo-section__title">图片选择（my.chooseImage，最多 3 张）</view>
+  <lh-upload
+    file-list="{{fileList}}"
+    max-count="{{3}}"
+    accept="image/*"
+    trigger-text="选择图片"
+    onChange="onChange"
+    onExceed="onExceed"
+    onReject="onReject"
+  ></lh-upload>
+  <view class="upload-demo-hint">上传为占位：选中后 status=ready 发 change，真实上传由使用方实现。</view>
+</view>

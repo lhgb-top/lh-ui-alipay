@@ -1,0 +1,121 @@
+<!--
+  lh-date-picker 模板：触发器（输入框形态）+ 面板浮层 + 层外拦截层
+  显示由外层受控（visible）；点按触发器发 visible-change，选择发 change，
+  确认 / 取消 / 遮罩点按关面板（均只发事件，由外层决定 visible）。
+  【端上适配】
+  - 层外拦截层是结构性元素（share 无对应 BEM 类），用内联 fixed 定位实现；
+    面板 fixed 居中弹出（无 popper 测量，logic 层 panelStyle）。
+  - 天 / 月 / 年 / 时间列全部预计算为 plain 数据（无 Date 实例），模板零计算渲染。
+  - 修饰类直接用 share styles 的 BEM（如 lh-date-picker-panel--selected 与
+    __day 组合，见 share styles 源文件）。
+  【aria】触发器 aria-expanded/haspopup/controls/disabled（share
+  getDatePickerTriggerAria），面板 role=dialog（share
+  getDatePickerPanelAria），天单元格 aria-selected/aria-disabled
+  （logic 层展平字段绑定）。
+-->
+<view class="{{triggerClasses.join(' ')}}">
+  <view
+    class="{{inputClasses.join(' ')}}"
+    aria-expanded="{{ariaExpanded}}"
+    aria-haspopup="{{ariaHaspopup}}"
+    aria-controls="{{ariaControls}}"
+    aria-disabled="{{ariaDisabled}}"
+    onTap="onTriggerTap"
+  >
+    <text a:if="{{valueText}}" class="lh-date-picker__value">{{valueText}}</text>
+    <text a:else class="lh-date-picker__value">{{placeholderText}}</text>
+    <text
+      a:if="{{showClear}}"
+      class="lh-date-picker__clear lh-iconfont lh-iconfont--close"
+      catchTap="onClear"
+    ></text>
+    <text class="lh-date-picker__icon lh-iconfont lh-iconfont--date"></text>
+  </view>
+
+  <view a:if="{{visible}}" style="position:fixed;top:0;left:0;right:0;bottom:0;" catchTap="onMaskTap"></view>
+  <view
+    a:if="{{visible}}"
+    id="lh-date-picker-panel"
+    class="lh-date-picker__panel"
+    aria-role="{{panelRole}}"
+    style="{{panelStyle}}"
+    catchTap="noop"
+    catchTouchMove="noop"
+  >
+    <view class="lh-date-picker-panel">
+      <view class="lh-date-picker-panel__header">
+        <text class="lh-date-picker-panel__btn" onTap="onPrev">‹</text>
+        <view class="lh-date-picker-panel__title" onTap="onTitleTap">
+          <text class="lh-date-picker-panel__title-text">{{panelTitle}}</text>
+        </view>
+        <text class="lh-date-picker-panel__btn" onTap="onNext">›</text>
+      </view>
+
+      <view a:if="{{panel.viewMode === 'day'}}" class="lh-date-picker-panel__weekdays">
+        <text
+          a:for="{{weekdays}}"
+          a:key="*this"
+          class="lh-date-picker-panel__weekday"
+        >{{item}}</text>
+      </view>
+      <view a:if="{{panel.viewMode === 'day'}}" class="lh-date-picker-panel__days">
+        <view
+          a:for="{{days}}"
+          a:key="key"
+          class="{{item.classes}}"
+          aria-selected="{{item.ariaSelected}}"
+          aria-disabled="{{item.ariaDisabled}}"
+          data-index="{{index}}"
+          onTap="onDayTap"
+        >{{item.day}}</view>
+      </view>
+
+      <view a:if="{{panel.viewMode === 'month'}}" class="lh-date-picker-panel__month-grid">
+        <view
+          a:for="{{months}}"
+          a:key="key"
+          class="{{item.classes}}"
+          data-index="{{index}}"
+          onTap="onMonthTap"
+        >{{item.label}}</view>
+      </view>
+
+      <view a:if="{{panel.viewMode === 'year'}}" class="lh-date-picker-panel__year-grid">
+        <view
+          a:for="{{years}}"
+          a:key="key"
+          class="{{item.classes}}"
+          data-index="{{index}}"
+          onTap="onYearTap"
+        >{{item.label}}</view>
+      </view>
+
+      <view a:if="{{showTime}}" class="lh-date-picker-panel__time">
+        <view
+          a:for="{{timeColumns}}"
+          a:for-item="col"
+          a:key="type"
+          class="lh-date-picker-panel__time-column"
+        >
+          <view class="lh-date-picker-panel__time-title">{{col.title}}</view>
+          <view class="lh-date-picker-panel__time-body">
+            <view
+              a:for="{{col.items}}"
+              a:for-item="tItem"
+              a:key="value"
+              class="{{tItem.classes}}"
+              data-type="{{col.type}}"
+              data-value="{{tItem.value}}"
+              onTap="onTimeItemTap"
+            >{{tItem.text}}</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="lh-date-picker-panel__footer">
+        <text class="lh-date-picker-panel__btn" onTap="onCancel">{{cancelText}}</text>
+        <text class="lh-date-picker-panel__btn" onTap="onConfirm">{{confirmText}}</text>
+      </view>
+    </view>
+  </view>
+</view>

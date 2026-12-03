@@ -1,0 +1,28 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法</view>
+  <lh-slider value="{{value}}" onInput="onInput"></lh-slider>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">刻度 + 当前值（marks / show-input）</view>
+  <lh-slider
+    value="{{value}}"
+    marks="{{marks}}"
+    show-input
+    onInput="onInput"
+  ></lh-slider>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">区间模式（range，双滑块）</view>
+  <lh-slider
+    value="{{range}}"
+    range
+    onInput="onRangeInput"
+  ></lh-slider>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">禁用</view>
+  <lh-slider value="{{50}}" disabled></lh-slider>
+</view>

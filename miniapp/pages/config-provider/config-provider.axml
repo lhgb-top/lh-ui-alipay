@@ -1,22 +1,37 @@
-<view class="demo-section">
-  <view class="demo-section__title">JS 全局配置（无 provide/inject，模块单例）</view>
-  <view class="demo-config">{{configText}}</view>
-  <view class="demo-row" a:for="{{[sizeTick]}}" a:key="*this">
-    <lh-button size="small" data-size="small" onClick="onSetSize">全局 small</lh-button>
-    <lh-button size="small" data-size="large" onClick="onSetSize">全局 large</lh-button>
-    <lh-button size="small" data-size="" onClick="onSetSize">清除兜底</lh-button>
-  </view>
-  <view class="demo-hint">按钮尺寸 = 全局配置兜底（组件未显式传 size 时）</view>
-</view>
-
-<view class="demo-section">
-  <view class="demo-section__title">视图包装（暗色模式）</view>
-  <lh-config-provider mode="{{mode}}">
-    <view class="demo-panel">
-      <view class="demo-panel__text">mode={{mode}}</view>
-      <lh-button type="primary">主要按钮</lh-button>
-      <lh-button type="success">成功按钮</lh-button>
+<!--
+  config-provider demo：根容器挂/去 .dark 实测 page.dark,.dark 令牌块
+  （R3 实测点登记见 config-provider.ts 文件头），令牌沿子树级联
+-->
+<view class="{{pageDark ? 'dark' : ''}}">
+  <view class="demo-section">
+    <view class="demo-section__title">JS 全局配置（无 provide/inject，模块单例）</view>
+    <view class="demo-config">{{configText}}</view>
+    <view class="demo-row" a:for="{{[sizeTick]}}" a:key="*this">
+      <lh-button size="small" data-size="small" onClick="onSetSize">全局 small</lh-button>
+      <lh-button size="small" data-size="large" onClick="onSetSize">全局 large</lh-button>
+      <lh-button size="small" data-size="" onClick="onSetSize">清除兜底</lh-button>
     </view>
-  </lh-config-provider>
-  <lh-button onClick="onToggleMode">切换明暗</lh-button>
+    <view class="demo-hint">按钮尺寸 = 全局配置兜底（组件未显式传 size 时）</view>
+  </view>
+
+  <view class="demo-section">
+    <view class="demo-section__title">视图包装（暗色模式）</view>
+    <lh-config-provider mode="{{mode}}">
+      <view class="demo-panel">
+        <view class="demo-panel__text">mode={{mode}}</view>
+        <lh-button type="primary">主要按钮</lh-button>
+        <lh-button type="success">成功按钮</lh-button>
+      </view>
+    </lh-config-provider>
+    <lh-button onClick="onToggleMode">切换明暗</lh-button>
+  </view>
+
+  <view class="demo-section">
+    <view class="demo-section__title">页面根容器 .dark 运行时切换（page.dark/.dark 令牌块）</view>
+    <view class="demo-panel">
+      <view class="demo-panel__text">pageDark={{pageDark}}</view>
+      <view class="demo-panel__text">根容器挂 .dark 后暗色令牌对整页子树生效（R3 实测点见 ts 登记）</view>
+    </view>
+    <lh-button onClick="onTogglePageDark">{{pageDark ? '切回亮色' : '切到暗色'}}</lh-button>
+  </view>
 </view>

@@ -1,0 +1,47 @@
+<!--
+  lh-upload 模板：触发器（.lh-upload__trigger，默认插槽附加内容）+ 提示文案
+  + 文件列表（.lh-upload__list > .lh-upload__file + 状态修饰），结构对齐
+  share styles/upload。选图走 my.chooseImage（onTriggerTap），上传由使用方实现，
+  文件行状态由使用方经 patchFile 回写（progress bar / 成功标记 / 失败文案）。
+  【端上适配】.lh-upload__input（隐藏 input）为 H5 专属结构不渲染；
+  层级 / dragover 类名契约在 logic 层保留（dragOver 恒 false）。
+-->
+<view class="{{classes.join(' ')}}">
+  <view
+    class="lh-upload__trigger"
+    aria-role="{{triggerRole}}"
+    aria-disabled="{{triggerAriaDisabled}}"
+    onTap="onTriggerTap"
+  >
+    <slot></slot>
+    <text>{{triggerText}}</text>
+  </view>
+
+  <view a:if="{{hint}}" class="lh-upload__hint">
+    <text>{{hint}}</text>
+  </view>
+
+  <view class="lh-upload__list">
+    <view
+      a:for="{{fileViews}}"
+      a:key="key"
+      class="{{item.classes}}"
+      data-uid="{{item.uid}}"
+      onTap="onFileTap"
+    >
+      <text class="lh-upload__file-name">{{item.name}}</text>
+      <text class="lh-upload__file-size">{{item.sizeText}}</text>
+      <view a:if="{{item.status === 'uploading'}}" class="lh-upload__progress">
+        <view class="lh-upload__progress-bar" style="width: {{item.percent}}%"></view>
+      </view>
+      <text a:if="{{item.status === 'success'}}" class="lh-upload__file-success">✓</text>
+      <text a:if="{{item.error}}" class="lh-upload__file-error">{{item.error}}</text>
+      <text
+        a:if="{{item.removable}}"
+        class="lh-upload__file-remove"
+        data-uid="{{item.uid}}"
+        catchTap="onRemoveTap"
+      >✕</text>
+    </view>
+  </view>
+</view>

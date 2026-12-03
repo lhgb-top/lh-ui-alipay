@@ -1,0 +1,15 @@
+<!--
+  lh-anchor 模板：锚点链接列表（share BEM lh-anchor / lh-anchor--<direction> /
+  lh-anchor__list / lh-anchor__item / lh-anchor__link--level-<n> / --active）
+  链接视图由 logic 的 buildAnchorLinks 预计算（share flattenAnchorItems +
+  getAnchorLinkClassNames 真源）；点击 data-id 回参后驱动跳转与事件。
+-->
+<view class="{{classes.join(' ')}}">
+  <view class="lh-anchor__list">
+    <view a:for="{{links}}" a:key="id" class="lh-anchor__item">
+      <view class="{{item.classes}}" data-id="{{item.id}}" onTap="onLinkTap">
+        <text>{{item.title}}</text>
+      </view>
+    </view>
+  </view>
+</view>

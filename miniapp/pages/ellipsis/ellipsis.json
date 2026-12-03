@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Ellipsis",
+  "usingComponents": {
+    "lh-ellipsis": "../../src/components/lh-ellipsis/lh-ellipsis"
+  }
+}

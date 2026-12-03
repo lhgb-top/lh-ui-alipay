@@ -1,0 +1,16 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法</view>
+  <lh-tooltip
+    visible="{{visible}}"
+    content="这是一段文字提示"
+    placement="top"
+    onVisibleChange="onVisibleChange"
+  >
+    <lh-button onClick="onTrigger">点我显示提示</lh-button>
+  </lh-tooltip>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">深色 / 最大宽度</view>
+  <view class="tooltip-demo-hint">dark 主题为默认；max-width 限制换行宽度。</view>
+</view>

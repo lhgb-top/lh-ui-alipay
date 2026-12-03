@@ -1,0 +1,12 @@
+<!--
+  lh-statistic 模板：标题（__title）+ 内容（__content = 前缀 + 数值 + 后缀）
+  displayValue 由 logic 层预计算（精度 + 千分位，模板做不了）
+-->
+<view class="{{classes.join(' ')}}">
+  <view a:if="{{title}}" class="lh-statistic__title">{{title}}</view>
+  <view class="lh-statistic__content">
+    <view a:if="{{prefix}}" class="lh-statistic__prefix">{{prefix}}</view>
+    <view class="lh-statistic__value">{{displayValue}}</view>
+    <view a:if="{{suffix}}" class="lh-statistic__suffix">{{suffix}}</view>
+  </view>
+</view>

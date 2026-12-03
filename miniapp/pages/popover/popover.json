@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Popover",
+  "usingComponents": {
+    "lh-button": "@lh-ui/alipay/dist/components/lh-button/lh-button",
+    "lh-popover": "@lh-ui/alipay/dist/components/lh-popover/lh-popover"
+  }
+}

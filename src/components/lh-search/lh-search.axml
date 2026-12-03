@@ -1,0 +1,26 @@
+<!--
+  lh-search 模板：原生 input（confirm-type="search"）承载输入；
+  onInput 防抖合并回写，onConfirm 映射到 search 事件。
+  平台差异：搜索键由原生 confirm-type 承接（web 三端为 Enter 键）。
+-->
+<view class="{{classes.join(' ')}}" aria-role="searchbox" aria-label="{{ariaLabel}}">
+  <text class="lh-search__prefix" aria-hidden="true">⌕</text>
+
+  <input
+    class="lh-search__input"
+    type="text"
+    value="{{innerValue}}"
+    placeholder="{{placeholder}}"
+    disabled="{{disabled}}"
+    maxlength="{{maxLength}}"
+    confirm-type="search"
+    onInput="onInput"
+    onConfirm="onConfirm"
+    onFocus="onFocus"
+    onBlur="onBlur"
+  />
+
+  <view a:if="{{showClear}}" class="lh-search__clear" aria-label="清除" onTap="onClearTap">✕</view>
+
+  <view a:if="{{showCancel}}" class="lh-search__action" onTap="onCancelTap">{{cancelText}}</view>
+</view>

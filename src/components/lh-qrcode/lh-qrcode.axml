@@ -1,0 +1,20 @@
+<!--
+  lh-qrcode 模板：canvas[type=2d] 画布（share encodeQrcode →
+  drawQrcodeToCanvas 重绘，编码 / 纠错 / 掩码择优真源在 core）。
+  canvas 为端能力节点：宽高内联 style，class 沿用 share 的
+  lh-qrcode__canvas（display: block 令牌形态），节点选取走 id，
+  对齐 lh-circle-progress 纪律。根节点承载 aria-role="img" +
+  aria-label（label 未传时 logic 以截断 value 兜底语义）。
+-->
+<view
+  class="{{classes.join(' ')}}"
+  aria-role="{{ariaRole}}"
+  aria-label="{{ariaLabel}}"
+>
+  <canvas
+    type="2d"
+    id="{{canvasId}}"
+    class="lh-qrcode__canvas"
+    style="width: {{canvasSize}}px; height: {{canvasSize}}px;"
+  ></canvas>
+</view>

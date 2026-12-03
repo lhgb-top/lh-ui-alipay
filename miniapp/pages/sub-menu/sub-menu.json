@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "SubMenu 子菜单",
+  "usingComponents": {
+    "lh-sub-menu": "@lh-ui/alipay/dist/components/lh-sub-menu/lh-sub-menu"
+  }
+}

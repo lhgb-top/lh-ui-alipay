@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Result 结果页",
+  "usingComponents": {
+    "lh-result": "@lh-ui/alipay/dist/components/lh-result/lh-result"
+  }
+}

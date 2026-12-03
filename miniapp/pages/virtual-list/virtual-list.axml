@@ -1,0 +1,25 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（500 项定高 40px，视口 300px）</view>
+  <lh-virtual-list
+    items="{{items}}"
+    item-height="{{40}}"
+    height="{{300}}"
+    onItemTap="onItemTap"
+  ></lh-virtual-list>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">overscan（预扫描行数 5）</view>
+  <lh-virtual-list
+    items="{{smallItems}}"
+    item-height="{{56}}"
+    height="{{200}}"
+    overscan="{{5}}"
+    onItemTap="onItemTap"
+  ></lh-virtual-list>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">最近点击</view>
+  <view class="demo-virtual-list-last">{{lastTapped || '（尚未点击列表项）'}}</view>
+</view>

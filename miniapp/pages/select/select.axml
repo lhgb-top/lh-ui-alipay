@@ -1,0 +1,35 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（第三项禁用）</view>
+  <lh-select
+    visible="{{visible}}"
+    value="{{value}}"
+    options="{{options}}"
+    placeholder="请选择城市"
+    onVisibleChange="onVisibleChange"
+    onChange="onSelectChange"
+  ></lh-select>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">可清空</view>
+  <lh-select
+    visible="{{clearableVisible}}"
+    value="{{clearableValue}}"
+    options="{{options}}"
+    clearable
+    onVisibleChange="onClearableVisibleChange"
+    onChange="onClearableChange"
+  ></lh-select>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">可过滤（触发器内输入过滤选项）</view>
+  <lh-select
+    visible="{{filterableVisible}}"
+    value="{{filterableValue}}"
+    options="{{options}}"
+    filterable
+    onVisibleChange="onFilterableVisibleChange"
+    onChange="onFilterableChange"
+  ></lh-select>
+</view>

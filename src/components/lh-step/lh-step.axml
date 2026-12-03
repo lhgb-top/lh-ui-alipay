@@ -1,0 +1,16 @@
+<!--
+  lh-step 模板：圆圈/图标（__head > __icon）+ 主体（__title + __description）
+  （status 修饰类与 --line-last 由 logic 层派生；可点击时 tap 发 select）
+-->
+<view
+  class="{{classes.join(' ')}}"
+  catchTap="onStepTap"
+>
+  <view class="lh-steps__head">
+    <view class="lh-steps__icon">{{displayText}}</view>
+  </view>
+  <view class="lh-steps__main">
+    <view class="lh-steps__title">{{title}}</view>
+    <view a:if="{{description}}" class="lh-steps__description">{{description}}</view>
+  </view>
+</view>

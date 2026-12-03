@@ -1,0 +1,33 @@
+<!--
+  lh-input-tag 模板：标签行（可删除）+ 内联输入框。类名对齐
+  share styles/input-tag：__tag / __tag-text / __tag-close / __input。
+  【aria】根节点 role=combobox，输入框 aria-label（placeholder 兜底），
+  删除按钮 role=button + aria-label（getInputTagAriaFields 端侧真源）。
+-->
+<view class="{{classes.join(' ')}}" aria-role="{{ariaRole}}">
+  <view
+    a:for="{{innerTags}}"
+    a:key="*this"
+    class="lh-input-tag__tag"
+  >
+    <text class="lh-input-tag__tag-text">{{item}}</text>
+    <text
+      a:if="{{showClose}}"
+      class="lh-input-tag__tag-close"
+      aria-role="button"
+      aria-label="{{ariaRemoveLabel}}"
+      catchTap="onTagRemove"
+      data-index="{{index}}"
+    >✕</text>
+  </view>
+  <input
+    a:if="{{!readonly}}"
+    class="lh-input-tag__input"
+    value="{{draft}}"
+    placeholder="{{placeholder}}"
+    aria-label="{{ariaInputLabel}}"
+    disabled="{{disabled}}"
+    onInput="onInput"
+    onConfirm="onConfirm"
+  ></input>
+</view>

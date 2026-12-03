@@ -1,0 +1,17 @@
+<view class="demo-section">
+  <view class="demo-section__title">独立项（声明式 separator / is-last / to）</view>
+  <view class="demo-row">
+    <lh-breadcrumb-item label="首页" index="{{0}}" is-last="{{false}}" onExpand="onExpand"></lh-breadcrumb-item>
+    <lh-breadcrumb-item label="订单中心" to="/pages/index/index" index="{{1}}" is-last="{{false}}" onClick="onItemClick"></lh-breadcrumb-item>
+    <lh-breadcrumb-item label="当前页" index="{{2}}" is-last="{{true}}"></lh-breadcrumb-item>
+  </view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">折叠省略号（ellipsis-before + expand 事件）</view>
+  <view class="demo-row">
+    <lh-breadcrumb-item label="首页" index="{{0}}" is-last="{{false}}"></lh-breadcrumb-item>
+    <lh-breadcrumb-item label="订单中心" index="{{1}}" is-last="{{false}}" is-hidden="{{true}}" ellipsis-before="{{true}}" onExpand="onExpand"></lh-breadcrumb-item>
+    <lh-breadcrumb-item label="物流详情" index="{{2}}" is-last="{{true}}"></lh-breadcrumb-item>
+  </view>
+</view>

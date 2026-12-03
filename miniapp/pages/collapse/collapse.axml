@@ -1,0 +1,4 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（受控，accordion=false）</view>
+  <lh-collapse active-names="{{activeNames}}" items="{{items}}" onChange="onChange"></lh-collapse>
+</view>

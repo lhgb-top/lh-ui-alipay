@@ -1,0 +1,39 @@
+<!--
+  lh-index-bar 模板：scroll-view 锚点定位形态。
+  scroll-into-view 驱动侧栏点击 / 触摸定位，onScroll 驱动 scroll-spy
+  激活换算；锚点 id 由 lh-index-bar-group 子件按 index 自生。
+-->
+<view class="{{classes.join(' ')}}" aria-role="navigation" aria-label="{{ariaLabel}}">
+  <scroll-view
+    scroll-y="{{true}}"
+    class="lh-index-bar__content"
+    scroll-into-view="{{scrollIntoView}}"
+    onScroll="onScroll"
+  >
+    <slot></slot>
+  </scroll-view>
+
+  <view
+    a:if="{{sidebarVisible}}"
+    class="lh-index-bar__sidebar"
+    onTouchStart="onTouchStart"
+    onTouchMove="onTouchMove"
+    onTouchEnd="onTouchEnd"
+    onTouchCancel="onTouchEnd"
+  >
+    <view
+      a:for="{{indexItems}}"
+      a:key="key"
+      class="{{item.classes.join(' ')}}"
+      style="{{item.styleText}}"
+      data-index="{{item.key}}"
+      onTap="onSelectIndex"
+    >
+      <slot name="item" index="{{item.key}}">{{item.key}}</slot>
+    </view>
+  </view>
+
+  <view a:if="{{toastVisible}}" class="lh-index-bar__toast">
+    <text>{{toastIndex}}</text>
+  </view>
+</view>

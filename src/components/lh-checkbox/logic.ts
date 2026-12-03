@@ -41,3 +41,24 @@ export function getCheckboxClasses(props: LhCheckboxProps): string[] {
     props.disabled && 'lh-checkbox--disabled',
   ].filter(Boolean) as string[]
 }
+
+/**
+ * checkbox 的 aria 属性包（share core 无 checkbox 专属 aria，端侧轻量纯函数）
+ *
+ * 语义按 APG：role="checkbox" + aria-checked + aria-disabled；
+ * 可达名称优先取 props.label（模板内联可见文字兜底）。
+ * 【登记】AXML 无法条件渲染属性：label 为空串时 aria-label 以空值落图，
+ * 空值下读屏回退内联文字的表现以支付宝开发者工具实测为准。
+ */
+export interface LhCheckboxAria {
+  role: string
+  checked: boolean
+  disabled: boolean
+  label: string
+}
+
+export function getCheckboxAria(
+  props: Pick<LhCheckboxProps, 'label' | 'disabled' | 'checked'>,
+): LhCheckboxAria {
+  return { role: 'checkbox', checked: props.checked, disabled: props.disabled, label: props.label }
+}

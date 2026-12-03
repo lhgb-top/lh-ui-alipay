@@ -1,0 +1,15 @@
+<view class="demo-section">
+  <view class="demo-section__title">变体（text / rect / circle）</view>
+  <view class="demo-row">
+    <lh-skeleton-item variant="text" style="width: 180px;"></lh-skeleton-item>
+    <lh-skeleton-item variant="rect" style="width: 96px; height: 60px;"></lh-skeleton-item>
+    <lh-skeleton-item variant="circle" style="width: 48px; height: 48px;"></lh-skeleton-item>
+  </view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">关闭动画</view>
+  <view class="demo-row">
+    <lh-skeleton-item variant="text" animated="{{false}}" style="width: 180px;"></lh-skeleton-item>
+  </view>
+</view>

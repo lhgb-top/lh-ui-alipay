@@ -1,0 +1,27 @@
+<view class="demo-section">
+  <view class="demo-section__title">类型切换</view>
+  <view class="demo-row">
+    <view data-type="line" onTap="onTypeTap">【折线】</view>
+    <view data-type="bar" onTap="onTypeTap">【柱状】</view>
+    <view data-type="pie" onTap="onTypeTap">【饼图】</view>
+    <view data-type="donut" onTap="onTypeTap">【环图】</view>
+  </view>
+  <lh-chart
+    type="{{type}}"
+    data="{{type === 'line' ? lineData : type === 'bar' ? barData : pieData}}"
+    height="{{260}}"
+    onSelect="onChartSelect"
+  ></lh-chart>
+  <view a:if="{{lastSelect}}" class="demo-section__title">最近点选：{{lastSelect}}</view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">堆叠柱 + 平滑折线</view>
+  <lh-chart type="bar" data="{{barData}}" stack height="{{220}}"></lh-chart>
+  <lh-chart type="line" data="{{lineData}}" smooth height="{{220}}"></lh-chart>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">空数据态</view>
+  <lh-chart type="line" data="{{emptyData}}" height="{{160}}"></lh-chart>
+</view>

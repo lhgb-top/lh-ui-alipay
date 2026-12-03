@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "SkeletonItem 骨架占位块",
+  "usingComponents": {
+    "lh-skeleton-item": "@lh-ui/alipay/dist/components/lh-skeleton-item/lh-skeleton-item"
+  }
+}

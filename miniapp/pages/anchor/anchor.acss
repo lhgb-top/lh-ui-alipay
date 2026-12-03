@@ -1,0 +1,17 @@
+.anchor-demo-layout {
+  display: flex;
+  gap: 16px;
+}
+.anchor-demo-side {
+  flex: 0 0 96px;
+}
+.anchor-demo-body {
+  flex: 1;
+}
+.anchor-demo-section {
+  height: 500px;
+  border: 1px solid #eee;
+  padding: 12px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}

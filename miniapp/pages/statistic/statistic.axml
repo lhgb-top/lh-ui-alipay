@@ -1,0 +1,21 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（title + value）</view>
+  <lh-statistic title="本月销售额" value="{{92860}}"></lh-statistic>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">精度 + 千分位</view>
+  <lh-statistic title="客单价" value="{{129.5}}" precision="{{2}}"></lh-statistic>
+  <lh-statistic title="不分组（separator 置空）" value="{{1234567}}" separator=""></lh-statistic>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">前缀 / 后缀</view>
+  <lh-statistic title="账户余额" value="{{8888}}" prefix="¥" suffix="元"></lh-statistic>
+  <lh-statistic title="周活跃用户" value="{{102400}}" suffix="人次"></lh-statistic>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">超大数（字符串承载，不丢精度）</view>
+  <lh-statistic title="恒星数估计" value="100000000000000000000"></lh-statistic>
+</view>

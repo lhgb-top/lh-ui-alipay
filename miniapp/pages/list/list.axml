@@ -1,0 +1,23 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础（触底加载，容器高 240px）</view>
+  <lh-list
+    height="{{240}}"
+    loading="{{loading}}"
+    finished="{{finished}}"
+    error="{{error}}"
+    onLoad="onLoadMore"
+  >
+    <view a:for="{{items}}" a:key="*this" class="list-row">
+      <text>{{item}}</text>
+    </view>
+  </lh-list>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">失败重试（error 由使用方控制）</view>
+  <lh-list height="{{200}}" loading="{{retryLoading}}" error="{{retryError}}" onLoad="onRetryLoad">
+    <view a:for="{{retryItems}}" a:key="*this" class="list-row">
+      <text>{{item}}</text>
+    </view>
+  </lh-list>
+</view>

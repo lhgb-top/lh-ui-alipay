@@ -1,0 +1,4 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（带边框，3 列）</view>
+  <lh-descriptions title="用户信息" border items="{{items}}"></lh-descriptions>
+</view>

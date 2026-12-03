@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "DropdownItem 下拉菜单项",
+  "usingComponents": {
+    "lh-dropdown-item": "@lh-ui/alipay/dist/components/lh-dropdown-item/lh-dropdown-item"
+  }
+}

@@ -1,0 +1,16 @@
+<!--
+  lh-index-bar-group 模板：锚点分组（锚口头 + 组内容）。
+  data-index 供父级 selectorQuery 度量时回读索引键；id 供 scroll-into-view 定位。
+-->
+<view class="lh-index-bar__group">
+  <view
+    id="{{anchorId}}"
+    class="lh-index-bar__anchor"
+    data-index="{{index}}"
+  >
+    <text>{{index}}</text>
+  </view>
+  <view class="lh-index-bar__group-body">
+    <slot></slot>
+  </view>
+</view>

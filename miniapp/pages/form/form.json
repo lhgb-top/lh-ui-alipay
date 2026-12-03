@@ -1,0 +1,11 @@
+{
+  "navigationBarTitleText": "Form",
+  "usingComponents": {
+    "lh-form": "@lh-ui/alipay/dist/components/lh-form/lh-form",
+    "lh-form-item": "@lh-ui/alipay/dist/components/lh-form-item/lh-form-item",
+    "lh-input": "@lh-ui/alipay/dist/components/lh-input/lh-input",
+    "lh-input-number": "@lh-ui/alipay/dist/components/lh-input-number/lh-input-number",
+    "lh-switch": "@lh-ui/alipay/dist/components/lh-switch/lh-switch",
+    "lh-button": "@lh-ui/alipay/dist/components/lh-button/lh-button"
+  }
+}

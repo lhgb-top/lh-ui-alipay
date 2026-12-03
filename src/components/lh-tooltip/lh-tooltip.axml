@@ -1,0 +1,27 @@
+<!--
+  lh-tooltip 模板：触发器（默认插槽）+ 文字提示浮层
+  显示由外层受控（visible）；点按触发器发 visible-change。
+  【端上适配】层外拦截层是结构性元素（share 无对应 BEM 类），用内联 fixed
+  定位实现；浮层本身带 z-index，叠在其上。
+  【aria】触发器 aria-describedby 指向浮层（share getTooltipTriggerAria，
+  仅 visible 时输出，避免引用失效元素），浮层 role=tooltip
+  （share getTooltipPopperAria，均经 logic 层展平绑定）。
+-->
+<view class="lh-tooltip">
+  <view id="lh-tooltip-trigger" aria-describedby="{{ariaDescribedby}}" onTap="onTriggerTap">
+    <slot></slot>
+  </view>
+
+  <view a:if="{{visible}}" style="position:fixed;top:0;left:0;right:0;bottom:0;" catchTap="onMaskTap"></view>
+  <view
+    a:if="{{visible}}"
+    id="lh-tooltip-popper"
+    class="{{popperClasses.join(' ')}}"
+    aria-role="{{popperRole}}"
+    style="{{popperStyle}}"
+    catchTap="noop"
+    catchTouchMove="noop"
+  >
+    <text class="lh-tooltip__content">{{content}}</text>
+  </view>
+</view>

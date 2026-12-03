@@ -1,0 +1,15 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法</view>
+  <lh-popconfirm
+    visible="{{visible}}"
+    title="确定删除这条记录吗？"
+    confirm-text="删除"
+    cancel-text="再想想"
+    onConfirm="onConfirm"
+    onCancel="onCancel"
+    onVisibleChange="onVisibleChange"
+  >
+    <lh-button type="danger" onClick="onTrigger">删除</lh-button>
+  </lh-popconfirm>
+  <view a:if="{{result}}" class="popconfirm-demo-result">操作结果：{{result}}</view>
+</view>

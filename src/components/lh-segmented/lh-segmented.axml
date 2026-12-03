@@ -1,0 +1,16 @@
+<!--
+  lh-segmented 模板：选项（数据驱动 options，字符串快捷写法或对象）
+  选中态由 --checked 修饰承担（share 样式的滑块底色 + 过渡），纯渲染。
+-->
+<view class="{{classes.join(' ')}}">
+  <view
+    a:for="{{segments}}"
+    a:key="key"
+    class="{{item.classes}}"
+    aria-role="radio"
+    aria-checked="{{item.selected}}"
+    aria-disabled="{{item.disabled}}"
+    data-index="{{index}}"
+    onTap="onSegmentTap"
+  >{{item.label}}</view>
+</view>

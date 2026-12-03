@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Text 文本",
+  "usingComponents": {
+    "lh-text": "@lh-ui/alipay/dist/components/lh-text/lh-text"
+  }
+}

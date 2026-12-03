@@ -20,6 +20,7 @@ miniapp/.tinyapp/
 docs/.vitepress/dist/
 docs/.vitepress/cache/
 docs/.vitepress/theme/lh-styles.css
+docs/.vitepress/theme/locale-pages.ts
 
 # 备案同步产物
 docs/.beian/beian.json

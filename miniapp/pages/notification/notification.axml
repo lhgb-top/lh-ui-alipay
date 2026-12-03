@@ -1,0 +1,31 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（自动关闭 4.5s）</view>
+  <lh-button type="primary" data-type="info" onClick="open">普通通知</lh-button>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">语义类型</view>
+  <view class="demo-notification-row">
+    <lh-button data-type="success" onClick="open">成功</lh-button>
+    <lh-button data-type="warning" onClick="open">警告</lh-button>
+    <lh-button data-type="danger" onClick="open">错误</lh-button>
+  </view>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">弹出位置</view>
+  <view class="demo-notification-row">
+    <lh-button data-type="info" data-position="top-left" onClick="open">左上</lh-button>
+    <lh-button data-type="info" data-position="bottom-right" onClick="open">右下</lh-button>
+    <lh-button data-type="info" data-position="bottom-left" onClick="open">左下</lh-button>
+  </view>
+</view>
+
+<lh-notification
+  visible="{{visible}}"
+  type="{{type}}"
+  title="{{title}}"
+  message="{{message}}"
+  position="{{position}}"
+  onClose="onClose"
+></lh-notification>

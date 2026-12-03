@@ -1,0 +1,36 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（line）</view>
+  <lh-tabs model-value="{{activeName}}" items="{{items}}" onInput="onTabInput">
+    <view a:if="{{activeName === 'user'}}">用户管理面板</view>
+    <view a:if="{{activeName === 'config'}}">配置管理面板</view>
+  </lh-tabs>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">卡片样式</view>
+  <lh-tabs
+    model-value="{{cardActive}}"
+    type="card"
+    items="{{cardItems}}"
+    onInput="onCardInput"
+  >
+    <view a:if="{{cardActive === 'user'}}">用户管理面板</view>
+    <view a:if="{{cardActive === 'config'}}">配置管理面板</view>
+    <view a:if="{{cardActive === 'role'}}">角色管理面板</view>
+  </lh-tabs>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">可关闭 / 可新增</view>
+  <lh-tabs
+    model-value="{{closableActive}}"
+    items="{{closableItems}}"
+    closable
+    addable
+    onInput="onClosableInput"
+    onTabRemove="onTabRemove"
+    onTabAdd="onTabAdd"
+  >
+    <view>当前页签：{{closableActive}}</view>
+  </lh-tabs>
+</view>

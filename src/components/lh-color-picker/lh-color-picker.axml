@@ -1,0 +1,107 @@
+<!--
+  lh-color-picker 模板：触发器（色块 + 值 + 清除）+ 透明遮罩 + 面板
+  （饱和度板 + 色相/透明度滑杆 + predefine 色块 + hex/rgb 输入；面板在
+  组件树内以内联 fixed style 定位，无 root-portal，平台差异见 ts 层
+  头注释）。类名对齐 share styles/color-picker。
+  【aria】触发器 role=button + aria-expanded/disabled/label，面板
+  role=dialog，饱和度板 / 滑杆 role=slider + aria-label/valuenow
+  （logic 层端侧轻量纯函数，APG slider pattern）。
+-->
+<view
+  id="lh-color-picker-trigger"
+  class="{{classes.join(' ')}}"
+  aria-role="{{ariaRole}}"
+  aria-expanded="{{ariaExpanded}}"
+  aria-disabled="{{ariaDisabled}}"
+  aria-label="{{ariaLabel}}"
+  catchTap="onTriggerTap"
+>
+  <view class="lh-color-picker__swatch" style="background-color: {{displayValue || 'transparent'}};"></view>
+  <text class="lh-color-picker__value">{{displayValue || placeholder}}</text>
+  <view
+    a:if="{{clearable && displayValue}}"
+    class="lh-color-picker__clear"
+    catchTap="onClearTap"
+  >✕</view>
+</view>
+<view
+  a:if="{{panelVisible}}"
+  style="{{maskStyle}}"
+  catchTap="onMaskTap"
+  catchTouchMove="noop"
+></view>
+<view
+  a:if="{{panelVisible}}"
+  id="lh-color-picker-panel"
+  class="lh-color-picker__panel"
+  aria-role="{{panelRole}}"
+  style="{{popperStyle}}"
+  catchTap="noop"
+  catchTouchMove="noop"
+>
+  <view
+    id="lh-color-picker-saturation"
+    class="lh-color-picker__saturation"
+    aria-role="{{saturationAria.role}}"
+    aria-label="{{saturationAria.label}}"
+    aria-valuenow="{{saturationAria.valueNow}}"
+    aria-valuemin="{{saturationAria.valueMin}}"
+    aria-valuemax="{{saturationAria.valueMax}}"
+    style="{{saturationStyle}}"
+    data-axis="saturation"
+    onTouchStart="onDragStart"
+    onTouchMove="onDragMove"
+    onTouchEnd="onDragEnd"
+  >
+    <view class="lh-color-picker__saturation-pointer" style="{{pointerStyle}}"></view>
+  </view>
+  <view
+    id="lh-color-picker-hue"
+    class="lh-color-picker__slider lh-color-picker__hue"
+    aria-role="{{hueAria.role}}"
+    aria-label="{{hueAria.label}}"
+    aria-valuenow="{{hueAria.valueNow}}"
+    aria-valuemin="{{hueAria.valueMin}}"
+    aria-valuemax="{{hueAria.valueMax}}"
+    data-axis="hue"
+    onTouchStart="onDragStart"
+    onTouchMove="onDragMove"
+    onTouchEnd="onDragEnd"
+  >
+    <view class="lh-color-picker__slider-thumb" style="{{hueThumbStyle}}"></view>
+  </view>
+  <view
+    a:if="{{showAlpha}}"
+    id="lh-color-picker-alpha"
+    class="lh-color-picker__slider lh-color-picker__alpha"
+    aria-role="{{alphaAria.role}}"
+    aria-label="{{alphaAria.label}}"
+    aria-valuenow="{{alphaAria.valueNow}}"
+    aria-valuemin="{{alphaAria.valueMin}}"
+    aria-valuemax="{{alphaAria.valueMax}}"
+    data-axis="alpha"
+    onTouchStart="onDragStart"
+    onTouchMove="onDragMove"
+    onTouchEnd="onDragEnd"
+  >
+    <view class="lh-color-picker__slider-thumb" style="{{alphaThumbStyle}}"></view>
+  </view>
+  <input
+    class="lh-color-picker__input"
+    value="{{inputDraft}}"
+    onInput="onInput"
+    onConfirm="onConfirm"
+    onBlur="onBlur"
+  ></input>
+  <view a:if="{{predefineSwatches.length > 0}}" class="lh-color-picker__predefine">
+    <view
+      a:for="{{predefineSwatches}}"
+      a:key="color"
+      class="lh-color-picker__predefine-item"
+      aria-role="button"
+      style="background-color: {{item.color}};"
+      data-color="{{item.color}}"
+      catchTap="onPredefineTap"
+    ></view>
+  </view>
+</view>

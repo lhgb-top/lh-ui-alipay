@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Progress 进度条",
+  "usingComponents": {
+    "lh-button": "@lh-ui/alipay/dist/components/lh-button/lh-button",
+    "lh-progress": "@lh-ui/alipay/dist/components/lh-progress/lh-progress"
+  }
+}

@@ -13,7 +13,7 @@
 
 - **纯原生零框架**：基于支付宝小程序原生 Component 构造器与模板语法，不引入
   uni-app / Vue / Taro 等任何第三方运行时框架。
-- **与家族各端契约对齐**：23 个组件 + message / loading 两个命令式服务，
+- **与家族各端契约对齐**：101 个组件 + message / loading 两个命令式服务，
   API 与 `@lh-ui/vue3`、`@lh-ui/react`、`@lh-ui/uniapp`、`@lh-ui/wxapp` 对齐。
 - **国风 / 水墨设计语言**：组件样式由 `@lh-ui/share` 的 SCSS 源经 ACSS 净化管线
   自动生成，令牌走 `--lh-*` CSS 变量。

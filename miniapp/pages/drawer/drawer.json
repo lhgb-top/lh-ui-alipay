@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Drawer",
+  "usingComponents": {
+    "lh-button": "@lh-ui/alipay/dist/components/lh-button/lh-button",
+    "lh-drawer": "@lh-ui/alipay/dist/components/lh-drawer/lh-drawer"
+  }
+}

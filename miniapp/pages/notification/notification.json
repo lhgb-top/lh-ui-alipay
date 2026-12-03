@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Notification",
+  "usingComponents": {
+    "lh-button": "@lh-ui/alipay/dist/components/lh-button/lh-button",
+    "lh-notification": "@lh-ui/alipay/dist/components/lh-notification/lh-notification"
+  }
+}

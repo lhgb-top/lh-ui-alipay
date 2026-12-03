@@ -3,9 +3,12 @@
  *
  * 【契约】props 与各端对齐：value / label / disabled / modelValue / type。
  * 选中规则（share isRadioChecked 真源）：modelValue 用 Object.is 等于该项 value。
+ *
+ * 【aria】根节点落 role="radio" + aria-checked/aria-disabled/aria-label
+ * （getRadioAria 端侧纯函数，share core 无 radio 专属 aria，见 logic.ts 登记）。
  */
 import type { AlipayComponentOptions, AlipayComponentInstance } from '../../types/alipay'
-import { getRadioClasses, LH_RADIO_DEFAULTS, isRadioSelected } from './logic'
+import { getRadioAria, getRadioClasses, LH_RADIO_DEFAULTS, isRadioSelected } from './logic'
 import type { LhRadioProps } from './logic'
 import { normalizePropsKeys } from '../../utils/props'
 
@@ -29,6 +32,10 @@ export function createLhRadioOptions(): AlipayComponentOptions {
     data: {
       classes: [] as string[],
       selected: false,
+      ariaRole: 'radio',
+      ariaChecked: false,
+      ariaDisabled: false,
+      ariaLabel: '',
     },
 
     observers: {
@@ -45,9 +52,14 @@ export function createLhRadioOptions(): AlipayComponentOptions {
 
     methods: {
       buildViewState(props: LhRadioProps) {
+        const aria = getRadioAria(props)
         return {
           classes: getRadioClasses(props),
           selected: isRadioSelected(props),
+          ariaRole: aria.role,
+          ariaChecked: aria.checked,
+          ariaDisabled: aria.disabled,
+          ariaLabel: aria.label,
         }
       },
       onTap(this: LhRadioInstance) {

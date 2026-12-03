@@ -1,0 +1,45 @@
+<!--
+  lh-action-sheet 模板：遮罩（内联 fixed，share 无遮罩类，AGENTS 五）
+  + 底部圆角卡片（share styles 的 lh-action-sheet）
+  catchtouchmove 拦截滚动穿透；分组渲染（share
+  groupActionSheetItems 二维组），取消按钮为底部独立项。
+-->
+<view>
+  <view
+    a:if="{{visible}}"
+    style="position:fixed;top:0;left:0;right:0;bottom:0;background-color:var(--lh-bg-color-overlay, rgba(26, 26, 26, 0.4));z-index:1149;"
+    catchTap="onMaskTap"
+    catchTouchMove="noop"
+  ></view>
+  <view
+    class="{{classes.join(' ')}}"
+    catchTouchMove="noop"
+    aria-role="{{ariaRole}}"
+    aria-label="{{ariaLabel}}"
+  >
+    <view a:if="{{title}}" class="lh-action-sheet__header">{{title}}</view>
+    <view
+      a:for="{{groups}}"
+      a:for-item="group"
+      a:for-index="groupIndex"
+      a:key="groupIndex"
+      class="lh-action-sheet__group"
+    >
+      <view
+        a:for="{{group.items}}"
+        a:for-item="item"
+        a:key="key"
+        class="{{item.classes}}"
+        style="{{item.itemStyle}}"
+        data-index="{{item.index}}"
+        catchTap="onItemTap"
+      >
+        <text class="lh-action-sheet__name">{{item.name}}</text>
+        <text a:if="{{item.subname}}" class="lh-action-sheet__subname">{{item.subname}}</text>
+      </view>
+    </view>
+    <view a:if="{{showCancel}}" class="lh-action-sheet__cancel" catchTap="onCancelTap">
+      {{cancelLabel}}
+    </view>
+  </view>
+</view>

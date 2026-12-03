@@ -1,0 +1,88 @@
+<!--
+  lh-tree 模板：扁平渲染行（logic 层 flattenTree 预计算）
+  结构对齐 share styles/tree：node(__arrow / __checkbox / __label) / __empty。
+  勾选框是纯 CSS 元素（__checkbox 的 ::after 伪元素绘勾 / 半选横杠）；
+  箭头 ▸ 字符 + --expanded 旋转类。maxHeight 设置时走 scroll-view 兜底长列表。
+  【aria】容器 role=tree（share getTreeAria），节点 role=treeitem +
+  aria-level / aria-expanded / aria-selected / aria-checked /
+  aria-disabled（share getTreeNodeAria 真源，均经 logic 层展平绑定）。
+-->
+<view class="{{classes.join(' ')}}" aria-role="{{ariaRole}}">
+  <scroll-view
+    a:if="{{scrollable}}"
+    scroll-y="{{true}}"
+    style="{{scrollStyle}}"
+  >
+    <view
+      a:for="{{items}}"
+      a:key="key"
+      class="{{item.classes}}"
+      aria-role="{{item.ariaRole}}"
+      aria-level="{{item.ariaLevel}}"
+      aria-expanded="{{item.ariaExpanded}}"
+      aria-selected="{{item.ariaSelected}}"
+      aria-checked="{{item.ariaChecked}}"
+      aria-disabled="{{item.ariaDisabled}}"
+      style="{{item.indentStyle}}"
+      data-key="{{item.key}}"
+      onTap="onNodeTap"
+    >
+      <view
+        a:if="{{!item.isLeaf}}"
+        class="lh-tree-node__arrow {{item.expanded ? 'lh-tree-node__arrow--expanded' : ''}}"
+        data-key="{{item.key}}"
+        catchTap="onArrowTap"
+      >
+        <text>▸</text>
+      </view>
+      <view a:else class="lh-tree-node__placeholder"></view>
+
+      <view
+        a:if="{{showCheckbox}}"
+        class="{{item.checkboxClasses}}"
+        data-key="{{item.key}}"
+        catchTap="onCheckTap"
+      ></view>
+
+      <text class="lh-tree-node__label">{{item.label}}</text>
+    </view>
+  </scroll-view>
+
+  <block a:else>
+    <view
+      a:for="{{items}}"
+      a:key="key"
+      class="{{item.classes}}"
+      aria-role="{{item.ariaRole}}"
+      aria-level="{{item.ariaLevel}}"
+      aria-expanded="{{item.ariaExpanded}}"
+      aria-selected="{{item.ariaSelected}}"
+      aria-checked="{{item.ariaChecked}}"
+      aria-disabled="{{item.ariaDisabled}}"
+      style="{{item.indentStyle}}"
+      data-key="{{item.key}}"
+      onTap="onNodeTap"
+    >
+      <view
+        a:if="{{!item.isLeaf}}"
+        class="lh-tree-node__arrow {{item.expanded ? 'lh-tree-node__arrow--expanded' : ''}}"
+        data-key="{{item.key}}"
+        catchTap="onArrowTap"
+      >
+        <text>▸</text>
+      </view>
+      <view a:else class="lh-tree-node__placeholder"></view>
+
+      <view
+        a:if="{{showCheckbox}}"
+        class="{{item.checkboxClasses}}"
+        data-key="{{item.key}}"
+        catchTap="onCheckTap"
+      ></view>
+
+      <text class="lh-tree-node__label">{{item.label}}</text>
+    </view>
+  </block>
+
+  <view a:if="{{items.length === 0}}" class="lh-tree__empty">{{emptyText}}</view>
+</view>

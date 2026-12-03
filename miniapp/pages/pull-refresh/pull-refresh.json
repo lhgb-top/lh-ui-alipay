@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "PullRefresh",
+  "usingComponents": {
+    "lh-pull-refresh": "../../src/components/lh-pull-refresh/lh-pull-refresh"
+  }
+}

@@ -1,0 +1,36 @@
+<!--
+  lh-floating-panel 模板：fixed 底部悬浮面板（样式真源 share
+  styles/floating-panel：根类 position:fixed 底贴，高度由内联 style
+  承载吸附档位 px，--dragging 关闭高度过渡实现跟手）。结构只用 share
+  已登记的 BEM 类：__header（拖拽把手区，默认渲染 __handle）/ __content。
+  头部恒可拖（catchTouchMove 阻断页面滚动），内容区按 content-draggable
+  门控（dataset.zone 区分来源；bind 形保留原生滚动能力）。header 插槽
+  默认渲染 __handle 把手，default 插槽承载面板内容。
+-->
+<view
+  class="{{classes.join(' ')}}"
+  style="height: {{panelHeight}}px;"
+  aria-role="{{ariaRole}}"
+  aria-label="{{ariaLabel}}"
+>
+  <view
+    class="lh-floating-panel__header"
+    data-zone="header"
+    onTouchStart="onTouchStart"
+    catchTouchMove="onTouchMove"
+    onTouchEnd="onTouchEnd"
+  >
+    <slot name="header">
+      <view class="lh-floating-panel__handle"></view>
+    </slot>
+  </view>
+  <view
+    class="lh-floating-panel__content"
+    data-zone="content"
+    onTouchStart="onTouchStart"
+    onTouchMove="onTouchMove"
+    onTouchEnd="onTouchEnd"
+  >
+    <slot></slot>
+  </view>
+</view>

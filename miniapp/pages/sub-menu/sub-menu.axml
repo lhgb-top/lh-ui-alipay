@@ -1,0 +1,18 @@
+<view class="demo-section">
+  <view class="demo-section__title">纵向内联形态（expanded 受控，点标题发 toggle）</view>
+  <lh-sub-menu
+    index="goods"
+    title="商品管理"
+    expanded="{{expanded}}"
+    onToggle="onSubMenuToggle"
+  >
+    <lh-menu-item index="goods-list" onClick="onSubMenuToggle">商品列表</lh-menu-item>
+    <lh-menu-item index="goods-add" onClick="onSubMenuToggle">新增商品</lh-menu-item>
+  </lh-sub-menu>
+  <lh-sub-menu index="order" title="订单管理（禁用）" disabled></lh-sub-menu>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">活跃态（下级选中由使用方下发 active）</view>
+  <lh-sub-menu index="report" title="报表" active="{{true}}" expanded="{{false}}"></lh-sub-menu>
+</view>

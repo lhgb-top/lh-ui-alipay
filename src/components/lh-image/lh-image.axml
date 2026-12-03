@@ -5,7 +5,7 @@
 <view class="{{classes.join(' ')}}" onTap="onImgClick">
   <image
     a:if="{{!loadError}}"
-    class="lh-image__inner lh-img"
+    class="lh-image__inner"
     src="{{src}}"
     mode="{{mode}}"
     lazy-load="{{lazy}}"

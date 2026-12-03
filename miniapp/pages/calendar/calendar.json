@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Calendar",
+  "usingComponents": {
+    "lh-calendar": "@lh-ui/alipay/dist/components/lh-calendar/lh-calendar"
+  }
+}

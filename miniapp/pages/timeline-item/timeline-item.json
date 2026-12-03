@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "TimelineItem 时间线节点",
+  "usingComponents": {
+    "lh-timeline-item": "@lh-ui/alipay/dist/components/lh-timeline-item/lh-timeline-item"
+  }
+}

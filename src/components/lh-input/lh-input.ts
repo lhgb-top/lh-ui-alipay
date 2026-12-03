@@ -10,6 +10,7 @@ import type { AlipayComponentOptions, AlipayComponentInstance } from '../../type
 import {
   LH_INPUT_DEFAULTS,
   clampInputValue,
+  getInputAriaFields,
   getLabelClasses,
   getInputStyleText,
   getWrapperClasses,
@@ -49,6 +50,8 @@ export function createLhInputOptions(): AlipayComponentOptions {
       controlStyle: '',
       wordCount: '',
       showLimit: false,
+      // 内置 <input> 的可达名称（getInputAriaFields 真源，见 logic.ts）
+      ariaLabel: '',
     },
 
     observers: {
@@ -73,6 +76,7 @@ export function createLhInputOptions(): AlipayComponentOptions {
           controlStyle: getInputStyleText(props),
           wordCount: getWordCountText(props),
           showLimit: shouldShowLimit(props),
+          ariaLabel: getInputAriaFields(props).label,
         }
       },
       onInput(this: AlipayComponentInstance, event: { detail?: { value?: string } }) {

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Tabbar",
+  "usingComponents": {
+    "lh-tabbar": "../../src/components/lh-tabbar/lh-tabbar"
+  }
+}

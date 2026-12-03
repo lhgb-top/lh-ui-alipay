@@ -1,0 +1,44 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（date，点选日期即出值）</view>
+  <lh-date-picker
+    visible="{{visible}}"
+    value="{{value}}"
+    placeholder="请选择日期"
+    onVisibleChange="onVisibleChange"
+    onChange="onChange"
+  ></lh-date-picker>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">日期时间（datetime）</view>
+  <lh-date-picker
+    visible="{{datetimeVisible}}"
+    value="{{datetimeValue}}"
+    mode="datetime"
+    onVisibleChange="onDatetimeVisibleChange"
+    onChange="onDatetimeChange"
+  ></lh-date-picker>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">月份（month）</view>
+  <lh-date-picker
+    visible="{{monthVisible}}"
+    value="{{monthValue}}"
+    mode="month"
+    onVisibleChange="onMonthVisibleChange"
+    onChange="onMonthChange"
+  ></lh-date-picker>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">区间（range，两次点选归一）</view>
+  <lh-date-picker
+    visible="{{rangeVisible}}"
+    value="{{rangeValue}}"
+    mode="range"
+    clearable
+    onVisibleChange="onRangeVisibleChange"
+    onChange="onRangeChange"
+  ></lh-date-picker>
+</view>

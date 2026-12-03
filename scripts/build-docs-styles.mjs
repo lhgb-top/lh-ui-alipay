@@ -55,13 +55,15 @@ function toSimScope(css) {
 }
 
 function main() {
+  // 纯内联样式组件（如 lh-root-portal，share 无样式源且无构建期补丁）没有 acss
+  // 产物：自然跳过（2026-11-14 M8 补齐批登记；此前形态为缺产物直接报错）
+  const available = collectWxss().filter((f) => fs.existsSync(resolvePath(f)))
   const missing = collectWxss().filter((f) => !fs.existsSync(resolvePath(f)))
   if (missing.length > 0) {
-    console.error(`缺少构建产物：${missing.join('、')}——先跑 pnpm build:assets`)
-    process.exit(1)
+    console.warn(`无 acss 产物组件跳过（纯内联样式形态）：${missing.join('、')}`)
   }
 
-  const css = collectWxss()
+  const css = available
     .map((f) => toSimScope(fs.readFileSync(resolvePath(f), 'utf-8').trim()))
     .join('\n\n')
 
@@ -70,7 +72,7 @@ function main() {
   fs.writeFileSync(out, AUTOGEN_HEADER + css + '\n', 'utf-8')
 
   const size = fs.statSync(out).size
-  console.log(`docs 模拟器样式：${collectWxss().length} 个产物 -> docs/.vitepress/theme/lh-styles.css（${(size / 1024).toFixed(1)} KB）`)
+  console.log(`docs 模拟器样式：${available.length} 个产物 -> docs/.vitepress/theme/lh-styles.css（${(size / 1024).toFixed(1)} KB）`)
 }
 
 main()

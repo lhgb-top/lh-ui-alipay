@@ -1,0 +1,19 @@
+<view class="demo-section">
+  <view class="demo-section__title">弹层承载（页内 fixed view + z-index 递增分配）</view>
+  <view class="demo-row">内容随文档流排布：</view>
+  <view style="position: relative; height: 120px; background: var(--lh-bg-color-page, #F5F0EB); border-radius: 8px;">
+    <view style="padding: 12px;">宿主内容（fixed 容器不受此层 overflow 影响）</view>
+  </view>
+  <lh-root-portal>
+    <view
+      style="position: absolute; left: 24px; bottom: 24px; pointer-events: auto; background: #2B4C7C; color: #FFF8F0; padding: 8px 16px; border-radius: 6px;"
+    >经 root-portal 承载的悬浮元素</view>
+  </lh-root-portal>
+  <view class="demo-section__title">指定 z-index</view>
+  <lh-root-portal z-index="{{3000}}">
+    <view
+      style="position: absolute; right: 24px; bottom: 24px; pointer-events: auto; background: #5B8C5A; color: #FFF8F0; padding: 8px 16px; border-radius: 6px;"
+    >z-index=3000</view>
+  </lh-root-portal>
+  <view class="demo-section__title">支付宝无原生 root-portal 标签，本组件恒为页内 fixed 兜底形态（层级靠 z-index）。</view>
+</view>

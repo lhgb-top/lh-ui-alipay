@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "Signature",
+  "usingComponents": {
+    "lh-signature": "../../src/components/lh-signature/lh-signature",
+    "lh-button": "../../src/components/lh-button/lh-button"
+  }
+}

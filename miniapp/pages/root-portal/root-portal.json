@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "RootPortal 弹层承载",
+  "usingComponents": {
+    "lh-root-portal": "@lh-ui/alipay/dist/components/lh-root-portal/lh-root-portal"
+  }
+}

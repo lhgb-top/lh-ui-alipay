@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "VirtualList",
+  "usingComponents": {
+    "lh-virtual-list": "@lh-ui/alipay/dist/components/lh-virtual-list/lh-virtual-list"
+  }
+}

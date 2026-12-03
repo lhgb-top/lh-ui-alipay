@@ -1,0 +1,45 @@
+<!--
+  lh-popconfirm 模板：触发器（默认插槽）+ 确认气泡（语气图标 / 标题 / 操作按钮）
+  显示由外层受控（visible）；点按触发器发 visible-change，操作发 confirm / cancel。
+  【端上适配】层外拦截层是结构性元素（share 无对应 BEM 类），用内联 fixed
+  定位实现；浮层本身带 z-index，叠在其上。操作按钮复用 lh-button 组件
+  （share styles 只管 __actions 布局，按钮样式真源在 button）。
+  【aria】触发器 aria-expanded/haspopup/controls/disabled（share
+  getPopconfirmTriggerAria），气泡 role=alertdialog（share
+  getPopconfirmPopperAria，均经 logic 层展平绑定）。
+-->
+<view class="lh-popconfirm">
+  <view
+    id="lh-popconfirm-trigger"
+    aria-expanded="{{ariaExpanded}}"
+    aria-haspopup="{{ariaHaspopup}}"
+    aria-controls="{{ariaControls}}"
+    aria-disabled="{{ariaDisabled}}"
+    onTap="onTriggerTap"
+  >
+    <slot></slot>
+  </view>
+
+  <view a:if="{{visible}}" style="position:fixed;top:0;left:0;right:0;bottom:0;" catchTap="onMaskTap"></view>
+  <view
+    a:if="{{visible}}"
+    id="lh-popconfirm-popper"
+    class="{{popperClasses.join(' ')}}"
+    aria-role="{{popperRole}}"
+    style="{{popperStyle}}"
+    catchTap="noop"
+    catchTouchMove="noop"
+  >
+    <view class="lh-popconfirm__main">
+      <text
+        a:if="{{showIcon}}"
+        class="lh-popconfirm__icon lh-iconfont lh-iconfont--{{iconName}}"
+      ></text>
+      <view class="lh-popconfirm__title">{{title}}</view>
+    </view>
+    <view class="lh-popconfirm__actions">
+      <lh-button size="small" onTap="onCancel">{{cancelText}}</lh-button>
+      <lh-button size="small" type="{{confirmButtonType === 'primary' ? 'primary' : 'default'}}" onTap="onConfirm">{{confirmText}}</lh-button>
+    </view>
+  </view>
+</view>

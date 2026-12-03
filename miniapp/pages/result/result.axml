@@ -1,0 +1,14 @@
+<view class="demo-section">
+  <view class="demo-section__title">状态图标</view>
+  <lh-result status="success" title="操作成功" sub-title="已保存到草稿箱"></lh-result>
+  <lh-result status="info" title="信息提示" sub-title="这是一条信息说明"></lh-result>
+  <lh-result status="warning" title="警告" sub-title="请检查表单填写"></lh-result>
+  <lh-result status="error" title="操作失败" sub-title="网络异常，请稍后重试"></lh-result>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">自定义图标 + 额外操作区</view>
+  <lh-result icon="check" title="{{customTitle}}" sub-title="icon 走 iconfont 字形">
+    <view class="demo-row">默认插槽承载额外操作区</view>
+  </lh-result>
+</view>

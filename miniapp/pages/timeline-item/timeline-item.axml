@@ -1,0 +1,15 @@
+<view class="demo-section">
+  <view class="demo-section__title">独立节点（声明式 side / is-last / 语义色）</view>
+  <lh-timeline-item timestamp="2026-11-14 09:00" type="primary">创建订单</lh-timeline-item>
+  <lh-timeline-item timestamp="2026-11-14 10:30" type="success">支付成功</lh-timeline-item>
+  <lh-timeline-item timestamp="2026-11-14 12:00" type="warning" hollow>库存预警</lh-timeline-item>
+  <lh-timeline-item timestamp="2026-11-14 15:20" type="danger" is-last="{{true}}">订单关闭</lh-timeline-item>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">自定义 dot（命名插槽）</view>
+  <lh-timeline-item timestamp="2026-11-14 18:00">
+    <view slot="dot" style="width: 10px; height: 10px; border-radius: 50%; background: #2B4C7C;"></view>
+    自定义节点点内容
+  </lh-timeline-item>
+</view>

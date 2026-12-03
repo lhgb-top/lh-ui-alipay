@@ -1,0 +1,33 @@
+<!--
+  lh-input-number 模板：-/− 按钮（controls）+ 内置 <input>
+  value 受控回显 displayValue；步进按钮边界禁用由 ts 层拦截（view 节点无
+  :disabled 伪类，平台差异登记见 logic.ts）
+  placeholder 颜色经 placeholder-style 内联（AXML input 的 ::placeholder 不走页面 acss）
+-->
+<view class="{{wrapperClasses.join(' ')}}">
+  <view
+    a:if="{{controls}}"
+    class="lh-input-number__decrease"
+    onTap="onDecrease"
+  >
+    <text class="lh-iconfont lh-iconfont--minus"></text>
+  </view>
+  <input
+    class="lh-input-number__input"
+    value="{{displayValue}}"
+    type="digit"
+    placeholder="{{placeholder}}"
+    placeholder-style="color: var(--lh-text-placeholder, #B0B0B0);"
+    disabled="{{disabled}}"
+    onInput="onInput"
+    onFocus="onFocus"
+    onBlur="onBlur"
+  />
+  <view
+    a:if="{{controls}}"
+    class="lh-input-number__increase"
+    onTap="onIncrease"
+  >
+    <text class="lh-iconfont lh-iconfont--plus"></text>
+  </view>
+</view>

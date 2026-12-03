@@ -9,6 +9,7 @@
 import type { AlipayComponentOptions, AlipayComponentInstance } from '../../types/alipay'
 import { getIconClasses, LH_ICON_DEFAULTS, getIconStyle } from './logic'
 import type { LhIconProps } from './logic'
+import { styleToString } from '../../utils/props'
 
 export function createLhIconOptions(): AlipayComponentOptions {
   return {
@@ -31,9 +32,7 @@ export function createLhIconOptions(): AlipayComponentOptions {
         const style = getIconStyle(props)
         this.setData({
           classes: getIconClasses(props),
-          iconStyle: Object.entries(style)
-            .map(([key, value]) => `${key}: ${value};`)
-            .join(' '),
+          iconStyle: styleToString(style as Record<string, string>),
         })
       },
     },
@@ -44,9 +43,7 @@ export function createLhIconOptions(): AlipayComponentOptions {
         const style = getIconStyle(props)
         this.setData({
           classes: getIconClasses(props),
-          iconStyle: Object.entries(style)
-            .map(([key, value]) => `${key}: ${value};`)
-            .join(' '),
+          iconStyle: styleToString(style as Record<string, string>),
         })
       },
     },

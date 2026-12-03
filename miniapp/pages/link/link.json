@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Link 文字链接",
+  "usingComponents": {
+    "lh-link": "@lh-ui/alipay/dist/components/lh-link/lh-link"
+  }
+}

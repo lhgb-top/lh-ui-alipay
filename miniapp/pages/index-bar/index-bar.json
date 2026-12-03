@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "IndexBar",
+  "usingComponents": {
+    "lh-index-bar": "../../src/components/lh-index-bar/lh-index-bar",
+    "lh-index-bar-group": "../../src/components/lh-index-bar-group/lh-index-bar-group",
+    "lh-index-bar-item": "../../src/components/lh-index-bar-item/lh-index-bar-item"
+  }
+}

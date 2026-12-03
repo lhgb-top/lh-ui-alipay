@@ -1,0 +1,22 @@
+<!--
+  lh-circle-progress 模板：canvas[type=2d] 画布（share drawCircleTrack +
+  drawCircleArc 重绘，几何 / 角度真源在 core）+ 绝对定位文字覆盖层
+  （lh-circle-progress__text）。canvas 为端能力节点：宽高内联 style，
+  不占 share styles BEM 清单（不自造 class，节点选取走 id，对齐
+  lh-progress circle 形态纪律）。
+-->
+<view
+  class="{{classes.join(' ')}}"
+  aria-role="{{ariaRole}}"
+  aria-valuenow="{{ariaValueNow}}"
+  aria-valuemin="{{ariaValueMin}}"
+  aria-valuemax="{{ariaValueMax}}"
+  aria-label="{{ariaLabel}}"
+>
+  <canvas
+    type="2d"
+    id="{{canvasId}}"
+    style="width: {{canvasSize}}px; height: {{canvasSize}}px;"
+  ></canvas>
+  <view a:if="{{showText}}" class="lh-circle-progress__text">{{text}}</view>
+</view>

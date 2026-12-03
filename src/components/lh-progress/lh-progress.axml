@@ -1,0 +1,27 @@
+<!--
+  lh-progress 模板：
+  - line 形态：轨道 + 已填充段（宽度/颜色内联）+ 百分比文字（结构零改动）
+  - circle 形态（2026-11-05 canvas 2d 升级）：__circle 容器 + <canvas type="2d">
+    绘底环/进度弧（绘制链路与取色限制见 lh-progress.ts / logic.ts 头注释）。
+    canvas 是端能力节点：宽高内联 style，不占 share styles BEM 清单（不自造 class，
+    节点选取走 id）；文字双类消费 share 的 __text（token 色 / 状态修饰）与
+    __circle-text（绝对定位居中）。
+-->
+<view class="{{classes.join(' ')}}" aria-role="progressbar">
+  <block a:if="{{isCircle}}">
+    <view class="lh-progress__circle" style="width: {{circleSize}}px; height: {{circleSize}}px;">
+      <canvas
+        type="2d"
+        id="lh-progress-canvas"
+        style="width: {{circleSize}}px; height: {{circleSize}}px;"
+      ></canvas>
+      <view a:if="{{showText}}" class="lh-progress__text lh-progress__circle-text">{{text}}</view>
+    </view>
+  </block>
+  <block a:else>
+    <view class="lh-progress__bar" style="height: {{barHeight}}px;">
+      <view class="lh-progress__bar-inner" style="{{barStyle}}"></view>
+    </view>
+    <view a:if="{{showText}}" class="lh-progress__text">{{text}}</view>
+  </block>
+</view>

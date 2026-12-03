@@ -1,0 +1,7 @@
+<!--
+  lh-highlight 模板：segments 由 logic 层预算（axml 无法调函数），
+  命中段为带 lh-highlight__mark 类名的 text 节点，普通段为纯 text 节点。
+-->
+<view class="{{classes.join(' ')}}" aria-role="text" aria-label="{{ariaLabel}}">
+  <text a:for="{{segments}}" a:key="key" class="{{item.markClass}}" style="{{item.markStyle}}">{{item.text}}</text>
+</view>

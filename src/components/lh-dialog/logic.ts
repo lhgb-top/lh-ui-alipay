@@ -7,9 +7,15 @@
  * 小程序无 ESC 键，closeOnPressEscape 在端上被忽略（build-styles 同样无
  * prefers 媒体查询），canClose 仍按契约返回布尔值。
  */
-import { canClose, getDialogPopperClass, getDialogStyle } from '@lh-ui/share/lib/core/dialog/logic'
+import {
+  canClose,
+  getDialogAria,
+  getDialogPopperClass,
+  getDialogStyle,
+} from '@lh-ui/share/lib/core/dialog/logic'
 import type { LhDialogState } from '@lh-ui/share/lib/core/dialog/types'
 import { getLhConfig } from '../../config-provider/config'
+import { styleToString } from '../../utils/props'
 
 export interface LhDialogProps {
   visible: boolean
@@ -57,9 +63,7 @@ export function getDialogContentStyle(
   if (props.width !== undefined && props.width !== '') {
     style.width = typeof props.width === 'number' ? `${props.width}px` : String(props.width)
   }
-  return Object.entries(style)
-    .map(([key, value]) => `${key}: ${value};`)
-    .join(' ')
+  return styleToString(style as Record<string, string>)
 }
 
 /** 端侧 props → share LhDialogState */
@@ -82,4 +86,21 @@ export function canDialogClose(props: LhDialogProps, reason: 'modalClick' | 'esc
     { closeOnClickModal: props.closeOnClickModal, closeOnPressEscape: props.closeOnPressEscape },
     reason,
   )
+}
+
+/**
+ * 弹层的 aria 属性包（share getDialogAria 真源，端侧展平）：
+ * role=dialog + aria-modal=true（声明模态，读屏软件识别为弹出层）。
+ */
+export interface LhDialogAria {
+  role: string
+  modal: boolean
+}
+
+export function getDialogAriaFields(): LhDialogAria {
+  const attrs = getDialogAria()
+  return {
+    role: String(attrs.role ?? ''),
+    modal: attrs['aria-modal'] === true,
+  }
 }

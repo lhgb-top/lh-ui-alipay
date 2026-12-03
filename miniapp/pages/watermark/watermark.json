@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Watermark",
+  "usingComponents": {
+    "lh-watermark": "../../src/components/lh-watermark/lh-watermark"
+  }
+}

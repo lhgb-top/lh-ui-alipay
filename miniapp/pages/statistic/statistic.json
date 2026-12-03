@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Statistic 统计数值",
+  "usingComponents": {
+    "lh-statistic": "@lh-ui/alipay/dist/components/lh-statistic/lh-statistic"
+  }
+}

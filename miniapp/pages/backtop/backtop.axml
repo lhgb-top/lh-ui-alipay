@@ -1,0 +1,8 @@
+<view class="demo-section">
+  <view class="demo-section__title">页面级回到顶部（滚动页面后出现）</view>
+  <view class="backtop-demo-hint">向下滚动，visibility-height 默认 200px 后按钮出现。</view>
+</view>
+
+<lh-backtop scroll-top="{{scrollTop}}" onClick="onClick"></lh-backtop>
+
+<view class="backtop-demo-fill"></view>

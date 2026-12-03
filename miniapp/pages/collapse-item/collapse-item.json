@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "CollapseItem 折叠面板项",
+  "usingComponents": {
+    "lh-collapse-item": "@lh-ui/alipay/dist/components/lh-collapse-item/lh-collapse-item"
+  }
+}

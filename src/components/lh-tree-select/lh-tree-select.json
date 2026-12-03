@@ -1,0 +1,9 @@
+{
+  "component": true,
+  "styleIsolation": "shared",
+  "multipleSlots": true,
+  "addGlobalClass": true,
+  "usingComponents": {
+    "lh-tree": "../lh-tree/lh-tree"
+  }
+}

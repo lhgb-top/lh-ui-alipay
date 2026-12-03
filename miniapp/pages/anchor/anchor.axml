@@ -1,0 +1,15 @@
+<view class="anchor-demo-layout">
+  <view class="anchor-demo-side">
+    <lh-anchor
+      items="{{items}}"
+      scroll-top="{{scrollTop}}"
+      active-id="section-1"
+      onSelect="onSelect"
+    ></lh-anchor>
+  </view>
+  <view class="anchor-demo-body">
+    <view id="section-1" class="anchor-demo-section">第一节内容</view>
+    <view id="section-2" class="anchor-demo-section">第二节内容</view>
+    <view id="section-3" class="anchor-demo-section">第三节内容</view>
+  </view>
+</view>

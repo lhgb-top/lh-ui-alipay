@@ -1,12 +1,20 @@
 <!--
   lh-switch 模板：自绘 view（内置 <switch> 样式难统一）
-  加载态用 lh-icon（name=loading）旋转，滚动条文本走 labelText
+  BEM 对齐 share styles：轨道为 .lh-switch__core（滑块由其 ::after 绘制），
+  文案为 .lh-switch__label（在轨道之后）；加载态图标置于 core 内
+  aria 落图（share getSwitchAria 真源展平）：role/checked/disabled/label 由
+  logic 层展平为数据字段（AXML 无法展开属性包，见 logic.ts 登记）
 -->
-<view class="{{classes.join(' ')}}" onTap="onTap">
-  <text a:if="{{labelText}}" class="lh-switch__text">{{labelText}}</text>
-  <view class="lh-switch__track">
-    <view class="lh-switch__thumb">
-      <text a:if="{{loading}}" class="lh-switch__loading lh-iconfont lh-iconfont--loading"></text>
-    </view>
+<view
+  class="{{classes.join(' ')}}"
+  aria-role="{{ariaRole}}"
+  aria-checked="{{ariaChecked}}"
+  aria-disabled="{{ariaDisabled}}"
+  aria-label="{{ariaLabel}}"
+  onTap="onTap"
+>
+  <view class="lh-switch__core">
+    <text a:if="{{loading}}" class="lh-switch__loading lh-iconfont lh-iconfont--loading"></text>
   </view>
+  <text a:if="{{labelText}}" class="lh-switch__label">{{labelText}}</text>
 </view>

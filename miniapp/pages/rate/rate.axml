@@ -1,0 +1,24 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法</view>
+  <lh-rate value="{{value}}" onInput="onInput"></lh-rate>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">半星 + 分值文本</view>
+  <lh-rate
+    value="{{halfValue}}"
+    allow-half
+    show-text
+    onInput="onHalfInput"
+  ></lh-rate>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">只读（readonly）</view>
+  <lh-rate value="{{readonlyValue}}" readonly show-text></lh-rate>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">禁用</view>
+  <lh-rate value="{{2}}" disabled></lh-rate>
+</view>

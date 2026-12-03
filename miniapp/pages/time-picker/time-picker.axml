@@ -1,0 +1,26 @@
+<view class="demo-section">
+  <view class="demo-section__title">基础用法（HH:mm:ss 三列）</view>
+  <lh-time-picker
+    visible="{{visible}}"
+    value="{{value}}"
+    placeholder="请选择时间"
+    onVisibleChange="onVisibleChange"
+    onChange="onChange"
+    onConfirm="onConfirm"
+  ></lh-time-picker>
+</view>
+
+<view class="demo-section">
+  <view class="demo-section__title">小时 + 分钟（format="HH:mm"）</view>
+  <lh-time-picker
+    visible="{{stepVisible}}"
+    value="{{stepValue}}"
+    format="HH:mm"
+    hour-step="{{1}}"
+    minute-step="{{15}}"
+    second-step="{{1}}"
+    onVisibleChange="onStepVisibleChange"
+    onChange="onStepChange"
+    onConfirm="onStepConfirm"
+  ></lh-time-picker>
+</view>

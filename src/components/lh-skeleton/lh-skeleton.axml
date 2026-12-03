@@ -1,0 +1,16 @@
+<!--
+  lh-skeleton 模板：loading 时渲染头像（avatar）+ 文本行（宽度内联），
+  否则渲染默认插槽（真实内容）
+-->
+<view a:if="{{loading}}" class="{{classes.join(' ')}}">
+  <view a:if="{{avatar}}" class="{{avatarClasses.join(' ')}}"></view>
+  <view class="lh-skeleton__content">
+    <view
+      a:for="{{widths}}"
+      a:key="index"
+      class="{{rowClasses.join(' ')}}"
+      style="width: {{item}};"
+    ></view>
+  </view>
+</view>
+<slot a:else></slot>
