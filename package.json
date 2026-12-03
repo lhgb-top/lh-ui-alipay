@@ -1,7 +1,7 @@
 {
   "name": "@lh-ui/alipay",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "lh-ui 支付宝小程序原生 UI 组件库（Component 构造器 + AXML/ACSS/SJS，零第三方框架依赖），基于 @lh-ui/share 框架无关共享层",
   "license": "Apache-2.0",
   "author": "lhgb <i@lhgb.top>",
